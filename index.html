@@ -16,21 +16,43 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
+    *, *::before, *::after { box-sizing: border-box; }
     html, body {
       max-width: 100%;
       overflow-x: hidden;
       font-family: 'Plus Jakarta Sans', sans-serif;
     }
-    .font-serif-judul {
-      font-family: 'Lora', serif;
-    }
+    .font-serif-judul { font-family: 'Lora', serif; }
+
+    /* Latar Titik Halus ala Kertas Buku */
     .bg-paper-grid {
-      background-image: radial-gradient(#d4d4d4 0.75px, transparent 0.75px);
+      background-image: radial-gradient(#d4d4d4 0.85px, transparent 0.85px);
       background-size: 20px 20px;
     }
+
+    /* Animasi Muncul Halus (Aman Tanpa Menyembunyikan Konten Jika JS Lambat) */
+    @keyframes naikHalus {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animasi-masuk {
+      animation: naikHalus 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    /* Pita Teks Berjalan (Marquee) */
+    @keyframes jalanTeks {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: jalanTeks 28s linear infinite;
+    }
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+
     .line-clamp-3 {
       display: -webkit-box;
       -webkit-line-clamp: 3;
@@ -50,7 +72,7 @@
   <header class="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b-2 border-neutral-900">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex justify-between items-center gap-3">
       <a href="#" class="flex items-center gap-3 min-w-0 group">
-        <img src="logo.jpeg" alt="Logo Sabuk TBM Cipeundeuy" onerror="this.style.display='none'; document.getElementById('logo-fallback').style.display='flex';" class="w-11 h-11 sm:w-12 sm:h-12 shrink-0 object-contain rounded-lg border border-neutral-300 bg-white p-0.5">
+        <img src="logo.jpeg" alt="Logo Sabuk TBM Cipeundeuy" onerror="this.style.display='none'; document.getElementById('logo-fallback').style.display='flex';" class="w-11 h-11 sm:w-12 sm:h-12 shrink-0 object-contain rounded-lg border border-neutral-300 bg-white p-0.5 transition-transform duration-300 group-hover:scale-105">
         <div id="logo-fallback" style="display:none;" class="w-11 h-11 sm:w-12 sm:h-12 shrink-0 rounded-xl bg-neutral-950 text-white items-center justify-center font-serif-judul font-bold text-lg">SB</div>
         <div class="min-w-0">
           <span class="font-serif-judul font-bold text-neutral-950 text-sm sm:text-lg block leading-tight truncate">Sabuk TBM Cipeundeuy</span>
@@ -64,7 +86,7 @@
         <a href="#katalog" class="hover:text-neutral-950 transition">Katalog Buku</a>
         <a href="#berita" class="hover:text-neutral-950 transition">Jurnal Kegiatan</a>
         <a href="#lokasi" class="hover:text-neutral-950 transition">Jadwal & Lokasi</a>
-        <a href="https://wa.me/6285223388665?text=Halo%20Sabuk%20TBM%20Cipeundeuy,%20saya%20ingin%20bergabung%20/%20menghubungi%20pengurus%20TBM." target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg bg-neutral-950 text-white hover:bg-neutral-800 transition">Join & Kontak WA</a>
+        <a href="https://wa.me/6285223388665?text=Halo%20Sabuk%20TBM%20Cipeundeuy,%20saya%20ingin%20bergabung%20/%20menghubungi%20pengurus%20TBM." target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg bg-neutral-950 text-white hover:bg-neutral-800 active:scale-95 transition">Join & Kontak WA</a>
       </nav>
 
       <!-- Tombol Menu Mobile -->
@@ -87,9 +109,12 @@
   <!-- Hero Section -->
   <section class="w-full bg-white bg-paper-grid py-12 sm:py-20 border-b border-neutral-300">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-center">
-      <div class="md:col-span-7 min-w-0 space-y-5">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-neutral-900 bg-white text-neutral-900 text-xs font-bold tracking-wider uppercase shadow-sm">
-          <span class="w-2 h-2 rounded-full bg-neutral-950"></span>
+      <div class="md:col-span-7 min-w-0 space-y-5 animasi-masuk">
+        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-neutral-900 bg-white text-neutral-900 text-xs font-bold tracking-wider uppercase shadow-sm">
+          <span class="relative flex h-2.5 w-2.5">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-neutral-900 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-neutral-950"></span>
+          </span>
           Gerakan Literasi Garut Selatan
         </div>
         <h1 class="font-serif-judul text-3xl sm:text-5xl font-bold text-neutral-950 leading-tight">
@@ -99,18 +124,18 @@
           Berdiri sejak <strong>7 November 2018</strong> di Kampung Cipeundeuy, Desa Wangunjaya, Kecamatan Bungbulang, <strong>Sabuk TBM Cipeundeuy</strong> hadir menyediakan akses buku bacaan gratis dan ruang belajar kreatif bagi anak-anak SD hingga SMP di Kabupaten Garut.
         </p>
         <div class="flex flex-wrap gap-3 pt-2">
-          <a href="https://wa.me/6285223388665?text=Halo%20Sabuk%20TBM%20Cipeundeuy,%20saya%20ingin%20bergabung%20(join)%20atau%20berkolaborasi%20kegiatan%20literasi." target="_blank" rel="noopener noreferrer" class="px-5 sm:px-6 py-3.5 rounded-xl bg-neutral-950 text-white font-bold text-sm hover:bg-neutral-800 transition shadow-sm">
+          <a href="https://wa.me/6285223388665?text=Halo%20Sabuk%20TBM%20Cipeundeuy,%20saya%20ingin%20bergabung%20(join)%20atau%20berkolaborasi%20kegiatan%20literasi." target="_blank" rel="noopener noreferrer" class="px-5 sm:px-6 py-3.5 rounded-xl bg-neutral-950 text-white font-bold text-sm hover:bg-neutral-800 hover:-translate-y-0.5 transition shadow-sm">
             Join & Hubungi WhatsApp &rarr;
           </a>
-          <a href="#katalog" class="px-5 sm:px-6 py-3.5 rounded-xl bg-white border-2 border-neutral-900 text-neutral-950 font-bold text-sm hover:bg-neutral-100 transition">
+          <a href="#katalog" class="px-5 sm:px-6 py-3.5 rounded-xl bg-white border-2 border-neutral-900 text-neutral-950 font-bold text-sm hover:bg-neutral-100 hover:-translate-y-0.5 transition">
             Jelajahi Katalog Buku
           </a>
         </div>
       </div>
 
-      <!-- Kartu Identitas Monokrom -->
-      <div class="md:col-span-5 min-w-0">
-        <div class="bg-white p-6 sm:p-7 rounded-2xl border-2 border-neutral-900 shadow-[5px_5px_0px_0px_rgba(10,10,10,1)] space-y-5">
+      <!-- Kartu Identitas Monokrom Interaktif -->
+      <div class="md:col-span-5 min-w-0 animasi-masuk">
+        <div class="bg-white p-6 sm:p-7 rounded-2xl border-2 border-neutral-900 shadow-[6px_6px_0px_0px_rgba(10,10,10,1)] hover:shadow-[9px_9px_0px_0px_rgba(10,10,10,1)] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all duration-300 space-y-5">
           <div class="flex items-start justify-between gap-2 border-b border-neutral-300 pb-4">
             <div class="min-w-0">
               <p class="text-[11px] text-neutral-500 uppercase tracking-widest font-bold">Sekretariat TBM</p>
@@ -125,8 +150,8 @@
               <p class="text-[11px] text-neutral-500 mt-1 font-medium">Berdiri</p>
             </div>
             <div class="p-3 rounded-xl bg-neutral-50 border border-neutral-300">
-              <p class="font-serif-judul text-lg sm:text-2xl font-bold text-neutral-950">8+</p>
-              <p class="text-[11px] text-neutral-500 mt-1 font-medium">Tahun</p>
+              <p id="stat-jumlah-buku" class="font-serif-judul text-lg sm:text-2xl font-bold text-neutral-950">...</p>
+              <p class="text-[11px] text-neutral-500 mt-1 font-medium">Koleksi Buku</p>
             </div>
             <div class="p-3 rounded-xl bg-neutral-50 border border-neutral-300">
               <p class="font-serif-judul text-lg sm:text-2xl font-bold text-neutral-950">100%</p>
@@ -144,6 +169,20 @@
     </div>
   </section>
 
+  <!-- Pita Teks Berjalan (Ticker Literasi) -->
+  <div class="w-full bg-neutral-950 text-white py-2.5 overflow-hidden border-b border-neutral-800 select-none">
+    <div class="marquee-track text-xs font-bold uppercase tracking-widest">
+      <span class="mx-6">&bull; Layanan Baca Gratis Kp. Cipeundeuy</span>
+      <span class="mx-6">&bull; Lapak Baca Jemput Bola</span>
+      <span class="mx-6">&bull; Program Bookpacker Garut Selatan</span>
+      <span class="mx-6">&bull; Donasi Buku Anak &amp; Remaja: WA 0852-2338-8665</span>
+      <span class="mx-6">&bull; Layanan Baca Gratis Kp. Cipeundeuy</span>
+      <span class="mx-6">&bull; Lapak Baca Jemput Bola</span>
+      <span class="mx-6">&bull; Program Bookpacker Garut Selatan</span>
+      <span class="mx-6">&bull; Donasi Buku Anak &amp; Remaja: WA 0852-2338-8665</span>
+    </div>
+  </div>
+
   <!-- Program Unggulan -->
   <section id="program" class="py-14 sm:py-20 max-w-6xl mx-auto px-4 sm:px-6">
     <div class="max-w-2xl mb-10">
@@ -154,22 +193,22 @@
       </p>
     </div>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      <div class="bg-white p-6 sm:p-7 rounded-2xl border border-neutral-300 hover:border-neutral-950 transition min-w-0">
-        <div class="w-11 h-11 rounded-xl bg-neutral-950 text-white flex items-center justify-center font-serif-judul font-bold text-lg mb-4">01</div>
+      <div class="bg-white p-6 sm:p-7 rounded-2xl border border-neutral-300 hover:border-neutral-950 hover:-translate-y-1.5 hover:shadow-lg transition-all duration-300 min-w-0 group">
+        <div class="w-11 h-11 rounded-xl bg-neutral-950 text-white flex items-center justify-center font-serif-judul font-bold text-lg mb-4 group-hover:scale-110 transition-transform">01</div>
         <h3 class="font-serif-judul text-lg font-bold text-neutral-950">Layanan Baca Gratis</h3>
         <p class="text-sm text-neutral-600 mt-2 leading-relaxed">
           Peminjaman dan ruang baca terbuka di sekretariat Kp. Cipeundeuy dengan beragam koleksi buku cerita anak, pengetahuan umum, hingga fiksi remaja.
         </p>
       </div>
-      <div class="bg-white p-6 sm:p-7 rounded-2xl border border-neutral-300 hover:border-neutral-950 transition min-w-0">
-        <div class="w-11 h-11 rounded-xl bg-neutral-950 text-white flex items-center justify-center font-serif-judul font-bold text-lg mb-4">02</div>
+      <div class="bg-white p-6 sm:p-7 rounded-2xl border border-neutral-300 hover:border-neutral-950 hover:-translate-y-1.5 hover:shadow-lg transition-all duration-300 min-w-0 group">
+        <div class="w-11 h-11 rounded-xl bg-neutral-950 text-white flex items-center justify-center font-serif-judul font-bold text-lg mb-4 group-hover:scale-110 transition-transform">02</div>
         <h3 class="font-serif-judul text-lg font-bold text-neutral-950">Lapak Baca Jemput Bola</h3>
         <p class="text-sm text-neutral-600 mt-2 leading-relaxed">
           Menggelar lapak buku keliling di ruang publik, lapangan desa, dan berkolaborasi langsung dengan sekolah dasar maupun SMP di sekitar Garut.
         </p>
       </div>
-      <div class="bg-white p-6 sm:p-7 rounded-2xl border border-neutral-300 hover:border-neutral-950 transition min-w-0">
-        <div class="w-11 h-11 rounded-xl bg-neutral-950 text-white flex items-center justify-center font-serif-judul font-bold text-lg mb-4">03</div>
+      <div class="bg-white p-6 sm:p-7 rounded-2xl border border-neutral-300 hover:border-neutral-950 hover:-translate-y-1.5 hover:shadow-lg transition-all duration-300 min-w-0 group">
+        <div class="w-11 h-11 rounded-xl bg-neutral-950 text-white flex items-center justify-center font-serif-judul font-bold text-lg mb-4 group-hover:scale-110 transition-transform">03</div>
         <h3 class="font-serif-judul text-lg font-bold text-neutral-950">Program Bookpacker</h3>
         <p class="text-sm text-neutral-600 mt-2 leading-relaxed">
           Membawa ransel berisi buku bacaan menyusuri pelosok kampung agar anak-anak yang jauh dari akses perpustakaan tetap bisa membaca.
@@ -185,7 +224,7 @@
         <div class="min-w-0">
           <span class="text-xs font-bold uppercase tracking-widest text-neutral-500">Perpustakaan Mini</span>
           <h2 class="font-serif-judul text-2xl sm:text-3xl font-bold text-neutral-950 mt-1">Katalog Koleksi Buku</h2>
-          <p class="text-xs sm:text-sm text-neutral-600 mt-1">Pilih judul buku yang tersedia untuk dibaca di tempat atau dipinjam gratis via WhatsApp.</p>
+          <p id="info-sumber-buku" class="text-xs sm:text-sm text-neutral-600 mt-1">Pilih judul buku yang tersedia untuk dibaca di tempat atau dipinjam gratis via WhatsApp.</p>
         </div>
 
         <div class="flex flex-col sm:flex-row gap-2.5 w-full md:w-auto">
@@ -201,7 +240,7 @@
 
       <!-- Wadah Daftar Buku -->
       <div id="wadah-buku" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        <div class="col-span-full text-center py-8 text-neutral-500 text-sm">Memuat daftar koleksi buku...</div>
+        <div class="col-span-full text-center py-8 text-neutral-500 text-sm">Memuat daftar koleksi buku dari Google Sheets...</div>
       </div>
     </div>
   </section>
@@ -325,7 +364,7 @@
   </footer>
 
   <!-- Tombol WhatsApp Melayang -->
-  <a href="https://wa.me/6285223388665?text=Halo%20Sabuk%20TBM%20Cipeundeuy,%20saya%20ingin%20join%20/%20menghubungi%20pengurus%20TBM." target="_blank" rel="noopener noreferrer" aria-label="Join & Chat WhatsApp Sabuk TBM Cipeundeuy" class="fixed bottom-4 right-4 z-40 flex items-center gap-2 px-4 py-3 rounded-full bg-neutral-950 text-white border-2 border-white shadow-xl hover:bg-neutral-800 transition">
+  <a href="https://wa.me/6285223388665?text=Halo%20Sabuk%20TBM%20Cipeundeuy,%20saya%20ingin%20join%20/%20menghubungi%20pengurus%20TBM." target="_blank" rel="noopener noreferrer" aria-label="Join & Chat WhatsApp Sabuk TBM Cipeundeuy" class="fixed bottom-4 right-4 z-40 flex items-center gap-2 px-4 py-3 rounded-full bg-neutral-950 text-white border-2 border-white shadow-xl hover:bg-neutral-800 hover:scale-105 transition">
     <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
     <span class="text-xs font-bold tracking-wide">Join / Chat WA</span>
   </a>
@@ -356,13 +395,20 @@
   <script>
     const SHEET_ID = "1cVrh7cSRcEnb2qWhd9dcPxNBu0zmO_l5ZC8uhKQMLkY";
     const SHEET_JURNAL_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=0`;
-    const SHEET_BUKU_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=Buku`;
+
+    // Beberapa variasi URL untuk menarik tab "Buku" agar pasti tembus tanpa blokir CORS
+    const DAFTAR_URL_BUKU = [
+      `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&sheet=Buku`,
+      `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=Buku`,
+      `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=buku`
+    ];
 
     const wadahBerita = document.getElementById("wadah-berita");
     const inputCari = document.getElementById("input-cari");
     const wadahBuku = document.getElementById("wadah-buku");
     const inputCariBuku = document.getElementById("input-cari-buku");
     const filterKategoriBuku = document.getElementById("filter-kategori-buku");
+    const statJumlahBuku = document.getElementById("stat-jumlah-buku");
 
     let semuaBerita = [];
     let semuaBuku = [];
@@ -476,9 +522,9 @@
       }
 
       wadahBerita.innerHTML = daftar.map((item) => `
-        <article onclick="bukaJurnal(${item.id})" class="min-w-0 cursor-pointer bg-neutral-50 rounded-2xl overflow-hidden border border-neutral-300 flex flex-col hover:border-neutral-950 transition group">
+        <article onclick="bukaJurnal(${item.id})" class="min-w-0 cursor-pointer bg-neutral-50 rounded-2xl overflow-hidden border border-neutral-300 flex flex-col hover:border-neutral-950 hover:-translate-y-1.5 hover:shadow-lg transition-all duration-300 group">
           <div class="overflow-hidden border-b border-neutral-200 relative w-full h-48">
-            <img src="${item.fotos[0]}" alt="${item.judul}" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-500 bg-neutral-200" loading="lazy">
+            <img src="${item.fotos[0]}" alt="${item.judul}" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition duration-500 bg-neutral-200" loading="lazy">
             ${item.fotos.length > 1 ? `<span class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-md bg-neutral-950/85 text-white text-[10px] font-bold">+${item.fotos.length - 1} Foto</span>` : ""}
           </div>
           <div class="p-5 sm:p-6 flex-1 flex flex-col min-w-0">
@@ -487,7 +533,7 @@
             <p class="text-sm text-neutral-600 leading-relaxed line-clamp-3 flex-1 wrap-aman">${item.ringkasan}</p>
             <div class="pt-4 mt-4 border-t border-neutral-200 flex items-center justify-between text-xs font-bold text-neutral-950">
               <span>Baca Jurnal Lengkap</span>
-              <span>&rarr;</span>
+              <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
             </div>
           </div>
         </article>
@@ -537,19 +583,20 @@
       }
 
       wadahBuku.innerHTML = daftar.map(buku => {
-        const tersedia = buku.status.toLowerCase().includes("tersedia");
+        const statusLower = buku.status.toLowerCase();
+        const dipinjam = statusLower.includes("pinjam") || statusLower.includes("kosong") || statusLower.includes("habis");
         const pesanPinjam = encodeURIComponent(`Halo Sabuk TBM Cipeundeuy, saya ingin meminjam buku:\n*Judul:* ${buku.judul}\n*Penulis:* ${buku.penulis}`);
         return `
-          <div class="min-w-0 bg-white p-5 rounded-2xl border border-neutral-300 hover:border-neutral-950 transition flex flex-col justify-between space-y-4">
+          <div class="min-w-0 bg-white p-5 rounded-2xl border border-neutral-300 hover:border-neutral-950 hover:-translate-y-1 hover:shadow-md transition-all duration-300 flex flex-col justify-between space-y-4">
             <div class="space-y-2 min-w-0">
               <div class="flex items-center justify-between gap-2">
                 <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-neutral-100 border border-neutral-300 text-neutral-700 truncate">${buku.kategori}</span>
-                <span class="shrink-0 text-[10px] font-bold uppercase px-2 py-0.5 rounded ${tersedia ? 'bg-neutral-950 text-white' : 'bg-neutral-200 text-neutral-600'}">${buku.status}</span>
+                <span class="shrink-0 text-[10px] font-bold uppercase px-2 py-0.5 rounded ${!dipinjam ? 'bg-neutral-950 text-white' : 'bg-neutral-200 text-neutral-600'}">${buku.status}</span>
               </div>
               <h3 class="font-serif-judul font-bold text-base text-neutral-950 leading-snug pt-1 wrap-aman">${buku.judul}</h3>
               <p class="text-xs text-neutral-500 wrap-aman">Penulis: ${buku.penulis}</p>
             </div>
-            ${tersedia
+            ${!dipinjam
               ? `<a href="https://wa.me/6285223388665?text=${pesanPinjam}" target="_blank" rel="noopener noreferrer" class="block text-center py-2 px-3 rounded-xl border border-neutral-950 text-xs font-bold text-neutral-950 hover:bg-neutral-950 hover:text-white transition">Pinjam Buku via WA</a>`
               : `<span class="block text-center py-2 px-3 rounded-xl bg-neutral-100 text-xs font-semibold text-neutral-400">Sedang Dipinjam</span>`
             }
@@ -573,30 +620,48 @@
     filterKategoriBuku.addEventListener("change", filterBuku);
 
     async function muatBuku() {
-      const contohBuku = [
-        { judul: "Laskar Pelangi", penulis: "Andrea Hirata", kategori: "Novel Remaja", status: "Tersedia" },
-        { judul: "Negeri 5 Menara", penulis: "Ahmad Fuadi", kategori: "Novel Remaja", status: "Tersedia" },
-        { judul: "Ensiklopedia Sains Anak", penulis: "Tim Pustaka", kategori: "Pengetahuan Umum", status: "Tersedia" },
-        { judul: "Kumpulan Dongeng Nusantara", penulis: "Redaksi Anak", kategori: "Cerita Anak", status: "Tersedia" }
-      ];
+      let berhasilDariSheet = false;
 
-      try {
-        const response = await fetch(SHEET_BUKU_URL);
-        if (!response.ok) throw new Error("Tab Buku belum ada");
-        const csvText = await response.text();
-        const data = parseCSV(csvText);
+      for (const url of DAFTAR_URL_BUKU) {
+        try {
+          const response = await fetch(url);
+          if (!response.ok) continue;
+          const csvText = await response.text();
+          if (csvText.trim().startsWith("<!DOCTYPE") || csvText.trim().startsWith("<html")) continue;
 
-        const parsed = data.slice(1).map(row => ({
-          judul: row[0] || "",
-          penulis: row[1] || "-",
-          kategori: row[2] || "Umum",
-          status: row[3] || "Tersedia"
-        })).filter(b => b.judul !== "");
+          const data = parseCSV(csvText);
+          // Pastikan baris pertama bukan header dari sheet jurnal (Tanggal | Judul)
+          const headerPertama = (data[0] && data[0][0]) ? data[0][0].toLowerCase() : "";
+          if (headerPertama.includes("tanggal")) continue;
 
-        semuaBuku = parsed.length > 0 ? parsed : contohBuku;
-      } catch (e) {
-        semuaBuku = contohBuku;
+          const parsed = data.slice(1).map(row => ({
+            judul: row[0] || "",
+            penulis: row[1] || "-",
+            kategori: row[2] || "Umum",
+            status: row[3] || "Tersedia"
+          })).filter(b => b.judul !== "");
+
+          if (parsed.length > 0) {
+            semuaBuku = parsed;
+            berhasilDariSheet = true;
+            break;
+          }
+        } catch (e) {
+          // Lanjut ke URL cadangan berikutnya
+        }
       }
+
+      if (!berhasilDariSheet) {
+        semuaBuku = [
+          { judul: "Laskar Pelangi", penulis: "Andrea Hirata", kategori: "Novel Remaja", status: "Tersedia" },
+          { judul: "Negeri 5 Menara", penulis: "Ahmad Fuadi", kategori: "Novel Remaja", status: "Tersedia" },
+          { judul: "Ensiklopedia Sains Anak", penulis: "Tim Pustaka", kategori: "Pengetahuan Umum", status: "Tersedia" },
+          { judul: "Kumpulan Dongeng Nusantara", penulis: "Redaksi Anak", kategori: "Cerita Anak", status: "Tersedia" }
+        ];
+        document.getElementById("info-sumber-buku").innerHTML = `Menampilkan contoh katalog. Untuk menampilkan data dari Google Sheets, buat tab bernama <strong>Buku</strong> dengan kolom: <strong>Judul_Buku | Penulis | Kategori | Status</strong>.`;
+      }
+
+      statJumlahBuku.textContent = semuaBuku.length + "+";
 
       const kategoriUnik = [...new Set(semuaBuku.map(b => b.kategori))];
       kategoriUnik.forEach(k => {
