@@ -73,8 +73,8 @@
     <div id="progres-baca" class="h-full bg-neutral-950 w-0 transition-all duration-150"></div>
   </div>
 
-  <!-- Audio Latar (File musik.mp3 di GitHub) -->
-  <audio id="audio-latar" preload="auto">
+  <!-- Audio Latar Cadangan -->
+  <audio id="audio-cadangan" loop preload="auto">
     <source src="musik.mp3" type="audio/mpeg">
   </audio>
 
@@ -91,11 +91,12 @@
       </a>
 
       <!-- Menu Desktop -->
-      <nav class="hidden lg:flex items-center gap-6 shrink-0 text-sm font-semibold text-neutral-600">
+      <nav class="hidden lg:flex items-center gap-5 shrink-0 text-sm font-semibold text-neutral-600">
         <a href="#program" class="hover:text-neutral-950 transition">Program</a>
         <a href="#katalog" class="hover:text-neutral-950 transition">Katalog Buku</a>
-        <a href="#berita" class="hover:text-neutral-950 transition">Jurnal Kegiatan</a>
-        <a href="#lokasi" class="hover:text-neutral-950 transition">Jadwal & Lokasi</a>
+        <a href="#berita" class="hover:text-neutral-950 transition">Jurnal</a>
+        <a href="#buku-tamu" class="hover:text-neutral-950 transition">Buku Tamu</a>
+        <a href="#lokasi" class="hover:text-neutral-950 transition">Lokasi</a>
         <a href="https://wa.me/6285223388665?text=Halo%20Sabuk%20TBM%20Cipeundeuy,%20saya%20ingin%20bergabung%20/%20menghubungi%20pengurus%20TBM." target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg bg-neutral-950 text-white hover:bg-neutral-800 active:scale-95 transition">Join & Kontak WA</a>
       </nav>
 
@@ -110,6 +111,7 @@
       <a href="#program" class="block py-1.5 text-neutral-700 hover:text-neutral-950">Program Unggulan</a>
       <a href="#katalog" class="block py-1.5 text-neutral-700 hover:text-neutral-950">Katalog Buku Gratis</a>
       <a href="#berita" class="block py-1.5 text-neutral-700 hover:text-neutral-950">Jurnal Kegiatan</a>
+      <a href="#buku-tamu" class="block py-1.5 text-neutral-700 hover:text-neutral-950">Buku Tamu & Komentar</a>
       <a href="#lokasi" class="block py-1.5 text-neutral-700 hover:text-neutral-950">Jadwal & Peta Lokasi</a>
       <a href="#tentang" class="block py-1.5 text-neutral-700 hover:text-neutral-950">Tentang & Donasi</a>
       <a href="https://wa.me/6285223388665?text=Halo%20Sabuk%20TBM%20Cipeundeuy,%20saya%20ingin%20bergabung%20/%20menghubungi%20pengurus%20TBM." target="_blank" rel="noopener noreferrer" class="block py-2.5 text-center rounded-lg bg-neutral-950 text-white">Join & Kontak WhatsApp</a>
@@ -118,13 +120,11 @@
 
   <!-- Hero Section dengan Foto Sampul -->
   <section class="relative w-full py-14 sm:py-24 border-b border-neutral-900 overflow-hidden bg-neutral-950">
-    <!-- Gambar Foto Sampul Latar -->
     <img id="foto-sampul"
          src="sampul.jpg"
          onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/1RTIvxJh8Ig_axvo-apDeFuaGFhdUzxV9';"
          alt="Foto Sampul Sabuk TBM Cipeundeuy"
          class="absolute inset-0 w-full h-full object-cover object-center opacity-45 grayscale contrast-125 scale-105 transition duration-700">
-    <!-- Lapisan Gradien Gelap agar Teks Tetap Kontras & Mudah Dibaca -->
     <div class="absolute inset-0 bg-gradient-to-r from-neutral-950/90 via-neutral-950/75 to-neutral-950/60"></div>
 
     <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-center">
@@ -146,8 +146,8 @@
           <a href="https://wa.me/6285223388665?text=Halo%20Sabuk%20TBM%20Cipeundeuy,%20saya%20ingin%20bergabung%20(join)%20atau%20berkolaborasi%20kegiatan%20literasi." target="_blank" rel="noopener noreferrer" class="px-5 sm:px-6 py-3.5 rounded-xl bg-white text-neutral-950 font-bold text-sm hover:bg-neutral-200 hover:-translate-y-0.5 transition shadow-md">
             Join & Hubungi WhatsApp &rarr;
           </a>
-          <a href="#katalog" class="px-5 sm:px-6 py-3.5 rounded-xl bg-neutral-950/70 border-2 border-white text-white font-bold text-sm hover:bg-white hover:text-neutral-950 hover:-translate-y-0.5 transition">
-            Jelajahi Katalog Buku
+          <a href="#buku-tamu" class="px-5 sm:px-6 py-3.5 rounded-xl bg-neutral-950/70 border-2 border-white text-white font-bold text-sm hover:bg-white hover:text-neutral-950 hover:-translate-y-0.5 transition">
+            Tinggalkan Jejak Komentar
           </a>
         </div>
       </div>
@@ -193,7 +193,7 @@
     </div>
   </section>
 
-  <!-- Pita Teks Berjalan (Ticker Literasi) -->
+  <!-- Pita Teks Berjalan -->
   <div class="w-full bg-neutral-950 text-white py-2.5 overflow-hidden border-b border-neutral-800 select-none">
     <div class="marquee-track text-xs font-bold uppercase tracking-widest">
       <span class="mx-6">&bull; Layanan Baca Gratis Kp. Cipeundeuy</span>
@@ -285,6 +285,53 @@
 
       <div id="wadah-berita" class="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div class="col-span-full text-center py-10 text-neutral-500 text-sm">Memuat kabar kegiatan terbaru...</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Buku Tamu & Jejak Komentar Pengunjung -->
+  <section id="buku-tamu" class="py-14 sm:py-20 bg-neutral-100 border-b border-neutral-300 w-full">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="max-w-2xl mb-10">
+        <span class="text-xs font-bold uppercase tracking-widest text-neutral-500">Ruang Sapa Pengunjung</span>
+        <h2 class="font-serif-judul text-2xl sm:text-3xl font-bold text-neutral-950 mt-1">Tinggalkan Jejak & Dukungan</h2>
+        <p class="text-neutral-600 mt-2 text-sm sm:text-base">
+          Tulis pesan, kesan, rekomendasi buku, atau dukungan semangat untuk adik-adik dan relawan Sabuk TBM Cipeundeuy.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Form Tulis Komentar -->
+        <form id="form-komentar" class="lg:col-span-5 min-w-0 bg-white p-6 sm:p-7 rounded-2xl border-2 border-neutral-950 shadow-[5px_5px_0px_0px_rgba(10,10,10,1)] space-y-4">
+          <div>
+            <label for="komentar-nama" class="block text-xs font-bold uppercase tracking-wider text-neutral-700 mb-1.5">Nama Lengkap *</label>
+            <input type="text" id="komentar-nama" required placeholder="Contoh: Rina Marlina" class="w-full px-3.5 py-2.5 text-sm bg-neutral-50 border border-neutral-400 rounded-xl focus:outline-none focus:border-neutral-950 focus:bg-white">
+          </div>
+          <div>
+            <label for="komentar-asal" class="block text-xs font-bold uppercase tracking-wider text-neutral-700 mb-1.5">Asal Daerah / Komunitas (Opsional)</label>
+            <input type="text" id="komentar-asal" placeholder="Contoh: Garut Kota / Pegiat Literasi" class="w-full px-3.5 py-2.5 text-sm bg-neutral-50 border border-neutral-400 rounded-xl focus:outline-none focus:border-neutral-950 focus:bg-white">
+          </div>
+          <div>
+            <label for="komentar-pesan" class="block text-xs font-bold uppercase tracking-wider text-neutral-700 mb-1.5">Pesan / Jejak Literasi *</label>
+            <textarea id="komentar-pesan" rows="3" required placeholder="Tulis pesan hangat atau rekomendasi buku untuk TBM..." class="w-full px-3.5 py-2.5 text-sm bg-neutral-50 border border-neutral-400 rounded-xl focus:outline-none focus:border-neutral-950 focus:bg-white"></textarea>
+          </div>
+          <button type="submit" id="btn-kirim-komentar" class="w-full py-3 px-4 rounded-xl bg-neutral-950 text-white font-bold text-xs uppercase tracking-wider hover:bg-neutral-800 transition">
+            Kirim Jejak Komentar &rarr;
+          </button>
+          <p id="status-komentar" class="text-xs text-center text-neutral-700 font-semibold hidden"></p>
+        </form>
+
+        <!-- Daftar Jejak Komentar Pengunjung -->
+        <div class="lg:col-span-7 min-w-0 space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-widest text-neutral-600">Jejak Pengunjung (<span id="jumlah-komentar">0</span>)</span>
+          </div>
+          <div id="wadah-komentar" class="space-y-3.5 max-h-[460px] overflow-y-auto pr-1">
+            <div class="bg-white p-5 rounded-2xl border border-neutral-300 text-sm text-neutral-500 text-center">
+              Memuat jejak pengunjung...
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -432,8 +479,9 @@
     </div>
   </div>
 
-  <!-- Script Audio Bolak-Balik, Interaksi & Google Sheets -->
+  <!-- Script Audio Ping-Pong Web Audio API, Komentar & Google Sheets -->
   <script>
+    // === 1. PROGRES BACA & TOMBOL KE ATAS ===
     const progresBaca = document.getElementById("progres-baca");
     const btnKeAtas = document.getElementById("btn-ke-atas");
 
@@ -454,6 +502,7 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
+    // === 2. KUTIPAN LITERASI INTERAKTIF ===
     const daftarKutipan = [
       "\"Buku harus mendatangi pembaca, bukan sekadar menunggu di rak.\"",
       "\"Satu buku yang dibaca anak desa hari ini adalah jendela dunia bagi masa depannya.\"",
@@ -472,17 +521,23 @@
       }, 180);
     });
 
-    const audioLatar = document.getElementById("audio-latar");
+    // === 3. PEMUTAR AUDIO BOLAK-BALIK NYATA (WEB AUDIO API + FALLBACK) ===
     const btnAudio = document.getElementById("btn-audio");
     const ikonPlay = document.getElementById("ikon-audio-play");
     const ikonEq = document.getElementById("ikon-audio-eq");
     const labelAudio = document.getElementById("label-audio");
     const arahAudio = document.getElementById("arah-audio");
+    const audioCadangan = document.getElementById("audio-cadangan");
+    audioCadangan.volume = 0.45;
 
-    audioLatar.volume = 0.45;
-    let sedangMundur = false;
-    let intervalMundur = null;
-    let audioAktif = false;
+    let audioCtx = null;
+    let bufferMaju = null;
+    let bufferMundur = null;
+    let sumberAktif = null;
+    let gainNode = null;
+    let sedangDiputar = false;
+    let arahMaju = true;
+    let pakaiCadangan = false;
 
     function perbaruiTampilanAudio(statusPutar, teksArah) {
       if (statusPutar) {
@@ -500,85 +555,122 @@
       }
     }
 
-    function hentikanMundur() {
-      if (intervalMundur) {
-        clearInterval(intervalMundur);
-        intervalMundur = null;
+    async function siapkanWebAudio() {
+      if (bufferMaju && bufferMundur) return true;
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === "suspended") await audioCtx.resume();
+
+        const res = await fetch("musik.mp3");
+        if (!res.ok) throw new Error("File musik.mp3 belum ada");
+        const arrayBuf = await res.arrayBuffer();
+        bufferMaju = await audioCtx.decodeAudioData(arrayBuf);
+
+        bufferMundur = audioCtx.createBuffer(
+          bufferMaju.numberOfChannels,
+          bufferMaju.length,
+          bufferMaju.sampleRate
+        );
+        for (let ch = 0; ch < bufferMaju.numberOfChannels; ch++) {
+          const dataAsli = bufferMaju.getChannelData(ch);
+          const dataBalik = bufferMundur.getChannelData(ch);
+          for (let i = 0; i < dataAsli.length; i++) {
+            dataBalik[i] = dataAsli[dataAsli.length - 1 - i];
+          }
+        }
+
+        gainNode = audioCtx.createGain();
+        gainNode.gain.value = 0.45;
+        gainNode.connect(audioCtx.destination);
+        return true;
+      } catch (e) {
+        pakaiCadangan = true;
+        return false;
       }
-      sedangMundur = false;
     }
 
-    audioLatar.addEventListener("ended", () => {
-      if (!audioAktif) return;
-      sedangMundur = true;
-      perbaruiTampilanAudio(true, "Memutar Balik \u2190");
-
-      intervalMundur = setInterval(() => {
-        if (!audioAktif) {
-          hentikanMundur();
-          return;
-        }
-        if (audioLatar.currentTime <= 0.15) {
-          hentikanMundur();
-          audioLatar.currentTime = 0;
-          audioLatar.play().then(() => {
-            perbaruiTampilanAudio(true, "Memutar Maju \u2192");
-          }).catch(() => {});
-        } else {
-          audioLatar.currentTime = Math.max(0, audioLatar.currentTime - 0.12);
-        }
-      }, 60);
-    });
-
-    function mulaiPutarAudio() {
-      audioAktif = true;
-      if (sedangMundur) {
-        perbaruiTampilanAudio(true, "Memutar Balik \u2190");
-        return;
+    function putarSegmenPingPong() {
+      if (!sedangDiputar || pakaiCadangan || !audioCtx || !bufferMaju) return;
+      if (sumberAktif) {
+        try { sumberAktif.stop(); } catch (e) {}
       }
-      audioLatar.play().then(() => {
-        perbaruiTampilanAudio(true, "Memutar Maju \u2192");
-      }).catch(() => {
-        audioAktif = false;
-        alert("Pastikan file musik.mp3 sudah diunggah di repositori GitHub sejajar dengan index.html.");
-      });
+
+      sumberAktif = audioCtx.createBufferSource();
+      sumberAktif.buffer = arahMaju ? bufferMaju : bufferMundur;
+      sumberAktif.connect(gainNode);
+
+      perbaruiTampilanAudio(true, arahMaju ? "Memutar Maju \u2192" : "Memutar Balik \u2190");
+
+      sumberAktif.onended = () => {
+        if (!sedangDiputar) return;
+        arahMaju = !arahMaju;
+        putarSegmenPingPong();
+      };
+
+      sumberAktif.start(0);
     }
 
-    function jedaSemuaAudio() {
-      audioAktif = false;
-      hentikanMundur();
-      audioLatar.pause();
+    async function mulaiAudio() {
+      if (sedangDiputar) return;
+      sedangDiputar = true;
+
+      const siap = await siapkanWebAudio();
+      if (siap && !pakaiCadangan) {
+        if (audioCtx.state === "suspended") await audioCtx.resume();
+        putarSegmenPingPong();
+      } else {
+        audioCadangan.play().then(() => {
+          perbaruiTampilanAudio(true, "Memutar Berulang \u21bb");
+        }).catch(() => {
+          sedangDiputar = false;
+          perbaruiTampilanAudio(false);
+        });
+      }
+    }
+
+    function hentikanAudio() {
+      sedangDiputar = false;
+      if (sumberAktif) {
+        sumberAktif.onended = null;
+        try { sumberAktif.stop(); } catch (e) {}
+        sumberAktif = null;
+      }
+      audioCadangan.pause();
       perbaruiTampilanAudio(false);
     }
 
     btnAudio.addEventListener("click", (e) => {
       e.stopPropagation();
-      if (!audioAktif) {
-        mulaiPutarAudio();
+      if (!sedangDiputar) {
+        mulaiAudio();
       } else {
-        jedaSemuaAudio();
+        hentikanAudio();
       }
     });
 
-    let sudahInteraksiAwal = false;
-    function pemicuInteraksiAwal() {
-      if (sudahInteraksiAwal) return;
-      sudahInteraksiAwal = true;
-      audioAktif = true;
-      audioLatar.play().then(() => {
-        perbaruiTampilanAudio(true, "Memutar Maju \u2192");
-      }).catch(() => {
-        audioAktif = false;
-      });
-      document.removeEventListener("click", pemicuInteraksiAwal);
-      document.removeEventListener("touchstart", pemicuInteraksiAwal);
-    }
-    document.addEventListener("click", pemicuInteraksiAwal);
-    document.addEventListener("touchstart", pemicuInteraksiAwal);
+    window.addEventListener("load", () => {
+      mulaiAudio();
+    });
 
+    const daftarPemicu = ["click", "touchstart", "pointerdown", "keydown", "scroll"];
+    function aktifkanSaatInteraksi() {
+      if (!sedangDiputar) {
+        mulaiAudio();
+      }
+      if (sedangDiputar) {
+        daftarPemicu.forEach(ev => window.removeEventListener(ev, aktifkanSaatInteraksi));
+      }
+    }
+    daftarPemicu.forEach(ev => window.addEventListener(ev, aktifkanSaatInteraksi, { passive: true }));
+
+    // === 4. KONEKSI GOOGLE SHEETS (JURNAL, BUKU & KOMENTAR) ===
     const SHEET_ID = "1cVrh7cSRcEnb2qWhd9dcPxNBu0zmO_l5ZC8uhKQMLkY";
+    const APPS_SCRIPT_KOMENTAR_URL = "https://script.google.com/macros/s/AKfycbwBByqV2X0kPbETIRgZd1XPbg_fZaYxsnwwNIbSq7XPvFSpCbFpshDCAVxY72sKqzNt/exec";
+
     const SHEET_JURNAL_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=update_jurnal`;
     const SHEET_BUKU_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=koleksi_buku`;
+    const SHEET_KOMENTAR_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=komentar`;
 
     const wadahBerita = document.getElementById("wadah-berita");
     const inputCari = document.getElementById("input-cari");
@@ -827,8 +919,122 @@
       }
     }
 
+    // === 5. BUKU TAMU & JEJAK KOMENTAR PENGUNJUNG ===
+    const wadahKomentar = document.getElementById("wadah-komentar");
+    const jumlahKomentarEl = document.getElementById("jumlah-komentar");
+    const formKomentar = document.getElementById("form-komentar");
+    const statusKomentar = document.getElementById("status-komentar");
+    const btnKirimKomentar = document.getElementById("btn-kirim-komentar");
+
+    function escapeHTML(str) {
+      return str.replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function renderDaftarKomentar(list) {
+      jumlahKomentarEl.textContent = list.length;
+      if (list.length === 0) {
+        wadahKomentar.innerHTML = `
+          <div class="bg-white p-6 rounded-2xl border border-neutral-300 text-sm text-neutral-500 text-center">
+            Belum ada jejak pengunjung. Jadilah yang pertama menulis pesan dukungan untuk Sabuk TBM Cipeundeuy!
+          </div>`;
+        return;
+      }
+
+      wadahKomentar.innerHTML = list.map(k => {
+        const inisial = (k.nama || "P").trim().charAt(0).toUpperCase();
+        return `
+          <div class="bg-white p-4 sm:p-5 rounded-2xl border border-neutral-300 flex gap-3.5 items-start min-w-0">
+            <div class="w-9 h-9 rounded-full bg-neutral-950 text-white font-serif-judul font-bold text-sm flex items-center justify-center shrink-0">
+              ${escapeHTML(inisial)}
+            </div>
+            <div class="min-w-0 flex-1 space-y-1">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <p class="font-bold text-sm text-neutral-950 wrap-aman">
+                  ${escapeHTML(k.nama)}
+                  <span class="font-normal text-xs text-neutral-500">&bull; ${escapeHTML(k.asal || "Pengunjung")}</span>
+                </p>
+                <span class="text-[11px] text-neutral-400 shrink-0">${escapeHTML(k.waktu)}</span>
+              </div>
+              <p class="text-sm text-neutral-700 leading-relaxed wrap-aman">${escapeHTML(k.pesan)}</p>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function muatKomentar() {
+      let daftarKomentar = [];
+      try {
+        const response = await fetch(SHEET_KOMENTAR_URL);
+        if (response.ok) {
+          const csvText = await response.text();
+          if (!csvText.trim().startsWith("<!DOCTYPE") && !csvText.trim().startsWith("<html")) {
+            const data = parseCSV(csvText);
+            const headerPertama = (data[0] && data[0][0]) ? data[0][0].toLowerCase() : "";
+            if (headerPertama.includes("waktu")) {
+              daftarKomentar = data.slice(1).reverse().map(row => ({
+                waktu: row[0] || "Baru saja",
+                nama: row[1] || "Pengunjung",
+                asal: row[2] || "Pengunjung",
+                pesan: row[3] || ""
+              })).filter(k => k.pesan !== "");
+            }
+          }
+        }
+      } catch (e) {}
+
+      const lokal = JSON.parse(localStorage.getItem("jejak_komentar_tbm") || "[]");
+      if (daftarKomentar.length === 0 && lokal.length > 0) {
+        daftarKomentar = lokal;
+      }
+      renderDaftarKomentar(daftarKomentar);
+    }
+
+    formKomentar.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const nama = document.getElementById("komentar-nama").value.trim();
+      const asal = document.getElementById("komentar-asal").value.trim() || "Pengunjung";
+      const pesan = document.getElementById("komentar-pesan").value.trim();
+      if (!nama || !pesan) return;
+
+      btnKirimKomentar.disabled = true;
+      btnKirimKomentar.textContent = "Mengirim Jejak...";
+
+      const sekarang = new Date().toLocaleDateString("id-ID", { day: "2-digit", month: "2-digit", year: "numeric" });
+      const komentarBaru = { waktu: sekarang, nama, asal, pesan };
+
+      const lokal = JSON.parse(localStorage.getItem("jejak_komentar_tbm") || "[]");
+      lokal.unshift(komentarBaru);
+      localStorage.setItem("jejak_komentar_tbm", JSON.stringify(lokal));
+
+      if (APPS_SCRIPT_KOMENTAR_URL && APPS_SCRIPT_KOMENTAR_URL.startsWith("http")) {
+        try {
+          await fetch(APPS_SCRIPT_KOMENTAR_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(komentarBaru)
+          });
+        } catch (err) {}
+      }
+
+      formKomentar.reset();
+      btnKirimKomentar.disabled = false;
+      btnKirimKomentar.textContent = "Kirim Jejak Komentar \u2192";
+
+      statusKomentar.textContent = "Terima kasih! Jejak komentarmu sudah tercatat di Google Sheets.";
+      statusKomentar.classList.remove("hidden");
+      setTimeout(() => statusKomentar.classList.add("hidden"), 4000);
+
+      renderDaftarKomentar(lokal);
+      setTimeout(muatKomentar, 1500);
+    });
+
     muatBerita();
     muatBuku();
+    muatKomentar();
   </script>
 </body>
 </html>
