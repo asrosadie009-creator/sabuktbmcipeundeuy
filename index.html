@@ -118,14 +118,19 @@
     </div>
   </header>
 
-  <!-- Hero Section dengan Foto Sampul -->
+  <!-- Hero Section dengan Foto Sampul Otomatis Bergantian -->
   <section class="relative w-full py-14 sm:py-24 border-b border-neutral-900 overflow-hidden bg-neutral-950">
-    <img id="foto-sampul"
-         src="sampul.jpg"
-         onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/1RTIvxJh8Ig_axvo-apDeFuaGFhdUzxV9';"
-         alt="Foto Sampul Sabuk TBM Cipeundeuy"
-         class="absolute inset-0 w-full h-full object-cover object-center opacity-45 grayscale contrast-125 scale-105 transition duration-700">
+    <!-- Wadah Layer Foto Sampul Slideshow -->
+    <div id="wadah-sampul-slide" class="absolute inset-0 w-full h-full">
+      <img src="sampul.jpg"
+           onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/1RTIvxJh8Ig_axvo-apDeFuaGFhdUzxV9';"
+           alt="Foto Sampul Sabuk TBM Cipeundeuy"
+           class="sampul-item absolute inset-0 w-full h-full object-cover object-center opacity-50 grayscale contrast-125 scale-105 transition-opacity duration-1000">
+    </div>
     <div class="absolute inset-0 bg-gradient-to-r from-neutral-950/90 via-neutral-950/75 to-neutral-950/60"></div>
+
+    <!-- Indikator Titik Sampul (Muncul Otomatis jika foto sampul lebih dari 1) -->
+    <div id="indikator-sampul" class="hidden absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 bg-neutral-950/60 px-3 py-1.5 rounded-full border border-white/20"></div>
 
     <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-center">
       <div class="md:col-span-7 min-w-0 space-y-5 animasi-masuk text-white">
@@ -268,7 +273,7 @@
     </div>
   </section>
 
-  <!-- Kabar & Berita (Otomatis dari Google Sheets) -->
+  <!-- Kabar & Berita (Otomatis dari Google Sheets dengan Slideshow Foto) -->
   <section id="berita" class="py-14 sm:py-20 bg-white border-y border-neutral-300 w-full">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
       <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 pb-5 border-b-2 border-neutral-950 gap-4">
@@ -301,7 +306,6 @@
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <!-- Form Tulis Komentar -->
         <form id="form-komentar" class="lg:col-span-5 min-w-0 bg-white p-6 sm:p-7 rounded-2xl border-2 border-neutral-950 shadow-[5px_5px_0px_0px_rgba(10,10,10,1)] space-y-4">
           <div>
             <label for="komentar-nama" class="block text-xs font-bold uppercase tracking-wider text-neutral-700 mb-1.5">Nama Lengkap *</label>
@@ -321,7 +325,6 @@
           <p id="status-komentar" class="text-xs text-center text-neutral-700 font-semibold hidden"></p>
         </form>
 
-        <!-- Daftar Jejak Komentar Pengunjung -->
         <div class="lg:col-span-7 min-w-0 space-y-4">
           <div class="flex items-center justify-between">
             <span class="text-xs font-bold uppercase tracking-widest text-neutral-600">Jejak Pengunjung (<span id="jumlah-komentar">0</span>)</span>
@@ -457,13 +460,13 @@
     <span class="text-xs font-bold tracking-wide">Join / Chat WA</span>
   </a>
 
-  <!-- Modal Pop-up Pembaca Jurnal Lengkap -->
+  <!-- Modal Pop-up Pembaca Jurnal Lengkap dengan Slideshow Otomatis -->
   <div id="modal-jurnal" class="fixed inset-0 z-50 hidden bg-neutral-950/80 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
     <div class="bg-white border-2 border-neutral-950 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl relative">
       <button id="tutup-modal" aria-label="Tutup" class="sticky top-3 float-right mr-3 mt-3 z-10 w-9 h-9 rounded-full bg-neutral-950 text-white font-bold flex items-center justify-center hover:bg-neutral-700 transition">
         &times;
       </button>
-      <img id="modal-foto" src="" alt="" class="w-full max-h-80 object-cover border-b border-neutral-200 bg-neutral-100">
+      <img id="modal-foto" src="" alt="" class="w-full max-h-80 object-cover border-b border-neutral-200 bg-neutral-100 transition-opacity duration-500">
       <div id="modal-galeri-thumb" class="hidden px-6 pt-3 flex gap-2 overflow-x-auto"></div>
 
       <div class="p-6 sm:p-8 space-y-4">
@@ -479,7 +482,7 @@
     </div>
   </div>
 
-  <!-- Script Audio Ping-Pong Web Audio API, Komentar & Google Sheets -->
+  <!-- Script Audio, Slideshow Sampul, Slideshow Jurnal & Komentar -->
   <script>
     // === 1. PROGRES BACA & TOMBOL KE ATAS ===
     const progresBaca = document.getElementById("progres-baca");
@@ -502,7 +505,63 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
-    // === 2. KUTIPAN LITERASI INTERAKTIF ===
+    // === 2. SLIDESHOW FOTO SAMPUL OTOMATIS (sampul.jpg, sampul2.jpg ... sampul6.jpg) ===
+    const wadahSampulSlide = document.getElementById("wadah-sampul-slide");
+    const indikatorSampul = document.getElementById("indikator-sampul");
+    const kandidatSampul = ["sampul.jpg", "sampul2.jpg", "sampul3.jpg", "sampul4.jpg", "sampul5.jpg", "sampul6.jpg"];
+
+    function cekGambarAda(src) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => resolve(src);
+        img.onerror = () => resolve(null);
+        img.src = src;
+      });
+    }
+
+    async function jalankanSlideshowSampul() {
+      const hasilCek = await Promise.all(kandidatSampul.map(cekGambarAda));
+      const daftarSampulValid = hasilCek.filter(Boolean);
+
+      if (daftarSampulValid.length <= 1) return;
+
+      wadahSampulSlide.innerHTML = daftarSampulValid.map((src, idx) => `
+        <img src="${src}"
+             alt="Foto Sampul ${idx + 1} Sabuk TBM Cipeundeuy"
+             class="sampul-layer absolute inset-0 w-full h-full object-cover object-center grayscale contrast-125 scale-105 transition-opacity duration-1000 ${idx === 0 ? 'opacity-50' : 'opacity-0'}">
+      `).join("");
+
+      indikatorSampul.classList.remove("hidden");
+      indikatorSampul.innerHTML = daftarSampulValid.map((_, idx) => `
+        <button type="button" aria-label="Sampul ${idx + 1}" onclick="pindahSampul(${idx})" class="titik-sampul w-2 h-2 rounded-full transition-all ${idx === 0 ? 'bg-white w-5' : 'bg-white/40'}"></button>
+      `).join("");
+
+      let indeksSampul = 0;
+      const layers = document.querySelectorAll(".sampul-layer");
+      const titik = document.querySelectorAll(".titik-sampul");
+
+      window.pindahSampul = function(targetIdx) {
+        layers[indeksSampul].classList.remove("opacity-50");
+        layers[indeksSampul].classList.add("opacity-0");
+        titik[indeksSampul].classList.remove("bg-white", "w-5");
+        titik[indeksSampul].classList.add("bg-white/40");
+
+        indeksSampul = targetIdx;
+
+        layers[indeksSampul].classList.remove("opacity-0");
+        layers[indeksSampul].classList.add("opacity-50");
+        titik[indeksSampul].classList.remove("bg-white/40");
+        titik[indeksSampul].classList.add("bg-white", "w-5");
+      };
+
+      setInterval(() => {
+        const berikutnya = (indeksSampul + 1) % daftarSampulValid.length;
+        window.pindahSampul(berikutnya);
+      }, 4500);
+    }
+    jalankanSlideshowSampul();
+
+    // === 3. KUTIPAN LITERASI INTERAKTIF ===
     const daftarKutipan = [
       "\"Buku harus mendatangi pembaca, bukan sekadar menunggu di rak.\"",
       "\"Satu buku yang dibaca anak desa hari ini adalah jendela dunia bagi masa depannya.\"",
@@ -521,7 +580,7 @@
       }, 180);
     });
 
-    // === 3. PEMUTAR AUDIO BOLAK-BALIK NYATA (WEB AUDIO API + FALLBACK) ===
+    // === 4. PEMUTAR AUDIO BOLAK-BALIK NYATA ===
     const btnAudio = document.getElementById("btn-audio");
     const ikonPlay = document.getElementById("ikon-audio-play");
     const ikonEq = document.getElementById("ikon-audio-eq");
@@ -664,7 +723,7 @@
     }
     daftarPemicu.forEach(ev => window.addEventListener(ev, aktifkanSaatInteraksi, { passive: true }));
 
-    // === 4. KONEKSI GOOGLE SHEETS (JURNAL, BUKU & KOMENTAR) ===
+    // === 5. KONEKSI GOOGLE SHEETS (JURNAL, BUKU & KOMENTAR) ===
     const SHEET_ID = "1cVrh7cSRcEnb2qWhd9dcPxNBu0zmO_l5ZC8uhKQMLkY";
     const APPS_SCRIPT_KOMENTAR_URL = "https://script.google.com/macros/s/AKfycbwBByqV2X0kPbETIRgZd1XPbg_fZaYxsnwwNIbSq7XPvFSpCbFpshDCAVxY72sKqzNt/exec";
 
@@ -681,6 +740,8 @@
 
     let semuaBerita = [];
     let semuaBuku = [];
+    let intervalSlideshowKartu = null;
+    let intervalSlideshowModal = null;
 
     const btnMenuMobile = document.getElementById("btn-menu-mobile");
     const menuMobile = document.getElementById("menu-mobile");
@@ -742,9 +803,30 @@
     const modal = document.getElementById("modal-jurnal");
     const tutupModal = document.getElementById("tutup-modal");
 
+    function setFotoModal(src, idxAktif) {
+      const modalFoto = document.getElementById("modal-foto");
+      modalFoto.style.opacity = "0.2";
+      setTimeout(() => {
+        modalFoto.src = src;
+        modalFoto.style.opacity = "1";
+      }, 150);
+
+      document.querySelectorAll(".thumb-modal-item").forEach((el, idx) => {
+        if (idx === idxAktif) {
+          el.classList.remove("border-neutral-300");
+          el.classList.add("border-neutral-950");
+        } else {
+          el.classList.remove("border-neutral-950");
+          el.classList.add("border-neutral-300");
+        }
+      });
+    }
+
     function bukaJurnal(index) {
       const item = semuaBerita[index];
       if (!item) return;
+
+      if (intervalSlideshowModal) clearInterval(intervalSlideshowModal);
 
       document.getElementById("modal-tanggal").textContent = item.tanggal;
       document.getElementById("modal-judul").textContent = item.judul;
@@ -757,8 +839,19 @@
       if (item.fotos.length > 1) {
         modalGaleri.classList.remove("hidden");
         modalGaleri.innerHTML = item.fotos.map((src, idx) => `
-          <img src="${src}" onclick="document.getElementById('modal-foto').src='${src}'" class="w-16 h-16 shrink-0 object-cover rounded-lg border-2 ${idx === 0 ? 'border-neutral-950' : 'border-neutral-300'} cursor-pointer hover:border-neutral-950 transition">
+          <img src="${src}" onclick="pilihFotoModal(${index}, ${idx})" class="thumb-modal-item w-16 h-16 shrink-0 object-cover rounded-lg border-2 ${idx === 0 ? 'border-neutral-950' : 'border-neutral-300'} cursor-pointer hover:border-neutral-950 transition">
         `).join("");
+
+        let idxModal = 0;
+        window.pilihFotoModal = function(itemIdx, fotoIdx) {
+          idxModal = fotoIdx;
+          setFotoModal(semuaBerita[itemIdx].fotos[idxModal], idxModal);
+        };
+
+        intervalSlideshowModal = setInterval(() => {
+          idxModal = (idxModal + 1) % item.fotos.length;
+          setFotoModal(item.fotos[idxModal], idxModal);
+        }, 3500);
       } else {
         modalGaleri.classList.add("hidden");
         modalGaleri.innerHTML = "";
@@ -772,6 +865,7 @@
     }
 
     function sembunyikanModal() {
+      if (intervalSlideshowModal) clearInterval(intervalSlideshowModal);
       modal.classList.add("hidden");
       document.body.style.overflow = "";
     }
@@ -779,6 +873,34 @@
     tutupModal.addEventListener("click", sembunyikanModal);
     modal.addEventListener("click", (e) => { if (e.target === modal) sembunyikanModal(); });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") sembunyikanModal(); });
+
+    function mulaiSlideshowKartuBerita(daftar) {
+      if (intervalSlideshowKartu) clearInterval(intervalSlideshowKartu);
+
+      const indeksPerKartu = {};
+      daftar.forEach(item => { indeksPerKartu[item.id] = 0; });
+
+      intervalSlideshowKartu = setInterval(() => {
+        daftar.forEach(item => {
+          if (item.fotos.length <= 1) return;
+          const imgEl = document.getElementById(`foto-kartu-${item.id}`);
+          const badgeEl = document.getElementById(`badge-kartu-${item.id}`);
+          if (!imgEl) return;
+
+          indeksPerKartu[item.id] = (indeksPerKartu[item.id] + 1) % item.fotos.length;
+          const idxBaru = indeksPerKartu[item.id];
+
+          imgEl.style.opacity = "0.25";
+          setTimeout(() => {
+            imgEl.src = item.fotos[idxBaru];
+            imgEl.style.opacity = "1";
+            if (badgeEl) {
+              badgeEl.textContent = `Foto ${idxBaru + 1}/${item.fotos.length}`;
+            }
+          }, 220);
+        });
+      }, 3500);
+    }
 
     function tampilkanBerita(daftar) {
       if (daftar.length === 0) {
@@ -788,9 +910,9 @@
 
       wadahBerita.innerHTML = daftar.map((item) => `
         <article onclick="bukaJurnal(${item.id})" class="min-w-0 cursor-pointer bg-neutral-50 rounded-2xl overflow-hidden border border-neutral-300 flex flex-col hover:border-neutral-950 hover:-translate-y-1.5 hover:shadow-lg transition-all duration-300 group">
-          <div class="overflow-hidden border-b border-neutral-200 relative w-full h-48">
-            <img src="${item.fotos[0]}" alt="${item.judul}" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition duration-500 bg-neutral-200" loading="lazy">
-            ${item.fotos.length > 1 ? `<span class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-md bg-neutral-950/85 text-white text-[10px] font-bold">+${item.fotos.length - 1} Foto</span>` : ""}
+          <div class="overflow-hidden border-b border-neutral-200 relative w-full h-48 bg-neutral-200">
+            <img id="foto-kartu-${item.id}" src="${item.fotos[0]}" alt="${item.judul}" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500" loading="lazy">
+            ${item.fotos.length > 1 ? `<span id="badge-kartu-${item.id}" class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-md bg-neutral-950/85 text-white text-[10px] font-bold">Foto 1/${item.fotos.length}</span>` : ""}
           </div>
           <div class="p-5 sm:p-6 flex-1 flex flex-col min-w-0">
             <span class="text-[11px] font-bold uppercase tracking-wider text-neutral-500 mb-2 block">${item.tanggal}</span>
@@ -803,6 +925,8 @@
           </div>
         </article>
       `).join("");
+
+      mulaiSlideshowKartuBerita(daftar);
     }
 
     inputCari.addEventListener("input", (e) => {
@@ -919,7 +1043,7 @@
       }
     }
 
-    // === 5. BUKU TAMU & JEJAK KOMENTAR PENGUNJUNG ===
+    // === 6. BUKU TAMU & JEJAK KOMENTAR PENGUNJUNG ===
     const wadahKomentar = document.getElementById("wadah-komentar");
     const jumlahKomentarEl = document.getElementById("jumlah-komentar");
     const formKomentar = document.getElementById("form-komentar");
