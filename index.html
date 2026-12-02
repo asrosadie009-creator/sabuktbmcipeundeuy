@@ -24,11 +24,6 @@
     }
     .font-serif-judul { font-family: 'Lora', serif; }
 
-    .bg-paper-grid {
-      background-image: radial-gradient(#d4d4d4 0.85px, transparent 0.85px);
-      background-size: 20px 20px;
-    }
-
     @keyframes naikHalus {
       from { opacity: 0; transform: translateY(16px); }
       to { opacity: 1; transform: translateY(0); }
@@ -50,7 +45,6 @@
       animation-play-state: paused;
     }
 
-    /* Animasi Bar Equalizer Audio */
     @keyframes eqBar {
       0%, 100% { height: 4px; }
       50% { height: 14px; }
@@ -122,28 +116,37 @@
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section class="w-full bg-white bg-paper-grid py-12 sm:py-20 border-b border-neutral-300">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-center">
-      <div class="md:col-span-7 min-w-0 space-y-5 animasi-masuk">
-        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-neutral-900 bg-white text-neutral-900 text-xs font-bold tracking-wider uppercase shadow-sm">
+  <!-- Hero Section dengan Foto Sampul -->
+  <section class="relative w-full py-14 sm:py-24 border-b border-neutral-900 overflow-hidden bg-neutral-950">
+    <!-- Gambar Foto Sampul Latar -->
+    <img id="foto-sampul"
+         src="sampul.jpg"
+         onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/1RTIvxJh8Ig_axvo-apDeFuaGFhdUzxV9';"
+         alt="Foto Sampul Sabuk TBM Cipeundeuy"
+         class="absolute inset-0 w-full h-full object-cover object-center opacity-45 grayscale contrast-125 scale-105 transition duration-700">
+    <!-- Lapisan Gradien Gelap agar Teks Tetap Kontras & Mudah Dibaca -->
+    <div class="absolute inset-0 bg-gradient-to-r from-neutral-950/90 via-neutral-950/75 to-neutral-950/60"></div>
+
+    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-center">
+      <div class="md:col-span-7 min-w-0 space-y-5 animasi-masuk text-white">
+        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-white/40 bg-white/10 backdrop-blur-xs text-white text-xs font-bold tracking-wider uppercase">
           <span class="relative flex h-2.5 w-2.5">
-            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-neutral-900 opacity-75"></span>
-            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-neutral-950"></span>
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-white"></span>
           </span>
           Gerakan Literasi Garut Selatan
         </div>
-        <h1 class="font-serif-judul text-3xl sm:text-5xl font-bold text-neutral-950 leading-tight">
+        <h1 class="font-serif-judul text-3xl sm:text-5xl font-bold text-white leading-tight drop-shadow-xs">
           Menjemput Minat Baca Hingga ke Pelosok Desa.
         </h1>
-        <p class="text-base sm:text-lg text-neutral-600 leading-relaxed bg-white/90 rounded-lg">
-          Berdiri sejak <strong>7 November 2018</strong> di Kampung Cipeundeuy, Desa Wangunjaya, Kecamatan Bungbulang, <strong>Sabuk TBM Cipeundeuy</strong> hadir menyediakan akses buku bacaan gratis dan ruang belajar kreatif bagi anak-anak SD hingga SMP di Kabupaten Garut.
+        <p class="text-base sm:text-lg text-neutral-200 leading-relaxed">
+          Berdiri sejak <strong class="text-white">7 November 2018</strong> di Kampung Cipeundeuy, Desa Wangunjaya, Kecamatan Bungbulang, <strong class="text-white">Sabuk TBM Cipeundeuy</strong> hadir menyediakan akses buku bacaan gratis dan ruang belajar kreatif bagi anak-anak SD hingga SMP di Kabupaten Garut.
         </p>
         <div class="flex flex-wrap gap-3 pt-2">
-          <a href="https://wa.me/6285223388665?text=Halo%20Sabuk%20TBM%20Cipeundeuy,%20saya%20ingin%20bergabung%20(join)%20atau%20berkolaborasi%20kegiatan%20literasi." target="_blank" rel="noopener noreferrer" class="px-5 sm:px-6 py-3.5 rounded-xl bg-neutral-950 text-white font-bold text-sm hover:bg-neutral-800 hover:-translate-y-0.5 transition shadow-sm">
+          <a href="https://wa.me/6285223388665?text=Halo%20Sabuk%20TBM%20Cipeundeuy,%20saya%20ingin%20bergabung%20(join)%20atau%20berkolaborasi%20kegiatan%20literasi." target="_blank" rel="noopener noreferrer" class="px-5 sm:px-6 py-3.5 rounded-xl bg-white text-neutral-950 font-bold text-sm hover:bg-neutral-200 hover:-translate-y-0.5 transition shadow-md">
             Join & Hubungi WhatsApp &rarr;
           </a>
-          <a href="#katalog" class="px-5 sm:px-6 py-3.5 rounded-xl bg-white border-2 border-neutral-900 text-neutral-950 font-bold text-sm hover:bg-neutral-100 hover:-translate-y-0.5 transition">
+          <a href="#katalog" class="px-5 sm:px-6 py-3.5 rounded-xl bg-neutral-950/70 border-2 border-white text-white font-bold text-sm hover:bg-white hover:text-neutral-950 hover:-translate-y-0.5 transition">
             Jelajahi Katalog Buku
           </a>
         </div>
@@ -151,7 +154,7 @@
 
       <!-- Kartu Identitas Monokrom Interaktif -->
       <div class="md:col-span-5 min-w-0 animasi-masuk">
-        <div class="bg-white p-6 sm:p-7 rounded-2xl border-2 border-neutral-900 shadow-[6px_6px_0px_0px_rgba(10,10,10,1)] hover:shadow-[9px_9px_0px_0px_rgba(10,10,10,1)] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all duration-300 space-y-5">
+        <div class="bg-white/95 backdrop-blur-xs p-6 sm:p-7 rounded-2xl border-2 border-neutral-950 shadow-[6px_6px_0px_0px_rgba(255,255,255,0.25)] hover:-translate-y-0.5 transition-all duration-300 space-y-5">
           <div class="flex items-start justify-between gap-2 border-b border-neutral-300 pb-4">
             <div class="min-w-0">
               <p class="text-[11px] text-neutral-500 uppercase tracking-widest font-bold">Sekretariat TBM</p>
@@ -431,7 +434,6 @@
 
   <!-- Script Audio Bolak-Balik, Interaksi & Google Sheets -->
   <script>
-    // === 1. PROGRES BACA & TOMBOL KE ATAS ===
     const progresBaca = document.getElementById("progres-baca");
     const btnKeAtas = document.getElementById("btn-ke-atas");
 
@@ -452,7 +454,6 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
-    // === 2. KUTIPAN LITERASI INTERAKTIF ===
     const daftarKutipan = [
       "\"Buku harus mendatangi pembaca, bukan sekadar menunggu di rak.\"",
       "\"Satu buku yang dibaca anak desa hari ini adalah jendela dunia bagi masa depannya.\"",
@@ -471,7 +472,6 @@
       }, 180);
     });
 
-    // === 3. PEMUTAR AUDIO BOLAK-BALIK (PING-PONG LOOP) ===
     const audioLatar = document.getElementById("audio-latar");
     const btnAudio = document.getElementById("btn-audio");
     const ikonPlay = document.getElementById("ikon-audio-play");
@@ -576,7 +576,6 @@
     document.addEventListener("click", pemicuInteraksiAwal);
     document.addEventListener("touchstart", pemicuInteraksiAwal);
 
-    // === 4. KONEKSI GOOGLE SHEETS (update_jurnal & koleksi_buku) ===
     const SHEET_ID = "1cVrh7cSRcEnb2qWhd9dcPxNBu0zmO_l5ZC8uhKQMLkY";
     const SHEET_JURNAL_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=update_jurnal`;
     const SHEET_BUKU_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=koleksi_buku`;
