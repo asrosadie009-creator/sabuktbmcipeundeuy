@@ -95,7 +95,7 @@
         <a href="#program" class="hover:text-neutral-950 transition">Program</a>
         <a href="#katalog" class="hover:text-neutral-950 transition">Katalog Buku</a>
         <a href="#berita" class="hover:text-neutral-950 transition">Jurnal</a>
-        <a href="#buku-tamu" class="hover:text-neutral-950 transition">Buku Tamu</a>
+        <a href="#buku-tamu" class="hover:text-neutral-950 transition">Jejak Sapa</a>
         <a href="#lokasi" class="hover:text-neutral-950 transition">Lokasi</a>
         <a href="https://wa.me/6285223388665?text=Halo%20Sabuk%20TBM%20Cipeundeuy,%20saya%20ingin%20bergabung%20/%20menghubungi%20pengurus%20TBM." target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg bg-neutral-950 text-white hover:bg-neutral-800 active:scale-95 transition">Join & Kontak WA</a>
       </nav>
@@ -111,7 +111,7 @@
       <a href="#program" class="block py-1.5 text-neutral-700 hover:text-neutral-950">Program Unggulan</a>
       <a href="#katalog" class="block py-1.5 text-neutral-700 hover:text-neutral-950">Katalog Buku Gratis</a>
       <a href="#berita" class="block py-1.5 text-neutral-700 hover:text-neutral-950">Jurnal Kegiatan</a>
-      <a href="#buku-tamu" class="block py-1.5 text-neutral-700 hover:text-neutral-950">Buku Tamu & Komentar</a>
+      <a href="#buku-tamu" class="block py-1.5 text-neutral-700 hover:text-neutral-950">Jejak Sapa Pengunjung</a>
       <a href="#lokasi" class="block py-1.5 text-neutral-700 hover:text-neutral-950">Jadwal & Peta Lokasi</a>
       <a href="#tentang" class="block py-1.5 text-neutral-700 hover:text-neutral-950">Tentang & Donasi</a>
       <a href="https://wa.me/6285223388665?text=Halo%20Sabuk%20TBM%20Cipeundeuy,%20saya%20ingin%20bergabung%20/%20menghubungi%20pengurus%20TBM." target="_blank" rel="noopener noreferrer" class="block py-2.5 text-center rounded-lg bg-neutral-950 text-white">Join & Kontak WhatsApp</a>
@@ -120,7 +120,6 @@
 
   <!-- Hero Section dengan Foto Sampul Otomatis Bergantian -->
   <section class="relative w-full py-14 sm:py-24 border-b border-neutral-900 overflow-hidden bg-neutral-950">
-    <!-- Wadah Layer Foto Sampul Slideshow -->
     <div id="wadah-sampul-slide" class="absolute inset-0 w-full h-full">
       <img src="sampul.jpg"
            onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/1RTIvxJh8Ig_axvo-apDeFuaGFhdUzxV9';"
@@ -129,7 +128,6 @@
     </div>
     <div class="absolute inset-0 bg-gradient-to-r from-neutral-950/90 via-neutral-950/75 to-neutral-950/60"></div>
 
-    <!-- Indikator Titik Sampul (Muncul Otomatis jika foto sampul lebih dari 1) -->
     <div id="indikator-sampul" class="hidden absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 bg-neutral-950/60 px-3 py-1.5 rounded-full border border-white/20"></div>
 
     <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-center">
@@ -151,8 +149,8 @@
           <a href="https://wa.me/6285223388665?text=Halo%20Sabuk%20TBM%20Cipeundeuy,%20saya%20ingin%20bergabung%20(join)%20atau%20berkolaborasi%20kegiatan%20literasi." target="_blank" rel="noopener noreferrer" class="px-5 sm:px-6 py-3.5 rounded-xl bg-white text-neutral-950 font-bold text-sm hover:bg-neutral-200 hover:-translate-y-0.5 transition shadow-md">
             Join & Hubungi WhatsApp &rarr;
           </a>
-          <a href="#buku-tamu" class="px-5 sm:px-6 py-3.5 rounded-xl bg-neutral-950/70 border-2 border-white text-white font-bold text-sm hover:bg-white hover:text-neutral-950 hover:-translate-y-0.5 transition">
-            Tinggalkan Jejak Komentar
+          <a href="#berita" class="px-5 sm:px-6 py-3.5 rounded-xl bg-neutral-950/70 border-2 border-white text-white font-bold text-sm hover:bg-white hover:text-neutral-950 hover:-translate-y-0.5 transition">
+            Lihat Jurnal Kegiatan
           </a>
         </div>
       </div>
@@ -273,7 +271,7 @@
     </div>
   </section>
 
-  <!-- Kabar & Berita (Otomatis dari Google Sheets dengan Slideshow Foto) -->
+  <!-- Kabar & Berita (Hanya Jurnal yang Kamu Buat) -->
   <section id="berita" class="py-14 sm:py-20 bg-white border-y border-neutral-300 w-full">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
       <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 pb-5 border-b-2 border-neutral-950 gap-4">
@@ -294,43 +292,39 @@
     </div>
   </section>
 
-  <!-- Buku Tamu & Jejak Komentar Pengunjung -->
-  <section id="buku-tamu" class="py-14 sm:py-20 bg-neutral-100 border-b border-neutral-300 w-full">
+  <!-- Jejak Sapa Pengunjung (Versi Minimalis & Hemat Ruang) -->
+  <section id="buku-tamu" class="py-10 sm:py-12 bg-neutral-100 border-b border-neutral-300 w-full">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="max-w-2xl mb-10">
-        <span class="text-xs font-bold uppercase tracking-widest text-neutral-500">Ruang Sapa Pengunjung</span>
-        <h2 class="font-serif-judul text-2xl sm:text-3xl font-bold text-neutral-950 mt-1">Tinggalkan Jejak & Dukungan</h2>
-        <p class="text-neutral-600 mt-2 text-sm sm:text-base">
-          Tulis pesan, kesan, rekomendasi buku, atau dukungan semangat untuk adik-adik dan relawan Sabuk TBM Cipeundeuy.
-        </p>
-      </div>
+      <div class="bg-white rounded-2xl border border-neutral-300 p-4 sm:p-6 shadow-xs">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-neutral-200">
+          <div>
+            <h2 class="font-serif-judul text-lg sm:text-xl font-bold text-neutral-950">Jejak Sapa Pengunjung</h2>
+            <p class="text-xs text-neutral-500">Tinggalkan pesan singkat atau dukungan untuk Sabuk TBM Cipeundeuy.</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-neutral-100 border border-neutral-300 text-[11px] font-bold text-neutral-700">
+            <span id="jumlah-komentar">0</span> Jejak
+          </span>
+        </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <form id="form-komentar" class="lg:col-span-5 min-w-0 bg-white p-6 sm:p-7 rounded-2xl border-2 border-neutral-950 shadow-[5px_5px_0px_0px_rgba(10,10,10,1)] space-y-4">
-          <div>
-            <label for="komentar-nama" class="block text-xs font-bold uppercase tracking-wider text-neutral-700 mb-1.5">Nama Lengkap *</label>
-            <input type="text" id="komentar-nama" required placeholder="Contoh: Rina Marlina" class="w-full px-3.5 py-2.5 text-sm bg-neutral-50 border border-neutral-400 rounded-xl focus:outline-none focus:border-neutral-950 focus:bg-white">
-          </div>
-          <div>
-            <label for="komentar-asal" class="block text-xs font-bold uppercase tracking-wider text-neutral-700 mb-1.5">Asal Daerah / Komunitas (Opsional)</label>
-            <input type="text" id="komentar-asal" placeholder="Contoh: Garut Kota / Pegiat Literasi" class="w-full px-3.5 py-2.5 text-sm bg-neutral-50 border border-neutral-400 rounded-xl focus:outline-none focus:border-neutral-950 focus:bg-white">
-          </div>
-          <div>
-            <label for="komentar-pesan" class="block text-xs font-bold uppercase tracking-wider text-neutral-700 mb-1.5">Pesan / Jejak Literasi *</label>
-            <textarea id="komentar-pesan" rows="3" required placeholder="Tulis pesan hangat atau rekomendasi buku untuk TBM..." class="w-full px-3.5 py-2.5 text-sm bg-neutral-50 border border-neutral-400 rounded-xl focus:outline-none focus:border-neutral-950 focus:bg-white"></textarea>
-          </div>
-          <button type="submit" id="btn-kirim-komentar" class="w-full py-3 px-4 rounded-xl bg-neutral-950 text-white font-bold text-xs uppercase tracking-wider hover:bg-neutral-800 transition">
-            Kirim Jejak Komentar &rarr;
-          </button>
-          <p id="status-komentar" class="text-xs text-center text-neutral-700 font-semibold hidden"></p>
-        </form>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <!-- Form Minimalis -->
+          <form id="form-komentar" class="lg:col-span-5 min-w-0 space-y-2.5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input type="text" id="komentar-nama" required placeholder="Nama kamu *" class="w-full px-3 py-2 text-xs bg-neutral-50 border border-neutral-300 rounded-lg focus:outline-none focus:border-neutral-950 focus:bg-white">
+              <input type="text" id="komentar-asal" placeholder="Asal / Komunitas" class="w-full px-3 py-2 text-xs bg-neutral-50 border border-neutral-300 rounded-lg focus:outline-none focus:border-neutral-950 focus:bg-white">
+            </div>
+            <div class="flex gap-2 items-stretch">
+              <textarea id="komentar-pesan" rows="2" required placeholder="Tulis pesan atau dukungan singkat..." class="flex-1 min-w-0 px-3 py-2 text-xs bg-neutral-50 border border-neutral-300 rounded-lg focus:outline-none focus:border-neutral-950 focus:bg-white resize-none"></textarea>
+              <button type="submit" id="btn-kirim-komentar" class="shrink-0 px-4 py-2 rounded-lg bg-neutral-950 text-white font-bold text-xs hover:bg-neutral-800 transition">
+                Kirim
+              </button>
+            </div>
+            <p id="status-komentar" class="text-[11px] text-neutral-700 font-semibold hidden"></p>
+          </form>
 
-        <div class="lg:col-span-7 min-w-0 space-y-4">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold uppercase tracking-widest text-neutral-600">Jejak Pengunjung (<span id="jumlah-komentar">0</span>)</span>
-          </div>
-          <div id="wadah-komentar" class="space-y-3.5 max-h-[460px] overflow-y-auto pr-1">
-            <div class="bg-white p-5 rounded-2xl border border-neutral-300 text-sm text-neutral-500 text-center">
+          <!-- Daftar Komentar Ringkas (Scrollable max-h-56) -->
+          <div id="wadah-komentar" class="lg:col-span-7 min-w-0 space-y-2 max-h-56 overflow-y-auto pr-1">
+            <div class="p-3 rounded-xl bg-neutral-50 border border-neutral-200 text-xs text-neutral-500 text-center">
               Memuat jejak pengunjung...
             </div>
           </div>
@@ -460,16 +454,16 @@
     <span class="text-xs font-bold tracking-wide">Join / Chat WA</span>
   </a>
 
-  <!-- Modal Pop-up Pembaca Jurnal Lengkap dengan Slideshow Otomatis -->
-  <div id="modal-jurnal" class="fixed inset-0 z-50 hidden bg-neutral-950/80 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-white border-2 border-neutral-950 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl relative">
+  <!-- Modal Pop-up Pembaca Jurnal Lengkap + Jejak Komentar Khusus Jurnal -->
+  <div id="modal-jurnal" class="fixed inset-0 z-50 hidden bg-neutral-950/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-white border-2 border-neutral-950 rounded-2xl max-w-2xl w-full max-h-[92vh] overflow-y-auto shadow-2xl relative">
       <button id="tutup-modal" aria-label="Tutup" class="sticky top-3 float-right mr-3 mt-3 z-10 w-9 h-9 rounded-full bg-neutral-950 text-white font-bold flex items-center justify-center hover:bg-neutral-700 transition">
         &times;
       </button>
-      <img id="modal-foto" src="" alt="" class="w-full max-h-80 object-cover border-b border-neutral-200 bg-neutral-100 transition-opacity duration-500">
+      <img id="modal-foto" src="" alt="" class="w-full max-h-72 sm:max-h-80 object-cover border-b border-neutral-200 bg-neutral-100 transition-opacity duration-500">
       <div id="modal-galeri-thumb" class="hidden px-6 pt-3 flex gap-2 overflow-x-auto"></div>
 
-      <div class="p-6 sm:p-8 space-y-4">
+      <div class="p-5 sm:p-8 space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <span id="modal-tanggal" class="inline-block px-3 py-1 bg-neutral-100 border border-neutral-300 rounded-md text-[11px] font-bold uppercase tracking-wider text-neutral-700"></span>
           <a id="modal-share-wa" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-neutral-950 text-white text-xs font-bold hover:bg-neutral-800 transition">
@@ -478,11 +472,35 @@
         </div>
         <h3 id="modal-judul" class="font-serif-judul text-xl sm:text-3xl font-bold text-neutral-950 leading-snug wrap-aman"></h3>
         <div id="modal-isi" class="text-sm sm:text-base text-neutral-700 leading-relaxed space-y-4 whitespace-pre-line pt-2 border-t border-neutral-200 wrap-aman"></div>
+
+        <!-- Jejak Komentar Khusus Pada Jurnal Ini -->
+        <div class="pt-5 border-t-2 border-neutral-900 space-y-3 bg-neutral-50 -mx-5 sm:-mx-8 -mb-5 sm:-mb-8 p-5 sm:p-6 rounded-b-2xl">
+          <div class="flex items-center justify-between">
+            <h4 class="font-serif-judul font-bold text-sm sm:text-base text-neutral-950">Jejak Komentar Jurnal Ini</h4>
+            <span class="text-[11px] font-bold text-neutral-600"><span id="jumlah-komentar-jurnal">0</span> Komentar</span>
+          </div>
+
+          <form id="form-komentar-jurnal" class="space-y-2">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input type="text" id="kj-nama" required placeholder="Nama kamu *" class="w-full px-3 py-2 text-xs bg-white border border-neutral-300 rounded-lg focus:outline-none focus:border-neutral-950">
+              <input type="text" id="kj-asal" placeholder="Asal daerah / sekolah (opsional)" class="w-full px-3 py-2 text-xs bg-white border border-neutral-300 rounded-lg focus:outline-none focus:border-neutral-950">
+            </div>
+            <div class="flex gap-2">
+              <input type="text" id="kj-pesan" required placeholder="Tulis tanggapan untuk kegiatan ini..." class="flex-1 min-w-0 px-3 py-2 text-xs bg-white border border-neutral-300 rounded-lg focus:outline-none focus:border-neutral-950">
+              <button type="submit" id="btn-kirim-kj" class="shrink-0 px-4 py-2 rounded-lg bg-neutral-950 text-white font-bold text-xs hover:bg-neutral-800 transition">
+                Kirim
+              </button>
+            </div>
+            <p id="status-kj" class="text-[11px] text-neutral-700 font-semibold hidden"></p>
+          </form>
+
+          <div id="wadah-komentar-jurnal" class="space-y-2 max-h-48 overflow-y-auto pr-1 pt-1"></div>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- Script Audio, Slideshow Sampul, Slideshow Jurnal & Komentar -->
+  <!-- Script Audio, Slideshow Sampul, Jurnal Pribadi & Komentar -->
   <script>
     // === 1. PROGRES BACA & TOMBOL KE ATAS ===
     const progresBaca = document.getElementById("progres-baca");
@@ -505,7 +523,7 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
-    // === 2. SLIDESHOW FOTO SAMPUL OTOMATIS (sampul.jpg, sampul2.jpg ... sampul6.jpg) ===
+    // === 2. SLIDESHOW FOTO SAMPUL OTOMATIS ===
     const wadahSampulSlide = document.getElementById("wadah-sampul-slide");
     const indikatorSampul = document.getElementById("indikator-sampul");
     const kandidatSampul = ["sampul.jpg", "sampul2.jpg", "sampul3.jpg", "sampul4.jpg", "sampul5.jpg", "sampul6.jpg"];
@@ -740,6 +758,8 @@
 
     let semuaBerita = [];
     let semuaBuku = [];
+    let semuaKomentarGlobal = [];
+    let jurnalAktifDiModal = null;
     let intervalSlideshowKartu = null;
     let intervalSlideshowModal = null;
 
@@ -800,6 +820,13 @@
       return list.length ? list : ["https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=800&q=80"];
     }
 
+    function escapeHTML(str) {
+      return (str || "").replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    // === MODAL JURNAL & KOMENTAR PER JURNAL ===
     const modal = document.getElementById("modal-jurnal");
     const tutupModal = document.getElementById("tutup-modal");
 
@@ -822,10 +849,41 @@
       });
     }
 
+    function renderKomentarKhususJurnal(judulJurnal) {
+      const wadahKJ = document.getElementById("wadah-komentar-jurnal");
+      const jumlahKJ = document.getElementById("jumlah-komentar-jurnal");
+      const tagJurnal = `Jurnal: ${judulJurnal}`.toLowerCase();
+
+      const komentarTerkait = semuaKomentarGlobal.filter(k =>
+        (k.asal || "").toLowerCase().includes(tagJurnal)
+      );
+
+      jumlahKJ.textContent = komentarTerkait.length;
+
+      if (komentarTerkait.length === 0) {
+        wadahKJ.innerHTML = `<p class="text-xs text-neutral-500 py-2">Belum ada komentar pada jurnal ini. Jadilah yang pertama memberi tanggapan!</p>`;
+        return;
+      }
+
+      wadahKJ.innerHTML = komentarTerkait.map(k => {
+        const asalBersih = k.asal.replace(/\s*\|\s*Jurnal:.*$/i, "").replace(/^Jurnal:.*$/i, "Pembaca Jurnal");
+        return `
+          <div class="bg-white p-3 rounded-xl border border-neutral-200 text-xs space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-neutral-950">${escapeHTML(k.nama)} <span class="font-normal text-neutral-500">&bull; ${escapeHTML(asalBersih)}</span></span>
+              <span class="text-[10px] text-neutral-400 shrink-0">${escapeHTML(k.waktu)}</span>
+            </div>
+            <p class="text-neutral-700 leading-relaxed wrap-aman">${escapeHTML(k.pesan)}</p>
+          </div>
+        `;
+      }).join("");
+    }
+
     function bukaJurnal(index) {
       const item = semuaBerita[index];
       if (!item) return;
 
+      jurnalAktifDiModal = item;
       if (intervalSlideshowModal) clearInterval(intervalSlideshowModal);
 
       document.getElementById("modal-tanggal").textContent = item.tanggal;
@@ -860,12 +918,15 @@
       const pesanWA = encodeURIComponent(`*${item.judul}*\n(${item.tanggal})\n\nBaca jurnal lengkap Sabuk TBM Cipeundeuy di: https://asrosadie009-creator.github.io/sabuktbmcipeundeuy/`);
       document.getElementById("modal-share-wa").href = `https://wa.me/?text=${pesanWA}`;
 
+      renderKomentarKhususJurnal(item.judul);
+
       modal.classList.remove("hidden");
       document.body.style.overflow = "hidden";
     }
 
     function sembunyikanModal() {
       if (intervalSlideshowModal) clearInterval(intervalSlideshowModal);
+      jurnalAktifDiModal = null;
       modal.classList.add("hidden");
       document.body.style.overflow = "";
     }
@@ -904,22 +965,22 @@
 
     function tampilkanBerita(daftar) {
       if (daftar.length === 0) {
-        wadahBerita.innerHTML = `<p class="col-span-full text-center text-neutral-500 text-sm py-8">Tidak ada kegiatan yang cocok dengan pencarian tersebut.</p>`;
+        wadahBerita.innerHTML = `<p class="col-span-full text-center text-neutral-500 text-sm py-8">Belum ada jurnal kegiatan yang ditampilkan.</p>`;
         return;
       }
 
       wadahBerita.innerHTML = daftar.map((item) => `
         <article onclick="bukaJurnal(${item.id})" class="min-w-0 cursor-pointer bg-neutral-50 rounded-2xl overflow-hidden border border-neutral-300 flex flex-col hover:border-neutral-950 hover:-translate-y-1.5 hover:shadow-lg transition-all duration-300 group">
           <div class="overflow-hidden border-b border-neutral-200 relative w-full h-48 bg-neutral-200">
-            <img id="foto-kartu-${item.id}" src="${item.fotos[0]}" alt="${item.judul}" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500" loading="lazy">
+            <img id="foto-kartu-${item.id}" src="${item.fotos[0]}" alt="${escapeHTML(item.judul)}" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500" loading="lazy">
             ${item.fotos.length > 1 ? `<span id="badge-kartu-${item.id}" class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-md bg-neutral-950/85 text-white text-[10px] font-bold">Foto 1/${item.fotos.length}</span>` : ""}
           </div>
           <div class="p-5 sm:p-6 flex-1 flex flex-col min-w-0">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-neutral-500 mb-2 block">${item.tanggal}</span>
-            <h3 class="font-serif-judul text-lg font-bold text-neutral-950 leading-snug mb-2.5 group-hover:underline wrap-aman">${item.judul}</h3>
-            <p class="text-sm text-neutral-600 leading-relaxed line-clamp-3 flex-1 wrap-aman">${item.ringkasan}</p>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-neutral-500 mb-2 block">${escapeHTML(item.tanggal)}</span>
+            <h3 class="font-serif-judul text-lg font-bold text-neutral-950 leading-snug mb-2.5 group-hover:underline wrap-aman">${escapeHTML(item.judul)}</h3>
+            <p class="text-sm text-neutral-600 leading-relaxed line-clamp-3 flex-1 wrap-aman">${escapeHTML(item.ringkasan)}</p>
             <div class="pt-4 mt-4 border-t border-neutral-200 flex items-center justify-between text-xs font-bold text-neutral-950">
-              <span>Baca Jurnal Lengkap</span>
+              <span>Baca & Beri Komentar</span>
               <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
             </div>
           </div>
@@ -946,16 +1007,30 @@
         const csvText = await response.text();
         const data = parseCSV(csvText);
 
-        semuaBerita = data.slice(1).reverse().map((row, idx) => ({
-          id: idx,
-          tanggal: row[0] || "Kegiatan TBM",
-          judul: row[1] || "Tanpa Judul",
-          ringkasan: row[2] || "",
-          fotos: parseDaftarFoto(row[3])
-        }));
+        // Saring hanya jurnal asli milikmu (abaikan baris kosong atau judul contoh bawaan)
+        const judulContohBawaan = [
+          "lapak baca keliling di lapangan desa",
+          "program bookpacker menyapa anak pelosok",
+          "donasi buku cerita anak & pengetahuan"
+        ];
+
+        semuaBerita = data.slice(1)
+          .filter(row => {
+            const judul = (row[1] || "").trim();
+            if (!judul) return false;
+            return !judulContohBawaan.includes(judul.toLowerCase());
+          })
+          .reverse()
+          .map((row, idx) => ({
+            id: idx,
+            tanggal: row[0] || "Kegiatan TBM",
+            judul: row[1] || "",
+            ringkasan: row[2] || "",
+            fotos: parseDaftarFoto(row[3])
+          }));
 
         if (semuaBerita.length === 0) {
-          wadahBerita.innerHTML = `<p class="col-span-full text-center text-neutral-500 text-sm py-8">Belum ada catatan kegiatan di Google Sheets.</p>`;
+          wadahBerita.innerHTML = `<p class="col-span-full text-center text-neutral-500 text-sm py-8">Belum ada jurnal kegiatan yang ditambahkan di Google Sheets.</p>`;
           return;
         }
         tampilkanBerita(semuaBerita);
@@ -978,11 +1053,11 @@
           <div class="min-w-0 bg-white p-5 rounded-2xl border border-neutral-300 hover:border-neutral-950 hover:-translate-y-1 hover:shadow-md transition-all duration-300 flex flex-col justify-between space-y-4">
             <div class="space-y-2 min-w-0">
               <div class="flex items-center justify-between gap-2">
-                <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-neutral-100 border border-neutral-300 text-neutral-700 truncate">${buku.kategori}</span>
-                <span class="shrink-0 text-[10px] font-bold uppercase px-2 py-0.5 rounded ${!dipinjam ? 'bg-neutral-950 text-white' : 'bg-neutral-200 text-neutral-600'}">${buku.status}</span>
+                <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-neutral-100 border border-neutral-300 text-neutral-700 truncate">${escapeHTML(buku.kategori)}</span>
+                <span class="shrink-0 text-[10px] font-bold uppercase px-2 py-0.5 rounded ${!dipinjam ? 'bg-neutral-950 text-white' : 'bg-neutral-200 text-neutral-600'}">${escapeHTML(buku.status)}</span>
               </div>
-              <h3 class="font-serif-judul font-bold text-base text-neutral-950 leading-snug pt-1 wrap-aman">${buku.judul}</h3>
-              <p class="text-xs text-neutral-500 wrap-aman">Penulis: ${buku.penulis}</p>
+              <h3 class="font-serif-judul font-bold text-base text-neutral-950 leading-snug pt-1 wrap-aman">${escapeHTML(buku.judul)}</h3>
+              <p class="text-xs text-neutral-500 wrap-aman">Penulis: ${escapeHTML(buku.penulis)}</p>
             </div>
             ${!dipinjam
               ? `<a href="https://wa.me/6285223388665?text=${pesanPinjam}" target="_blank" rel="noopener noreferrer" class="block text-center py-2 px-3 rounded-xl border border-neutral-950 text-xs font-bold text-neutral-950 hover:bg-neutral-950 hover:text-white transition">Pinjam Buku via WA</a>`
@@ -1043,25 +1118,19 @@
       }
     }
 
-    // === 6. BUKU TAMU & JEJAK KOMENTAR PENGUNJUNG ===
+    // === 6. JEJAK SAPA & KOMENTAR (HALAMAN UTAMA + PER JURNAL) ===
     const wadahKomentar = document.getElementById("wadah-komentar");
     const jumlahKomentarEl = document.getElementById("jumlah-komentar");
     const formKomentar = document.getElementById("form-komentar");
     const statusKomentar = document.getElementById("status-komentar");
     const btnKirimKomentar = document.getElementById("btn-kirim-komentar");
 
-    function escapeHTML(str) {
-      return str.replace(/[&<>"']/g, m => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[m]));
-    }
-
-    function renderDaftarKomentar(list) {
+    function renderDaftarKomentarUtama(list) {
       jumlahKomentarEl.textContent = list.length;
       if (list.length === 0) {
         wadahKomentar.innerHTML = `
-          <div class="bg-white p-6 rounded-2xl border border-neutral-300 text-sm text-neutral-500 text-center">
-            Belum ada jejak pengunjung. Jadilah yang pertama menulis pesan dukungan untuk Sabuk TBM Cipeundeuy!
+          <div class="p-3 rounded-xl bg-neutral-50 border border-neutral-200 text-xs text-neutral-500 text-center">
+            Belum ada jejak pengunjung. Jadilah yang pertama menulis sapaan!
           </div>`;
         return;
       }
@@ -1069,69 +1138,35 @@
       wadahKomentar.innerHTML = list.map(k => {
         const inisial = (k.nama || "P").trim().charAt(0).toUpperCase();
         return `
-          <div class="bg-white p-4 sm:p-5 rounded-2xl border border-neutral-300 flex gap-3.5 items-start min-w-0">
-            <div class="w-9 h-9 rounded-full bg-neutral-950 text-white font-serif-judul font-bold text-sm flex items-center justify-center shrink-0">
+          <div class="p-3 rounded-xl bg-neutral-50 border border-neutral-200 flex gap-2.5 items-start min-w-0">
+            <div class="w-7 h-7 rounded-full bg-neutral-950 text-white font-serif-judul font-bold text-xs flex items-center justify-center shrink-0">
               ${escapeHTML(inisial)}
             </div>
-            <div class="min-w-0 flex-1 space-y-1">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <p class="font-bold text-sm text-neutral-950 wrap-aman">
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between gap-2">
+                <p class="font-bold text-xs text-neutral-950 truncate">
                   ${escapeHTML(k.nama)}
-                  <span class="font-normal text-xs text-neutral-500">&bull; ${escapeHTML(k.asal || "Pengunjung")}</span>
+                  <span class="font-normal text-[11px] text-neutral-500">&bull; ${escapeHTML(k.asal || "Pengunjung")}</span>
                 </p>
-                <span class="text-[11px] text-neutral-400 shrink-0">${escapeHTML(k.waktu)}</span>
+                <span class="text-[10px] text-neutral-400 shrink-0">${escapeHTML(k.waktu)}</span>
               </div>
-              <p class="text-sm text-neutral-700 leading-relaxed wrap-aman">${escapeHTML(k.pesan)}</p>
+              <p class="text-xs text-neutral-700 leading-relaxed mt-0.5 wrap-aman">${escapeHTML(k.pesan)}</p>
             </div>
           </div>
         `;
       }).join("");
     }
 
-    async function muatKomentar() {
-      let daftarKomentar = [];
-      try {
-        const response = await fetch(SHEET_KOMENTAR_URL);
-        if (response.ok) {
-          const csvText = await response.text();
-          if (!csvText.trim().startsWith("<!DOCTYPE") && !csvText.trim().startsWith("<html")) {
-            const data = parseCSV(csvText);
-            const headerPertama = (data[0] && data[0][0]) ? data[0][0].toLowerCase() : "";
-            if (headerPertama.includes("waktu")) {
-              daftarKomentar = data.slice(1).reverse().map(row => ({
-                waktu: row[0] || "Baru saja",
-                nama: row[1] || "Pengunjung",
-                asal: row[2] || "Pengunjung",
-                pesan: row[3] || ""
-              })).filter(k => k.pesan !== "");
-            }
-          }
-        }
-      } catch (e) {}
-
-      const lokal = JSON.parse(localStorage.getItem("jejak_komentar_tbm") || "[]");
-      if (daftarKomentar.length === 0 && lokal.length > 0) {
-        daftarKomentar = lokal;
-      }
-      renderDaftarKomentar(daftarKomentar);
-    }
-
-    formKomentar.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const nama = document.getElementById("komentar-nama").value.trim();
-      const asal = document.getElementById("komentar-asal").value.trim() || "Pengunjung";
-      const pesan = document.getElementById("komentar-pesan").value.trim();
-      if (!nama || !pesan) return;
-
-      btnKirimKomentar.disabled = true;
-      btnKirimKomentar.textContent = "Mengirim Jejak...";
-
-      const sekarang = new Date().toLocaleDateString("id-ID", { day: "2-digit", month: "2-digit", year: "numeric" });
-      const komentarBaru = { waktu: sekarang, nama, asal, pesan };
-
+    async function simpanDanKirimKomentar(komentarBaru) {
+      semuaKomentarGlobal.unshift(komentarBaru);
       const lokal = JSON.parse(localStorage.getItem("jejak_komentar_tbm") || "[]");
       lokal.unshift(komentarBaru);
       localStorage.setItem("jejak_komentar_tbm", JSON.stringify(lokal));
+
+      renderDaftarKomentarUtama(semuaKomentarGlobal);
+      if (jurnalAktifDiModal) {
+        renderKomentarKhususJurnal(jurnalAktifDiModal.judul);
+      }
 
       if (APPS_SCRIPT_KOMENTAR_URL && APPS_SCRIPT_KOMENTAR_URL.startsWith("http")) {
         try {
@@ -1143,17 +1178,91 @@
           });
         } catch (err) {}
       }
+    }
+
+    async function muatKomentar() {
+      let dariSheets = [];
+      try {
+        const response = await fetch(SHEET_KOMENTAR_URL);
+        if (response.ok) {
+          const csvText = await response.text();
+          if (!csvText.trim().startsWith("<!DOCTYPE") && !csvText.trim().startsWith("<html")) {
+            const data = parseCSV(csvText);
+            const headerPertama = (data[0] && data[0][0]) ? data[0][0].toLowerCase() : "";
+            if (headerPertama.includes("waktu")) {
+              dariSheets = data.slice(1).reverse().map(row => ({
+                waktu: row[0] || "Baru saja",
+                nama: row[1] || "Pengunjung",
+                asal: row[2] || "Pengunjung",
+                pesan: row[3] || ""
+              })).filter(k => k.pesan !== "");
+            }
+          }
+        }
+      } catch (e) {}
+
+      const lokal = JSON.parse(localStorage.getItem("jejak_komentar_tbm") || "[]");
+      semuaKomentarGlobal = dariSheets.length > 0 ? dariSheets : lokal;
+      renderDaftarKomentarUtama(semuaKomentarGlobal);
+    }
+
+    // Submit Jejak Sapa Utama
+    formKomentar.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const nama = document.getElementById("komentar-nama").value.trim();
+      const asal = document.getElementById("komentar-asal").value.trim() || "Pengunjung";
+      const pesan = document.getElementById("komentar-pesan").value.trim();
+      if (!nama || !pesan) return;
+
+      btnKirimKomentar.disabled = true;
+      btnKirimKomentar.textContent = "...";
+
+      const sekarang = new Date().toLocaleDateString("id-ID", { day: "2-digit", month: "2-digit", year: "numeric" });
+      await simpanDanKirimKomentar({ waktu: sekarang, nama, asal, pesan });
 
       formKomentar.reset();
       btnKirimKomentar.disabled = false;
-      btnKirimKomentar.textContent = "Kirim Jejak Komentar \u2192";
+      btnKirimKomentar.textContent = "Kirim";
 
-      statusKomentar.textContent = "Terima kasih! Jejak komentarmu sudah tercatat di Google Sheets.";
+      statusKomentar.textContent = "Terima kasih! Jejak sapamu sudah tercatat.";
       statusKomentar.classList.remove("hidden");
-      setTimeout(() => statusKomentar.classList.add("hidden"), 4000);
+      setTimeout(() => statusKomentar.classList.add("hidden"), 3500);
+    });
 
-      renderDaftarKomentar(lokal);
-      setTimeout(muatKomentar, 1500);
+    // Submit Komentar Khusus di Dalam Jurnal
+    const formKomentarJurnal = document.getElementById("form-komentar-jurnal");
+    const statusKJ = document.getElementById("status-kj");
+    const btnKirimKJ = document.getElementById("btn-kirim-kj");
+
+    formKomentarJurnal.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!jurnalAktifDiModal) return;
+
+      const nama = document.getElementById("kj-nama").value.trim();
+      const asalInput = document.getElementById("kj-asal").value.trim() || "Pembaca";
+      const pesan = document.getElementById("kj-pesan").value.trim();
+      if (!nama || !pesan) return;
+
+      btnKirimKJ.disabled = true;
+      btnKirimKJ.textContent = "...";
+
+      const sekarang = new Date().toLocaleDateString("id-ID", { day: "2-digit", month: "2-digit", year: "numeric" });
+      const asalDenganTagJurnal = `${asalInput} | Jurnal: ${jurnalAktifDiModal.judul}`;
+
+      await simpanDanKirimKomentar({
+        waktu: sekarang,
+        nama,
+        asal: asalDenganTagJurnal,
+        pesan
+      });
+
+      formKomentarJurnal.reset();
+      btnKirimKJ.disabled = false;
+      btnKirimKJ.textContent = "Kirim";
+
+      statusKJ.textContent = "Komentar pada jurnal ini berhasil dikirim!";
+      statusKJ.classList.remove("hidden");
+      setTimeout(() => statusKJ.classList.add("hidden"), 3500);
     });
 
     muatBerita();
