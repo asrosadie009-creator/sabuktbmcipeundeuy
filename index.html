@@ -4,15 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sabuk TBM Cipeundeuy - Taman Baca Masyarakat Bungbulang Garut</title>
-  <meta name="description" content="Taman Baca Masyarakat Sabuk TBM Cipeundeuy<!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sabuk TBM Cipeundeuy - Taman Baca Masyarakat Bungbulang Garut</title>
   <meta name="description" content="Taman Baca Masyarakat Sabuk TBM Cipeundeuy (Est. 7 November 2018) — Layanan baca gratis, lapak baca keliling, dan Program Bookpacker di Desa Wangunjaya, Bungbulang, Garut.">
 
-  <!-- Meta Tag Open Graph (Preview saat Link Dibagikan ke WhatsApp / Medsos) -->
+  <!-- Meta Tag Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="Sabuk TBM Cipeundeuy - Gerakan Literasi Garut Selatan">
   <meta property="og:description" content="Menjemput minat baca hingga ke pelosok desa sejak 7 November 2018. Cek katalog buku gratis, jurnal kegiatan, dan informasi donasi buku.">
@@ -22,57 +16,59 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Plus Jakarta Sans', sans-serif; }
-    .font-serif-judul { font-family: 'Lora', serif; }
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(22px);
-      transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    *, *::before, *::after {
+      box-sizing: border-box;
     }
-    .reveal.active {
-      opacity: 1;
-      transform: translateY(0);
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      font-family: 'Plus Jakarta Sans', sans-serif;
     }
-
+    .font-serif-judul {
+      font-family: 'Lora', serif;
+    }
     .bg-paper-grid {
       background-image: radial-gradient(#d4d4d4 0.75px, transparent 0.75px);
       background-size: 20px 20px;
     }
-
     .line-clamp-3 {
       display: -webkit-box;
       -webkit-line-clamp: 3;
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
+    .wrap-aman {
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+      word-break: break-word;
+    }
   </style>
 </head>
 <body class="bg-neutral-50 text-neutral-900 antialiased selection:bg-neutral-950 selection:text-white">
 
   <!-- Navbar -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b-2 border-neutral-900 transition-shadow">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex justify-between items-center">
-      <a href="#" class="flex items-center gap-3.5 group">
-        <img src="logo.jpeg" alt="Logo Sabuk TBM Cipeundeuy" onerror="this.style.display='none'; document.getElementById('logo-fallback').style.display='flex';" class="w-12 h-12 object-contain rounded-lg border border-neutral-300 bg-white p-0.5 transition-transform duration-300 group-hover:scale-105">
-        <div id="logo-fallback" style="display:none;" class="w-12 h-12 rounded-xl bg-neutral-950 text-white items-center justify-center font-serif-judul font-bold text-lg">SB</div>
-        <div>
-          <span class="font-serif-judul font-bold text-neutral-950 text-base sm:text-lg block leading-none">Sabuk TBM Cipeundeuy</span>
-          <span class="text-[11px] uppercase tracking-widest text-neutral-500 font-semibold mt-1 block">Est. 7 November 2018</span>
+  <header class="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b-2 border-neutral-900">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex justify-between items-center gap-3">
+      <a href="#" class="flex items-center gap-3 min-w-0 group">
+        <img src="logo.jpeg" alt="Logo Sabuk TBM Cipeundeuy" onerror="this.style.display='none'; document.getElementById('logo-fallback').style.display='flex';" class="w-11 h-11 sm:w-12 sm:h-12 shrink-0 object-contain rounded-lg border border-neutral-300 bg-white p-0.5">
+        <div id="logo-fallback" style="display:none;" class="w-11 h-11 sm:w-12 sm:h-12 shrink-0 rounded-xl bg-neutral-950 text-white items-center justify-center font-serif-judul font-bold text-lg">SB</div>
+        <div class="min-w-0">
+          <span class="font-serif-judul font-bold text-neutral-950 text-sm sm:text-lg block leading-tight truncate">Sabuk TBM Cipeundeuy</span>
+          <span class="text-[10px] sm:text-[11px] uppercase tracking-widest text-neutral-500 font-semibold mt-0.5 block truncate">Est. 7 November 2018</span>
         </div>
       </a>
 
       <!-- Menu Desktop -->
-      <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-neutral-600">
+      <nav class="hidden lg:flex items-center gap-6 shrink-0 text-sm font-semibold text-neutral-600">
         <a href="#program" class="hover:text-neutral-950 transition">Program</a>
         <a href="#katalog" class="hover:text-neutral-950 transition">Katalog Buku</a>
         <a href="#berita" class="hover:text-neutral-950 transition">Jurnal Kegiatan</a>
         <a href="#lokasi" class="hover:text-neutral-950 transition">Jadwal & Lokasi</a>
-        <a href="https://wa.me/6285223388665?text=Halo%20Sabuk%20TBM%20Cipeundeuy,%20saya%20ingin%20bergabung%20/%20menghubungi%20pengurus%20TBM." target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg bg-neutral-950 text-white hover:bg-neutral-800 active:scale-95 transition">Join & Kontak WA</a>
+        <a href="https://wa.me/6285223388665?text=Halo%20Sabuk%20TBM%20Cipeundeuy,%20saya%20ingin%20bergabung%20/%20menghubungi%20pengurus%20TBM." target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg bg-neutral-950 text-white hover:bg-neutral-800 transition">Join & Kontak WA</a>
       </nav>
 
       <!-- Tombol Menu Mobile -->
-      <button id="btn-menu-mobile" aria-label="Buka Menu" class="lg:hidden p-2 rounded-lg border border-neutral-300 text-neutral-900 hover:bg-neutral-100">
+      <button id="btn-menu-mobile" aria-label="Buka Menu" class="lg:hidden shrink-0 p-2 rounded-lg border border-neutral-300 text-neutral-900 hover:bg-neutral-100">
         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
       </button>
     </div>
@@ -89,54 +85,51 @@
   </header>
 
   <!-- Hero Section -->
-  <section class="relative bg-white bg-paper-grid py-16 md:py-24 border-b border-neutral-300 overflow-hidden">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 grid md:grid-cols-12 gap-10 items-center">
-      <div class="md:col-span-7 space-y-6 reveal active">
-        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-neutral-900 bg-white text-neutral-900 text-xs font-bold tracking-wider uppercase shadow-sm">
-          <span class="relative flex h-2.5 w-2.5">
-            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-neutral-900 opacity-75"></span>
-            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-neutral-950"></span>
-          </span>
+  <section class="w-full bg-white bg-paper-grid py-12 sm:py-20 border-b border-neutral-300">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-center">
+      <div class="md:col-span-7 min-w-0 space-y-5">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-neutral-900 bg-white text-neutral-900 text-xs font-bold tracking-wider uppercase shadow-sm">
+          <span class="w-2 h-2 rounded-full bg-neutral-950"></span>
           Gerakan Literasi Garut Selatan
         </div>
         <h1 class="font-serif-judul text-3xl sm:text-5xl font-bold text-neutral-950 leading-tight">
           Menjemput Minat Baca Hingga ke Pelosok Desa.
         </h1>
-        <p class="text-base sm:text-lg text-neutral-600 leading-relaxed bg-white/85 rounded-lg">
+        <p class="text-base sm:text-lg text-neutral-600 leading-relaxed bg-white/90 rounded-lg">
           Berdiri sejak <strong>7 November 2018</strong> di Kampung Cipeundeuy, Desa Wangunjaya, Kecamatan Bungbulang, <strong>Sabuk TBM Cipeundeuy</strong> hadir menyediakan akses buku bacaan gratis dan ruang belajar kreatif bagi anak-anak SD hingga SMP di Kabupaten Garut.
         </p>
         <div class="flex flex-wrap gap-3 pt-2">
-          <a href="https://wa.me/6285223388665?text=Halo%20Sabuk%20TBM%20Cipeundeuy,%20saya%20ingin%20bergabung%20(join)%20atau%20berkolaborasi%20kegiatan%20literasi." target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 rounded-xl bg-neutral-950 text-white font-bold text-sm hover:bg-neutral-800 hover:-translate-y-0.5 transition shadow-sm">
+          <a href="https://wa.me/6285223388665?text=Halo%20Sabuk%20TBM%20Cipeundeuy,%20saya%20ingin%20bergabung%20(join)%20atau%20berkolaborasi%20kegiatan%20literasi." target="_blank" rel="noopener noreferrer" class="px-5 sm:px-6 py-3.5 rounded-xl bg-neutral-950 text-white font-bold text-sm hover:bg-neutral-800 transition shadow-sm">
             Join & Hubungi WhatsApp &rarr;
           </a>
-          <a href="#katalog" class="px-6 py-3.5 rounded-xl bg-white border-2 border-neutral-900 text-neutral-950 font-bold text-sm hover:bg-neutral-100 hover:-translate-y-0.5 transition">
+          <a href="#katalog" class="px-5 sm:px-6 py-3.5 rounded-xl bg-white border-2 border-neutral-900 text-neutral-950 font-bold text-sm hover:bg-neutral-100 transition">
             Jelajahi Katalog Buku
           </a>
         </div>
       </div>
 
-      <!-- Kartu Identitas Monokrom Interaktif -->
-      <div class="md:col-span-5 reveal active">
-        <div class="bg-white p-6 sm:p-8 rounded-2xl border-2 border-neutral-900 shadow-[7px_7px_0px_0px_rgba(10,10,10,1)] hover:shadow-[10px_10px_0px_0px_rgba(10,10,10,1)] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all duration-300 space-y-5">
-          <div class="flex items-start justify-between border-b border-neutral-300 pb-4">
-            <div>
+      <!-- Kartu Identitas Monokrom -->
+      <div class="md:col-span-5 min-w-0">
+        <div class="bg-white p-6 sm:p-7 rounded-2xl border-2 border-neutral-900 shadow-[5px_5px_0px_0px_rgba(10,10,10,1)] space-y-5">
+          <div class="flex items-start justify-between gap-2 border-b border-neutral-300 pb-4">
+            <div class="min-w-0">
               <p class="text-[11px] text-neutral-500 uppercase tracking-widest font-bold">Sekretariat TBM</p>
-              <p class="font-serif-judul font-bold text-lg text-neutral-950 mt-0.5">Kp. Cipeundeuy, Wangunjaya</p>
+              <p class="font-serif-judul font-bold text-base sm:text-lg text-neutral-950 mt-0.5">Kp. Cipeundeuy, Wangunjaya</p>
               <p class="text-sm text-neutral-600">Kec. Bungbulang, Kab. Garut</p>
             </div>
-            <span class="px-3 py-1 bg-neutral-950 text-white text-xs font-bold rounded-md tracking-wide uppercase">Aktif</span>
+            <span class="shrink-0 px-3 py-1 bg-neutral-950 text-white text-xs font-bold rounded-md tracking-wide uppercase">Aktif</span>
           </div>
-          <div class="grid grid-cols-3 gap-3 text-center">
-            <div class="p-3.5 rounded-xl bg-neutral-50 border border-neutral-300">
-              <p class="font-serif-judul text-xl sm:text-2xl font-bold text-neutral-950 counter" data-target="2018">2018</p>
+          <div class="grid grid-cols-3 gap-2.5 text-center">
+            <div class="p-3 rounded-xl bg-neutral-50 border border-neutral-300">
+              <p class="font-serif-judul text-lg sm:text-2xl font-bold text-neutral-950">2018</p>
               <p class="text-[11px] text-neutral-500 mt-1 font-medium">Berdiri</p>
             </div>
-            <div class="p-3.5 rounded-xl bg-neutral-50 border border-neutral-300">
-              <p class="font-serif-judul text-xl sm:text-2xl font-bold text-neutral-950"><span class="counter" data-target="8">8</span>+</p>
-              <p class="text-[11px] text-neutral-500 mt-1 font-medium">Tahun Berkarya</p>
+            <div class="p-3 rounded-xl bg-neutral-50 border border-neutral-300">
+              <p class="font-serif-judul text-lg sm:text-2xl font-bold text-neutral-950">8+</p>
+              <p class="text-[11px] text-neutral-500 mt-1 font-medium">Tahun</p>
             </div>
-            <div class="p-3.5 rounded-xl bg-neutral-50 border border-neutral-300">
-              <p class="font-serif-judul text-xl sm:text-2xl font-bold text-neutral-950">100%</p>
+            <div class="p-3 rounded-xl bg-neutral-50 border border-neutral-300">
+              <p class="font-serif-judul text-lg sm:text-2xl font-bold text-neutral-950">100%</p>
               <p class="text-[11px] text-neutral-500 mt-1 font-medium">Gratis</p>
             </div>
           </div>
@@ -152,54 +145,54 @@
   </section>
 
   <!-- Program Unggulan -->
-  <section id="program" class="py-16 md:py-20 max-w-6xl mx-auto px-4 sm:px-6 reveal">
-    <div class="max-w-2xl mb-12">
+  <section id="program" class="py-14 sm:py-20 max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="max-w-2xl mb-10">
       <span class="text-xs font-bold uppercase tracking-widest text-neutral-500">Fokus Gerakan</span>
       <h2 class="font-serif-judul text-2xl sm:text-3xl font-bold text-neutral-950 mt-1">Program Unggulan Kami</h2>
       <p class="text-neutral-600 mt-2 text-sm sm:text-base">
         Berbagai inisiatif untuk mendekatkan buku dan kegiatan positif kepada anak-anak serta remaja di sekitar Bungbulang dan Garut.
       </p>
     </div>
-    <div class="grid md:grid-cols-3 gap-6">
-      <div class="bg-white p-7 rounded-2xl border border-neutral-300 hover:border-neutral-950 hover:-translate-y-1.5 hover:shadow-lg transition-all duration-300 group">
-        <div class="w-12 h-12 rounded-xl bg-neutral-950 text-white flex items-center justify-center font-serif-judul font-bold text-lg mb-5 group-hover:scale-110 transition-transform">01</div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="bg-white p-6 sm:p-7 rounded-2xl border border-neutral-300 hover:border-neutral-950 transition min-w-0">
+        <div class="w-11 h-11 rounded-xl bg-neutral-950 text-white flex items-center justify-center font-serif-judul font-bold text-lg mb-4">01</div>
         <h3 class="font-serif-judul text-lg font-bold text-neutral-950">Layanan Baca Gratis</h3>
-        <p class="text-sm text-neutral-600 mt-2.5 leading-relaxed">
+        <p class="text-sm text-neutral-600 mt-2 leading-relaxed">
           Peminjaman dan ruang baca terbuka di sekretariat Kp. Cipeundeuy dengan beragam koleksi buku cerita anak, pengetahuan umum, hingga fiksi remaja.
         </p>
       </div>
-      <div class="bg-white p-7 rounded-2xl border border-neutral-300 hover:border-neutral-950 hover:-translate-y-1.5 hover:shadow-lg transition-all duration-300 group">
-        <div class="w-12 h-12 rounded-xl bg-neutral-950 text-white flex items-center justify-center font-serif-judul font-bold text-lg mb-5 group-hover:scale-110 transition-transform">02</div>
+      <div class="bg-white p-6 sm:p-7 rounded-2xl border border-neutral-300 hover:border-neutral-950 transition min-w-0">
+        <div class="w-11 h-11 rounded-xl bg-neutral-950 text-white flex items-center justify-center font-serif-judul font-bold text-lg mb-4">02</div>
         <h3 class="font-serif-judul text-lg font-bold text-neutral-950">Lapak Baca Jemput Bola</h3>
-        <p class="text-sm text-neutral-600 mt-2.5 leading-relaxed">
+        <p class="text-sm text-neutral-600 mt-2 leading-relaxed">
           Menggelar lapak buku keliling di ruang publik, lapangan desa, dan berkolaborasi langsung dengan sekolah dasar maupun SMP di sekitar Garut.
         </p>
       </div>
-      <div class="bg-white p-7 rounded-2xl border border-neutral-300 hover:border-neutral-950 hover:-translate-y-1.5 hover:shadow-lg transition-all duration-300 group">
-        <div class="w-12 h-12 rounded-xl bg-neutral-950 text-white flex items-center justify-center font-serif-judul font-bold text-lg mb-5 group-hover:scale-110 transition-transform">03</div>
+      <div class="bg-white p-6 sm:p-7 rounded-2xl border border-neutral-300 hover:border-neutral-950 transition min-w-0">
+        <div class="w-11 h-11 rounded-xl bg-neutral-950 text-white flex items-center justify-center font-serif-judul font-bold text-lg mb-4">03</div>
         <h3 class="font-serif-judul text-lg font-bold text-neutral-950">Program Bookpacker</h3>
-        <p class="text-sm text-neutral-600 mt-2.5 leading-relaxed">
+        <p class="text-sm text-neutral-600 mt-2 leading-relaxed">
           Membawa ransel berisi buku bacaan menyusuri pelosok kampung agar anak-anak yang jauh dari akses perpustakaan tetap bisa membaca.
         </p>
       </div>
     </div>
   </section>
 
-  <!-- Katalog Koleksi Buku (Rak Virtual) -->
-  <section id="katalog" class="py-16 md:py-20 bg-neutral-100 border-t border-neutral-300 reveal">
+  <!-- Katalog Koleksi Buku -->
+  <section id="katalog" class="py-14 sm:py-20 bg-neutral-100 border-t border-neutral-300 w-full">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
       <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 pb-5 border-b-2 border-neutral-950 gap-4">
-        <div>
+        <div class="min-w-0">
           <span class="text-xs font-bold uppercase tracking-widest text-neutral-500">Perpustakaan Mini</span>
           <h2 class="font-serif-judul text-2xl sm:text-3xl font-bold text-neutral-950 mt-1">Katalog Koleksi Buku</h2>
           <p class="text-xs sm:text-sm text-neutral-600 mt-1">Pilih judul buku yang tersedia untuk dibaca di tempat atau dipinjam gratis via WhatsApp.</p>
         </div>
 
         <div class="flex flex-col sm:flex-row gap-2.5 w-full md:w-auto">
-          <select id="filter-kategori-buku" class="px-3.5 py-2 text-sm bg-white border border-neutral-400 rounded-xl focus:outline-none focus:border-neutral-950">
+          <select id="filter-kategori-buku" class="w-full sm:w-auto px-3.5 py-2 text-sm bg-white border border-neutral-400 rounded-xl focus:outline-none focus:border-neutral-950">
             <option value="SEMUA">Semua Kategori</option>
           </select>
-          <div class="relative w-full sm:w-64">
+          <div class="relative w-full sm:w-60">
             <input type="text" id="input-cari-buku" placeholder="Cari judul atau penulis..." class="w-full pl-9 pr-4 py-2 text-sm bg-white border border-neutral-400 rounded-xl focus:outline-none focus:border-neutral-950">
             <svg class="w-4 h-4 text-neutral-500 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
           </div>
@@ -207,22 +200,21 @@
       </div>
 
       <!-- Wadah Daftar Buku -->
-      <div id="wadah-buku" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        <div class="col-span-full text-center py-10 text-neutral-500 text-sm">Memuat daftar koleksi buku...</div>
+      <div id="wadah-buku" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="col-span-full text-center py-8 text-neutral-500 text-sm">Memuat daftar koleksi buku...</div>
       </div>
     </div>
   </section>
 
   <!-- Kabar & Berita (Otomatis dari Google Sheets) -->
-  <section id="berita" class="py-16 md:py-20 bg-white border-y border-neutral-300 reveal">
+  <section id="berita" class="py-14 sm:py-20 bg-white border-y border-neutral-300 w-full">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
       <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 pb-5 border-b-2 border-neutral-950 gap-4">
-        <div>
+        <div class="min-w-0">
           <span class="text-xs font-bold uppercase tracking-widest text-neutral-500">Dokumentasi & Arsip</span>
           <h2 class="font-serif-judul text-2xl sm:text-3xl font-bold text-neutral-950 mt-1">Kabar Kegiatan TBM</h2>
         </div>
 
-        <!-- Kolom Pencarian Jurnal -->
         <div class="relative w-full md:w-72">
           <input type="text" id="input-cari" placeholder="Cari kegiatan atau arsip..." class="w-full pl-9 pr-4 py-2 text-sm bg-neutral-50 border border-neutral-400 rounded-xl focus:outline-none focus:border-neutral-950 focus:bg-white transition">
           <svg class="w-4 h-4 text-neutral-500 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
@@ -230,34 +222,17 @@
       </div>
 
       <!-- Wadah Kartu Berita -->
-      <div id="wadah-berita" class="grid md:grid-cols-3 gap-7">
-        <div class="bg-neutral-50 rounded-2xl border border-neutral-200 p-5 animate-pulse space-y-4">
-          <div class="h-44 bg-neutral-200 rounded-xl"></div>
-          <div class="h-3 bg-neutral-200 rounded w-1/3"></div>
-          <div class="h-5 bg-neutral-200 rounded w-4/5"></div>
-          <div class="h-12 bg-neutral-200 rounded"></div>
-        </div>
-        <div class="bg-neutral-50 rounded-2xl border border-neutral-200 p-5 animate-pulse space-y-4 hidden md:block">
-          <div class="h-44 bg-neutral-200 rounded-xl"></div>
-          <div class="h-3 bg-neutral-200 rounded w-1/3"></div>
-          <div class="h-5 bg-neutral-200 rounded w-4/5"></div>
-          <div class="h-12 bg-neutral-200 rounded"></div>
-        </div>
-        <div class="bg-neutral-50 rounded-2xl border border-neutral-200 p-5 animate-pulse space-y-4 hidden md:block">
-          <div class="h-44 bg-neutral-200 rounded-xl"></div>
-          <div class="h-3 bg-neutral-200 rounded w-1/3"></div>
-          <div class="h-5 bg-neutral-200 rounded w-4/5"></div>
-          <div class="h-12 bg-neutral-200 rounded"></div>
-        </div>
+      <div id="wadah-berita" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="col-span-full text-center py-10 text-neutral-500 text-sm">Memuat kabar kegiatan terbaru...</div>
       </div>
     </div>
   </section>
 
-  <!-- Jadwal Operasional & Peta Lokasi Sekretariat -->
-  <section id="lokasi" class="py-16 md:py-20 max-w-6xl mx-auto px-4 sm:px-6 reveal">
-    <div class="grid md:grid-cols-12 gap-8 items-stretch">
+  <!-- Jadwal Operasional & Peta Lokasi -->
+  <section id="lokasi" class="py-14 sm:py-20 max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-stretch">
       <!-- Jadwal Layanan -->
-      <div class="md:col-span-5 bg-white p-7 rounded-2xl border-2 border-neutral-900 shadow-[5px_5px_0px_0px_rgba(10,10,10,1)] flex flex-col justify-between space-y-6">
+      <div class="md:col-span-5 min-w-0 bg-white p-6 sm:p-7 rounded-2xl border-2 border-neutral-900 shadow-[5px_5px_0px_0px_rgba(10,10,10,1)] flex flex-col justify-between space-y-6">
         <div class="space-y-4">
           <span class="text-xs font-bold uppercase tracking-widest text-neutral-500">Kunjungan & Layanan</span>
           <h2 class="font-serif-judul text-2xl font-bold text-neutral-950">Jadwal Buka Sekretariat</h2>
@@ -265,46 +240,46 @@
             Anak-anak dan warga dipersilakan datang langsung ke sekretariat untuk membaca di tempat maupun meminjam koleksi buku.
           </p>
           <div class="divide-y divide-neutral-200 border-y border-neutral-200 text-sm">
-            <div class="py-3 flex justify-between">
+            <div class="py-3 flex justify-between gap-2">
               <span class="font-semibold text-neutral-800">Senin – Jumat</span>
-              <span class="text-neutral-600">14.00 – 17.00 WIB</span>
+              <span class="text-neutral-600 text-right">14.00 – 17.00 WIB</span>
             </div>
-            <div class="py-3 flex justify-between">
+            <div class="py-3 flex justify-between gap-2">
               <span class="font-semibold text-neutral-800">Sabtu – Minggu</span>
-              <span class="text-neutral-600">09.00 – 16.00 WIB</span>
+              <span class="text-neutral-600 text-right">09.00 – 16.00 WIB</span>
             </div>
-            <div class="py-3 flex justify-between">
-              <span class="font-semibold text-neutral-800">Lapak Keliling / Bookpacker</span>
-              <span class="text-neutral-600">Sesuai Agenda</span>
+            <div class="py-3 flex justify-between gap-2">
+              <span class="font-semibold text-neutral-800">Lapak Keliling</span>
+              <span class="text-neutral-600 text-right">Sesuai Agenda</span>
             </div>
           </div>
         </div>
-        <a href="https://maps.app.goo.gl/Zeyx412gxszCsABP6" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 w-full py-3.5 px-4 rounded-xl bg-neutral-950 text-white font-bold text-xs uppercase tracking-wider hover:bg-neutral-800 transition">
+        <a href="https://maps.app.goo.gl/Zeyx412gxszCsABP6" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 w-full py-3.5 px-4 rounded-xl bg-neutral-950 text-white font-bold text-xs uppercase tracking-wider hover:bg-neutral-800 transition text-center">
           Buka Titik Lokasi di Google Maps &rarr;
         </a>
       </div>
 
       <!-- Peta Visual Interaktif -->
-      <div class="md:col-span-7 bg-white rounded-2xl border border-neutral-300 overflow-hidden min-h-[300px] flex flex-col">
+      <div class="md:col-span-7 min-w-0 bg-white rounded-2xl border border-neutral-300 overflow-hidden flex flex-col">
         <iframe
           title="Peta Lokasi Sabuk TBM Cipeundeuy"
           src="https://www.google.com/maps?q=Desa+Wangunjaya,+Kecamatan+Bungbulang,+Kabupaten+Garut&output=embed"
-          class="w-full flex-1 min-h-[260px] grayscale contrast-125 border-0"
+          class="w-full h-64 sm:h-72 md:flex-1 grayscale contrast-125 border-0"
           loading="lazy"
           referrerpolicy="no-referrer-when-downgrade">
         </iframe>
         <div class="px-5 py-3.5 bg-neutral-50 border-t border-neutral-200 flex flex-wrap items-center justify-between gap-2 text-xs text-neutral-600">
-          <span><strong>Alamat:</strong> Kp. Cipeundeuy RT 01 RW 07, Desa Wangunjaya, Kec. Bungbulang, Garut</span>
-          <a href="https://maps.app.goo.gl/Zeyx412gxszCsABP6" target="_blank" rel="noopener noreferrer" class="font-bold text-neutral-950 underline">Petunjuk Arah</a>
+          <span class="wrap-aman"><strong>Alamat:</strong> Kp. Cipeundeuy RT 01 RW 07, Desa Wangunjaya, Kec. Bungbulang, Garut</span>
+          <a href="https://maps.app.goo.gl/Zeyx412gxszCsABP6" target="_blank" rel="noopener noreferrer" class="font-bold text-neutral-950 underline shrink-0">Petunjuk Arah</a>
         </div>
       </div>
     </div>
   </section>
 
   <!-- Tentang, Media Sosial & Tim Penggerak -->
-  <section id="tentang" class="pb-16 md:pb-20 max-w-6xl mx-auto px-4 sm:px-6 reveal">
-    <div class="bg-neutral-950 text-neutral-100 rounded-3xl p-8 md:p-12 grid md:grid-cols-12 gap-8 items-center shadow-xl">
-      <div class="md:col-span-7 space-y-4">
+  <section id="tentang" class="pb-16 sm:pb-20 max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="bg-neutral-950 text-neutral-100 rounded-3xl p-6 sm:p-10 md:p-12 grid grid-cols-1 md:grid-cols-12 gap-8 items-center shadow-xl">
+      <div class="md:col-span-7 min-w-0 space-y-4">
         <span class="text-xs font-bold uppercase tracking-widest text-neutral-400">Profil Komunitas</span>
         <h2 class="font-serif-judul text-2xl sm:text-3xl font-bold text-white">Tentang Sabuk TBM Cipeundeuy</h2>
         <p class="text-neutral-300 text-sm sm:text-base leading-relaxed">
@@ -314,8 +289,7 @@
           Kami percaya bahwa buku harus mendatangi pembaca, bukan sekadar menunggu di rak. Melalui kolaborasi dengan sekolah, karang taruna, dan pegiat literasi Garut, kami terus merawat nyala literasi di Bungbulang.
         </p>
 
-        <!-- Tautan Media Sosial Resmi -->
-        <div class="pt-3 flex flex-wrap gap-3">
+        <div class="pt-2 flex flex-wrap gap-2.5">
           <a href="https://www.instagram.com/sabuktbmcipeundeuy/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-neutral-900 border border-neutral-700 text-xs font-bold text-white hover:bg-white hover:text-neutral-950 transition">
             Instagram @sabuktbmcipeundeuy
           </a>
@@ -325,16 +299,16 @@
         </div>
       </div>
 
-      <div class="md:col-span-5 bg-neutral-900 p-6 rounded-2xl border border-neutral-700 space-y-4 text-sm">
+      <div class="md:col-span-5 min-w-0 bg-neutral-900 p-6 rounded-2xl border border-neutral-700 space-y-4 text-sm">
         <p class="font-bold text-white uppercase text-xs tracking-widest border-b border-neutral-800 pb-2">Gabung Relawan, Kolaborasi & Donasi</p>
         <p class="text-neutral-400">Tertarik bergabung menjadi relawan, berkolaborasi kegiatan, atau mendonasikan buku bacaan anak/remaja?</p>
-        <div class="space-y-2 text-neutral-200">
+        <div class="space-y-2 text-neutral-200 wrap-aman">
           <p><strong>WhatsApp:</strong> <a href="https://wa.me/6285223388665?text=Halo%20Sabuk%20TBM%20Cipeundeuy,%20saya%20ingin%20bergabung%20/%20menghubungi%20pengurus." target="_blank" rel="noopener noreferrer" class="underline hover:text-white">0852-2338-8665</a></p>
           <p><strong>Email:</strong> Sabuktbmcipeundeuy@gmail.com</p>
           <p><strong>Alamat:</strong> Kp. Cipeundeuy, Desa Wangunjaya, Kec. Bungbulang, Kab. Garut, Jawa Barat</p>
         </div>
         <div class="pt-1">
-          <a href="https://wa.me/6285223388665?text=Halo%20Sabuk%20TBM%20Cipeundeuy,%20saya%20ingin%20join%20relawan%20/%20kolaborasi%20/%20donasi%20buku." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 w-full py-3.5 px-4 rounded-xl bg-white text-neutral-950 font-bold text-xs uppercase tracking-wider hover:bg-neutral-200 transition">
+          <a href="https://wa.me/6285223388665?text=Halo%20Sabuk%20TBM%20Cipeundeuy,%20saya%20ingin%20join%20relawan%20/%20kolaborasi%20/%20donasi%20buku." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 w-full py-3.5 px-4 rounded-xl bg-white text-neutral-950 font-bold text-xs uppercase tracking-wider hover:bg-neutral-200 transition text-center">
             Join & Chat WhatsApp Sekarang
           </a>
         </div>
@@ -343,20 +317,20 @@
   </section>
 
   <!-- Footer -->
-  <footer id="kontak" class="bg-white border-t border-neutral-300 py-8 text-center text-xs text-neutral-500">
+  <footer id="kontak" class="bg-white border-t border-neutral-300 py-8 text-center text-xs text-neutral-500 w-full">
     <div class="max-w-6xl mx-auto px-4 space-y-1.5">
       <p class="font-bold text-neutral-900 uppercase tracking-wider">Sabuk TBM Cipeundeuy &bull; Desa Wangunjaya, Bungbulang, Garut</p>
       <p>Taman Bacaan Masyarakat &bull; Berdiri Sejak 7 November 2018 &bull; <a href="https://wa.me/6285223388665?text=Halo%20Sabuk%20TBM%20Cipeundeuy" target="_blank" rel="noopener noreferrer" class="font-semibold text-neutral-800 underline">WhatsApp: 0852-2338-8665</a></p>
     </div>
   </footer>
 
-  <!-- Tombol WhatsApp Melayang (Pojok Kanan Bawah) -->
-  <a href="https://wa.me/6285223388665?text=Halo%20Sabuk%20TBM%20Cipeundeuy,%20saya%20ingin%20join%20/%20menghubungi%20pengurus%20TBM." target="_blank" rel="noopener noreferrer" aria-label="Join & Chat WhatsApp Sabuk TBM Cipeundeuy" class="fixed bottom-5 right-5 z-40 flex items-center gap-2.5 px-4 py-3 rounded-full bg-neutral-950 text-white border-2 border-white shadow-xl hover:bg-neutral-800 hover:scale-105 transition-all duration-300">
-    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+  <!-- Tombol WhatsApp Melayang -->
+  <a href="https://wa.me/6285223388665?text=Halo%20Sabuk%20TBM%20Cipeundeuy,%20saya%20ingin%20join%20/%20menghubungi%20pengurus%20TBM." target="_blank" rel="noopener noreferrer" aria-label="Join & Chat WhatsApp Sabuk TBM Cipeundeuy" class="fixed bottom-4 right-4 z-40 flex items-center gap-2 px-4 py-3 rounded-full bg-neutral-950 text-white border-2 border-white shadow-xl hover:bg-neutral-800 transition">
+    <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
     <span class="text-xs font-bold tracking-wide">Join / Chat WA</span>
   </a>
 
-  <!-- Modal Pop-up Pembaca Jurnal Lengkap + Galeri Multi-Foto + Share WA -->
+  <!-- Modal Pop-up Pembaca Jurnal Lengkap -->
   <div id="modal-jurnal" class="fixed inset-0 z-50 hidden bg-neutral-950/80 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
     <div class="bg-white border-2 border-neutral-950 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl relative">
       <button id="tutup-modal" aria-label="Tutup" class="sticky top-3 float-right mr-3 mt-3 z-10 w-9 h-9 rounded-full bg-neutral-950 text-white font-bold flex items-center justify-center hover:bg-neutral-700 transition">
@@ -372,13 +346,13 @@
             Bagikan Jurnal ke WA &rarr;
           </a>
         </div>
-        <h3 id="modal-judul" class="font-serif-judul text-2xl sm:text-3xl font-bold text-neutral-950 leading-snug"></h3>
-        <div id="modal-isi" class="text-sm sm:text-base text-neutral-700 leading-relaxed space-y-4 whitespace-pre-line pt-2 border-t border-neutral-200"></div>
+        <h3 id="modal-judul" class="font-serif-judul text-xl sm:text-3xl font-bold text-neutral-950 leading-snug wrap-aman"></h3>
+        <div id="modal-isi" class="text-sm sm:text-base text-neutral-700 leading-relaxed space-y-4 whitespace-pre-line pt-2 border-t border-neutral-200 wrap-aman"></div>
       </div>
     </div>
   </div>
 
-  <!-- Script Interaktif, Katalog Buku & Jurnal Kegiatan -->
+  <!-- Script Katalog Buku & Jurnal Kegiatan -->
   <script>
     const SHEET_ID = "1cVrh7cSRcEnb2qWhd9dcPxNBu0zmO_l5ZC8uhKQMLkY";
     const SHEET_JURNAL_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=0`;
@@ -399,31 +373,6 @@
     btnMenuMobile.addEventListener("click", () => menuMobile.classList.toggle("hidden"));
     menuMobile.querySelectorAll("a").forEach(link => {
       link.addEventListener("click", () => menuMobile.classList.add("hidden"));
-    });
-
-    // Reveal Scroll
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) entry.target.classList.add("active");
-      });
-    }, { threshold: 0.1 });
-    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
-
-    // Counter Angka
-    document.querySelectorAll(".counter").forEach(counter => {
-      const target = +counter.getAttribute("data-target");
-      const start = target > 100 ? target - 18 : 0;
-      let current = start;
-      const step = Math.max(1, Math.ceil((target - start) / 25));
-      const timer = setInterval(() => {
-        current += step;
-        if (current >= target) {
-          counter.textContent = target;
-          clearInterval(timer);
-        } else {
-          counter.textContent = current;
-        }
-      }, 35);
     });
 
     // Parser CSV
@@ -477,7 +426,7 @@
       return list.length ? list : ["https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=800&q=80"];
     }
 
-    // Modal Reader & Galeri Multi-Foto
+    // Modal Reader
     const modal = document.getElementById("modal-jurnal");
     const tutupModal = document.getElementById("tutup-modal");
 
@@ -496,7 +445,7 @@
       if (item.fotos.length > 1) {
         modalGaleri.classList.remove("hidden");
         modalGaleri.innerHTML = item.fotos.map((src, idx) => `
-          <img src="${src}" onclick="document.getElementById('modal-foto').src='${src}'" class="w-16 h-16 object-cover rounded-lg border-2 ${idx === 0 ? 'border-neutral-950' : 'border-neutral-300'} cursor-pointer hover:border-neutral-950 transition">
+          <img src="${src}" onclick="document.getElementById('modal-foto').src='${src}'" class="w-16 h-16 shrink-0 object-cover rounded-lg border-2 ${idx === 0 ? 'border-neutral-950' : 'border-neutral-300'} cursor-pointer hover:border-neutral-950 transition">
         `).join("");
       } else {
         modalGaleri.classList.add("hidden");
@@ -527,18 +476,18 @@
       }
 
       wadahBerita.innerHTML = daftar.map((item) => `
-        <article onclick="bukaJurnal(${item.id})" class="cursor-pointer bg-neutral-50 rounded-2xl overflow-hidden border border-neutral-300 flex flex-col hover:border-neutral-950 hover:-translate-y-1.5 hover:shadow-lg transition-all duration-300 group">
-          <div class="overflow-hidden border-b border-neutral-200 relative">
-            <img src="${item.fotos[0]}" alt="${item.judul}" class="w-full h-52 object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition duration-500 bg-neutral-200" loading="lazy">
+        <article onclick="bukaJurnal(${item.id})" class="min-w-0 cursor-pointer bg-neutral-50 rounded-2xl overflow-hidden border border-neutral-300 flex flex-col hover:border-neutral-950 transition group">
+          <div class="overflow-hidden border-b border-neutral-200 relative w-full h-48">
+            <img src="${item.fotos[0]}" alt="${item.judul}" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-500 bg-neutral-200" loading="lazy">
             ${item.fotos.length > 1 ? `<span class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-md bg-neutral-950/85 text-white text-[10px] font-bold">+${item.fotos.length - 1} Foto</span>` : ""}
           </div>
-          <div class="p-6 flex-1 flex flex-col">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-neutral-500 mb-2">${item.tanggal}</span>
-            <h3 class="font-serif-judul text-lg font-bold text-neutral-950 leading-snug mb-2.5 group-hover:underline">${item.judul}</h3>
-            <p class="text-sm text-neutral-600 leading-relaxed line-clamp-3 flex-1">${item.ringkasan}</p>
+          <div class="p-5 sm:p-6 flex-1 flex flex-col min-w-0">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-neutral-500 mb-2 block">${item.tanggal}</span>
+            <h3 class="font-serif-judul text-lg font-bold text-neutral-950 leading-snug mb-2.5 group-hover:underline wrap-aman">${item.judul}</h3>
+            <p class="text-sm text-neutral-600 leading-relaxed line-clamp-3 flex-1 wrap-aman">${item.ringkasan}</p>
             <div class="pt-4 mt-4 border-t border-neutral-200 flex items-center justify-between text-xs font-bold text-neutral-950">
               <span>Baca Jurnal Lengkap</span>
-              <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
+              <span>&rarr;</span>
             </div>
           </div>
         </article>
@@ -591,14 +540,14 @@
         const tersedia = buku.status.toLowerCase().includes("tersedia");
         const pesanPinjam = encodeURIComponent(`Halo Sabuk TBM Cipeundeuy, saya ingin meminjam buku:\n*Judul:* ${buku.judul}\n*Penulis:* ${buku.penulis}`);
         return `
-          <div class="bg-white p-5 rounded-2xl border border-neutral-300 hover:border-neutral-950 transition flex flex-col justify-between space-y-4">
-            <div class="space-y-2">
+          <div class="min-w-0 bg-white p-5 rounded-2xl border border-neutral-300 hover:border-neutral-950 transition flex flex-col justify-between space-y-4">
+            <div class="space-y-2 min-w-0">
               <div class="flex items-center justify-between gap-2">
-                <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-neutral-100 border border-neutral-300 text-neutral-700">${buku.kategori}</span>
-                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded ${tersedia ? 'bg-neutral-950 text-white' : 'bg-neutral-200 text-neutral-600'}">${buku.status}</span>
+                <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-neutral-100 border border-neutral-300 text-neutral-700 truncate">${buku.kategori}</span>
+                <span class="shrink-0 text-[10px] font-bold uppercase px-2 py-0.5 rounded ${tersedia ? 'bg-neutral-950 text-white' : 'bg-neutral-200 text-neutral-600'}">${buku.status}</span>
               </div>
-              <h3 class="font-serif-judul font-bold text-base text-neutral-950 leading-snug pt-1">${buku.judul}</h3>
-              <p class="text-xs text-neutral-500">Penulis: ${buku.penulis}</p>
+              <h3 class="font-serif-judul font-bold text-base text-neutral-950 leading-snug pt-1 wrap-aman">${buku.judul}</h3>
+              <p class="text-xs text-neutral-500 wrap-aman">Penulis: ${buku.penulis}</p>
             </div>
             ${tersedia
               ? `<a href="https://wa.me/6285223388665?text=${pesanPinjam}" target="_blank" rel="noopener noreferrer" class="block text-center py-2 px-3 rounded-xl border border-neutral-950 text-xs font-bold text-neutral-950 hover:bg-neutral-950 hover:text-white transition">Pinjam Buku via WA</a>`
@@ -624,662 +573,6 @@
     filterKategoriBuku.addEventListener("change", filterBuku);
 
     async function muatBuku() {
-      const contohBuku = [
-        { judul: "Laskar Pelangi", penulis: "Andrea Hirata", kategori: "Novel Remaja", status: "Tersedia" },
-        { judul: "Negeri 5 Menara", penulis: "Ahmad Fuadi", kategori: "Novel Remaja", status: "Tersedia" },
-        { judul: "Ensiklopedia Sains Anak", penulis: "Tim Pustaka", kategori: "Pengetahuan Umum", status: "Tersedia" },
-        { judul: "Kumpulan Dongeng Nusantara", penulis: "Redaksi Anak", kategori: "Cerita Anak", status: "Tersedia" }
-      ];
-
-      try {
-        const response = await fetch(SHEET_BUKU_URL);
-        if (!response.ok) throw new Error("Tab Buku belum ada");
-        const csvText = await response.text();
-        const data = parseCSV(csvText);
-
-        const parsed = data.slice(1).map(row => ({
-          judul: row[0] || "",
-          penulis: row[1] || "-",
-          kategori: row[2] || "Umum",
-          status: row[3] || "Tersedia"
-        })).filter(b => b.judul !== "");
-
-        semuaBuku = parsed.length > 0 ? parsed : contohBuku;
-      } catch (e) {
-        semuaBuku = contohBuku;
-      }
-
-      const kategoriUnik = [...new Set(semuaBuku.map(b => b.kategori))];
-      kategoriUnik.forEach(k => {
-        const opt = document.createElement("option");
-        opt.value = k;
-        opt.textContent = k;
-        filterKategoriBuku.appendChild(opt);
-      });
-
-      tampilkanBuku(semuaBuku);
-    }
-
-    muatBerita();
-    muatBuku();
-  </script>
-</body>
-</html> (Est. 7 November 2018) — Layanan baca gratis, lapak baca keliling, dan Program Bookpacker di Desa Wangunjaya, Bungbulang, Garut.">
-
-  <!-- Meta Tag Open Graph (Preview saat Link Dibagikan ke WhatsApp / Medsos) -->
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Sabuk TBM Cipeundeuy - Gerakan Literasi Garut Selatan">
-  <meta property="og:description" content="Menjemput minat baca hingga ke pelosok desa sejak 7 November 2018. Cek katalog buku gratis, jurnal kegiatan, dan informasi donasi buku.">
-  <meta property="og:image" content="https://asrosadie009-creator.github.io/sabuktbmcipeundeuy/logo.jpeg">
-  <meta property="og:url" content="https://asrosadie009-creator.github.io/sabuktbmcipeundeuy/">
-
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    body { font-family: 'Plus Jakarta Sans', sans-serif; }
-    .font-serif-judul { font-family: 'Lora', serif; }
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(22px);
-      transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .reveal.active {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .bg-paper-grid {
-      background-image: radial-gradient(#d4d4d4 0.75px, transparent 0.75px);
-      background-size: 20px 20px;
-    }
-
-    .line-clamp-3 {
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-  </style>
-</head>
-<body class="bg-neutral-50 text-neutral-900 antialiased selection:bg-neutral-950 selection:text-white">
-
-  <!-- Navbar -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b-2 border-neutral-900 transition-shadow">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex justify-between items-center">
-      <a href="#" class="flex items-center gap-3.5 group">
-        <img src="logo.jpeg" alt="Logo Sabuk TBM Cipeundeuy" onerror="this.style.display='none'; document.getElementById('logo-fallback').style.display='flex';" class="w-12 h-12 object-contain rounded-lg border border-neutral-300 bg-white p-0.5 transition-transform duration-300 group-hover:scale-105">
-        <div id="logo-fallback" style="display:none;" class="w-12 h-12 rounded-xl bg-neutral-950 text-white items-center justify-center font-serif-judul font-bold text-lg">SB</div>
-        <div>
-          <span class="font-serif-judul font-bold text-neutral-950 text-base sm:text-lg block leading-none">Sabuk TBM Cipeundeuy</span>
-          <span class="text-[11px] uppercase tracking-widest text-neutral-500 font-semibold mt-1 block">Est. 7 November 2018</span>
-        </div>
-      </a>
-
-      <!-- Menu Desktop -->
-      <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-neutral-600">
-        <a href="#program" class="hover:text-neutral-950 transition">Program</a>
-        <a href="#katalog" class="hover:text-neutral-950 transition">Katalog Buku</a>
-        <a href="#berita" class="hover:text-neutral-950 transition">Jurnal Kegiatan</a>
-        <a href="#lokasi" class="hover:text-neutral-950 transition">Jadwal & Lokasi</a>
-        <a href="https://wa.me/6285223388665?text=Halo%20Sabuk%20TBM%20Cipeundeuy,%20saya%20ingin%20bergabung%20/%20menghubungi%20pengurus%20TBM." target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg bg-neutral-950 text-white hover:bg-neutral-800 active:scale-95 transition">Join & Kontak WA</a>
-      </nav>
-
-      <!-- Tombol Menu Mobile -->
-      <button id="btn-menu-mobile" aria-label="Buka Menu" class="lg:hidden p-2 rounded-lg border border-neutral-300 text-neutral-900 hover:bg-neutral-100">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
-      </button>
-    </div>
-
-    <!-- Dropdown Menu Mobile -->
-    <div id="menu-mobile" class="hidden lg:hidden bg-white border-t border-neutral-200 px-4 py-4 space-y-3 text-sm font-semibold">
-      <a href="#program" class="block py-1.5 text-neutral-700 hover:text-neutral-950">Program Unggulan</a>
-      <a href="#katalog" class="block py-1.5 text-neutral-700 hover:text-neutral-950">Katalog Buku Gratis</a>
-      <a href="#berita" class="block py-1.5 text-neutral-700 hover:text-neutral-950">Jurnal Kegiatan</a>
-      <a href="#lokasi" class="block py-1.5 text-neutral-700 hover:text-neutral-950">Jadwal & Peta Lokasi</a>
-      <a href="#tentang" class="block py-1.5 text-neutral-700 hover:text-neutral-950">Tentang & Donasi</a>
-      <a href="https://wa.me/6285223388665?text=Halo%20Sabuk%20TBM%20Cipeundeuy,%20saya%20ingin%20bergabung%20/%20menghubungi%20pengurus%20TBM." target="_blank" rel="noopener noreferrer" class="block py-2.5 text-center rounded-lg bg-neutral-950 text-white">Join & Kontak WhatsApp</a>
-    </div>
-  </header>
-
-  <!-- Hero Section -->
-  <section class="relative bg-white bg-paper-grid py-16 md:py-24 border-b border-neutral-300 overflow-hidden">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 grid md:grid-cols-12 gap-10 items-center">
-      <div class="md:col-span-7 space-y-6 reveal active">
-        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-neutral-900 bg-white text-neutral-900 text-xs font-bold tracking-wider uppercase shadow-sm">
-          <span class="relative flex h-2.5 w-2.5">
-            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-neutral-900 opacity-75"></span>
-            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-neutral-950"></span>
-          </span>
-          Gerakan Literasi Garut Selatan
-        </div>
-        <h1 class="font-serif-judul text-3xl sm:text-5xl font-bold text-neutral-950 leading-tight">
-          Menjemput Minat Baca Hingga ke Pelosok Desa.
-        </h1>
-        <p class="text-base sm:text-lg text-neutral-600 leading-relaxed bg-white/85 rounded-lg">
-          Berdiri sejak <strong>7 November 2018</strong> di Kampung Cipeundeuy, Desa Wangunjaya, Kecamatan Bungbulang, <strong>Sabuk TBM Cipeundeuy</strong> hadir menyediakan akses buku bacaan gratis dan ruang belajar kreatif bagi anak-anak SD hingga SMP di Kabupaten Garut.
-        </p>
-        <div class="flex flex-wrap gap-3 pt-2">
-          <a href="https://wa.me/6285223388665?text=Halo%20Sabuk%20TBM%20Cipeundeuy,%20saya%20ingin%20bergabung%20(join)%20atau%20berkolaborasi%20kegiatan%20literasi." target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 rounded-xl bg-neutral-950 text-white font-bold text-sm hover:bg-neutral-800 hover:-translate-y-0.5 transition shadow-sm">
-            Join & Hubungi WhatsApp &rarr;
-          </a>
-          <a href="#katalog" class="px-6 py-3.5 rounded-xl bg-white border-2 border-neutral-900 text-neutral-950 font-bold text-sm hover:bg-neutral-100 hover:-translate-y-0.5 transition">
-            Jelajahi Katalog Buku
-          </a>
-        </div>
-      </div>
-
-      <!-- Kartu Identitas Monokrom Interaktif -->
-      <div class="md:col-span-5 reveal active">
-        <div class="bg-white p-6 sm:p-8 rounded-2xl border-2 border-neutral-900 shadow-[7px_7px_0px_0px_rgba(10,10,10,1)] hover:shadow-[10px_10px_0px_0px_rgba(10,10,10,1)] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all duration-300 space-y-5">
-          <div class="flex items-start justify-between border-b border-neutral-300 pb-4">
-            <div>
-              <p class="text-[11px] text-neutral-500 uppercase tracking-widest font-bold">Sekretariat TBM</p>
-              <p class="font-serif-judul font-bold text-lg text-neutral-950 mt-0.5">Kp. Cipeundeuy, Wangunjaya</p>
-              <p class="text-sm text-neutral-600">Kec. Bungbulang, Kab. Garut</p>
-            </div>
-            <span class="px-3 py-1 bg-neutral-950 text-white text-xs font-bold rounded-md tracking-wide uppercase">Aktif</span>
-          </div>
-          <div class="grid grid-cols-3 gap-3 text-center">
-            <div class="p-3.5 rounded-xl bg-neutral-50 border border-neutral-300">
-              <p class="font-serif-judul text-xl sm:text-2xl font-bold text-neutral-950 counter" data-target="2018">2018</p>
-              <p class="text-[11px] text-neutral-500 mt-1 font-medium">Berdiri</p>
-            </div>
-            <div class="p-3.5 rounded-xl bg-neutral-50 border border-neutral-300">
-              <p class="font-serif-judul text-xl sm:text-2xl font-bold text-neutral-950"><span class="counter" data-target="8">8</span>+</p>
-              <p class="text-[11px] text-neutral-500 mt-1 font-medium">Tahun Berkarya</p>
-            </div>
-            <div class="p-3.5 rounded-xl bg-neutral-50 border border-neutral-300">
-              <p class="font-serif-judul text-xl sm:text-2xl font-bold text-neutral-950">100%</p>
-              <p class="text-[11px] text-neutral-500 mt-1 font-medium">Gratis</p>
-            </div>
-          </div>
-          <blockquote class="italic font-serif-judul text-xs sm:text-sm text-neutral-700 bg-neutral-100 p-3.5 rounded-xl border-l-4 border-neutral-950">
-            "Buku harus mendatangi pembaca, bukan sekadar menunggu di rak."
-          </blockquote>
-          <p class="text-xs text-neutral-600 leading-relaxed pt-1 border-t border-neutral-200">
-            Penggerak lokal: <strong>Apit Sulaeman, Yogi, Anang, Lukman,</strong> dan <strong>Dendi</strong>.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Program Unggulan -->
-  <section id="program" class="py-16 md:py-20 max-w-6xl mx-auto px-4 sm:px-6 reveal">
-    <div class="max-w-2xl mb-12">
-      <span class="text-xs font-bold uppercase tracking-widest text-neutral-500">Fokus Gerakan</span>
-      <h2 class="font-serif-judul text-2xl sm:text-3xl font-bold text-neutral-950 mt-1">Program Unggulan Kami</h2>
-      <p class="text-neutral-600 mt-2 text-sm sm:text-base">
-        Berbagai inisiatif untuk mendekatkan buku dan kegiatan positif kepada anak-anak serta remaja di sekitar Bungbulang dan Garut.
-      </p>
-    </div>
-    <div class="grid md:grid-cols-3 gap-6">
-      <div class="bg-white p-7 rounded-2xl border border-neutral-300 hover:border-neutral-950 hover:-translate-y-1.5 hover:shadow-lg transition-all duration-300 group">
-        <div class="w-12 h-12 rounded-xl bg-neutral-950 text-white flex items-center justify-center font-serif-judul font-bold text-lg mb-5 group-hover:scale-110 transition-transform">01</div>
-        <h3 class="font-serif-judul text-lg font-bold text-neutral-950">Layanan Baca Gratis</h3>
-        <p class="text-sm text-neutral-600 mt-2.5 leading-relaxed">
-          Peminjaman dan ruang baca terbuka di sekretariat Kp. Cipeundeuy dengan beragam koleksi buku cerita anak, pengetahuan umum, hingga fiksi remaja.
-        </p>
-      </div>
-      <div class="bg-white p-7 rounded-2xl border border-neutral-300 hover:border-neutral-950 hover:-translate-y-1.5 hover:shadow-lg transition-all duration-300 group">
-        <div class="w-12 h-12 rounded-xl bg-neutral-950 text-white flex items-center justify-center font-serif-judul font-bold text-lg mb-5 group-hover:scale-110 transition-transform">02</div>
-        <h3 class="font-serif-judul text-lg font-bold text-neutral-950">Lapak Baca Jemput Bola</h3>
-        <p class="text-sm text-neutral-600 mt-2.5 leading-relaxed">
-          Menggelar lapak buku keliling di ruang publik, lapangan desa, dan berkolaborasi langsung dengan sekolah dasar maupun SMP di sekitar Garut.
-        </p>
-      </div>
-      <div class="bg-white p-7 rounded-2xl border border-neutral-300 hover:border-neutral-950 hover:-translate-y-1.5 hover:shadow-lg transition-all duration-300 group">
-        <div class="w-12 h-12 rounded-xl bg-neutral-950 text-white flex items-center justify-center font-serif-judul font-bold text-lg mb-5 group-hover:scale-110 transition-transform">03</div>
-        <h3 class="font-serif-judul text-lg font-bold text-neutral-950">Program Bookpacker</h3>
-        <p class="text-sm text-neutral-600 mt-2.5 leading-relaxed">
-          Membawa ransel berisi buku bacaan menyusuri pelosok kampung agar anak-anak yang jauh dari akses perpustakaan tetap bisa membaca.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Katalog Koleksi Buku (Rak Virtual) -->
-  <section id="katalog" class="py-16 md:py-20 bg-neutral-100 border-t border-neutral-300 reveal">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 pb-5 border-b-2 border-neutral-950 gap-4">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-widest text-neutral-500">Perpustakaan Mini</span>
-          <h2 class="font-serif-judul text-2xl sm:text-3xl font-bold text-neutral-950 mt-1">Katalog Koleksi Buku</h2>
-          <p class="text-xs sm:text-sm text-neutral-600 mt-1">Pilih judul buku yang tersedia untuk dibaca di tempat atau dipinjam gratis via WhatsApp.</p>
-        </div>
-
-        <div class="flex flex-col sm:flex-row gap-2.5 w-full md:w-auto">
-          <select id="filter-kategori-buku" class="px-3.5 py-2 text-sm bg-white border border-neutral-400 rounded-xl focus:outline-none focus:border-neutral-950">
-            <option value="SEMUA">Semua Kategori</option>
-          </select>
-          <div class="relative w-full sm:w-64">
-            <input type="text" id="input-cari-buku" placeholder="Cari judul atau penulis..." class="w-full pl-9 pr-4 py-2 text-sm bg-white border border-neutral-400 rounded-xl focus:outline-none focus:border-neutral-950">
-            <svg class="w-4 h-4 text-neutral-500 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-          </div>
-        </div>
-      </div>
-
-      <!-- Wadah Daftar Buku -->
-      <div id="wadah-buku" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        <div class="col-span-full text-center py-10 text-neutral-500 text-sm">Memuat daftar koleksi buku...</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Kabar & Berita (Otomatis dari Google Sheets) -->
-  <section id="berita" class="py-16 md:py-20 bg-white border-y border-neutral-300 reveal">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 pb-5 border-b-2 border-neutral-950 gap-4">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-widest text-neutral-500">Dokumentasi & Arsip</span>
-          <h2 class="font-serif-judul text-2xl sm:text-3xl font-bold text-neutral-950 mt-1">Kabar Kegiatan TBM</h2>
-        </div>
-
-        <!-- Kolom Pencarian Jurnal -->
-        <div class="relative w-full md:w-72">
-          <input type="text" id="input-cari" placeholder="Cari kegiatan atau arsip..." class="w-full pl-9 pr-4 py-2 text-sm bg-neutral-50 border border-neutral-400 rounded-xl focus:outline-none focus:border-neutral-950 focus:bg-white transition">
-          <svg class="w-4 h-4 text-neutral-500 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-        </div>
-      </div>
-
-      <!-- Wadah Kartu Berita -->
-      <div id="wadah-berita" class="grid md:grid-cols-3 gap-7">
-        <div class="bg-neutral-50 rounded-2xl border border-neutral-200 p-5 animate-pulse space-y-4">
-          <div class="h-44 bg-neutral-200 rounded-xl"></div>
-          <div class="h-3 bg-neutral-200 rounded w-1/3"></div>
-          <div class="h-5 bg-neutral-200 rounded w-4/5"></div>
-          <div class="h-12 bg-neutral-200 rounded"></div>
-        </div>
-        <div class="bg-neutral-50 rounded-2xl border border-neutral-200 p-5 animate-pulse space-y-4 hidden md:block">
-          <div class="h-44 bg-neutral-200 rounded-xl"></div>
-          <div class="h-3 bg-neutral-200 rounded w-1/3"></div>
-          <div class="h-5 bg-neutral-200 rounded w-4/5"></div>
-          <div class="h-12 bg-neutral-200 rounded"></div>
-        </div>
-        <div class="bg-neutral-50 rounded-2xl border border-neutral-200 p-5 animate-pulse space-y-4 hidden md:block">
-          <div class="h-44 bg-neutral-200 rounded-xl"></div>
-          <div class="h-3 bg-neutral-200 rounded w-1/3"></div>
-          <div class="h-5 bg-neutral-200 rounded w-4/5"></div>
-          <div class="h-12 bg-neutral-200 rounded"></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Jadwal Operasional & Peta Lokasi Sekretariat -->
-  <section id="lokasi" class="py-16 md:py-20 max-w-6xl mx-auto px-4 sm:px-6 reveal">
-    <div class="grid md:grid-cols-12 gap-8 items-stretch">
-      <!-- Jadwal Layanan -->
-      <div class="md:col-span-5 bg-white p-7 rounded-2xl border-2 border-neutral-900 shadow-[5px_5px_0px_0px_rgba(10,10,10,1)] flex flex-col justify-between space-y-6">
-        <div class="space-y-4">
-          <span class="text-xs font-bold uppercase tracking-widest text-neutral-500">Kunjungan & Layanan</span>
-          <h2 class="font-serif-judul text-2xl font-bold text-neutral-950">Jadwal Buka Sekretariat</h2>
-          <p class="text-sm text-neutral-600 leading-relaxed">
-            Anak-anak dan warga dipersilakan datang langsung ke sekretariat untuk membaca di tempat maupun meminjam koleksi buku.
-          </p>
-          <div class="divide-y divide-neutral-200 border-y border-neutral-200 text-sm">
-            <div class="py-3 flex justify-between">
-              <span class="font-semibold text-neutral-800">Senin – Jumat</span>
-              <span class="text-neutral-600">14.00 – 17.00 WIB</span>
-            </div>
-            <div class="py-3 flex justify-between">
-              <span class="font-semibold text-neutral-800">Sabtu – Minggu</span>
-              <span class="text-neutral-600">09.00 – 16.00 WIB</span>
-            </div>
-            <div class="py-3 flex justify-between">
-              <span class="font-semibold text-neutral-800">Lapak Keliling / Bookpacker</span>
-              <span class="text-neutral-600">Sesuai Agenda</span>
-            </div>
-          </div>
-        </div>
-        <a href="https://maps.app.goo.gl/2cdaeong4B2LWvL3A" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 w-full py-3.5 px-4 rounded-xl bg-neutral-950 text-white font-bold text-xs uppercase tracking-wider hover:bg-neutral-800 transition">
-          Buka Titik Lokasi di Google Maps &rarr;
-        </a>
-      </div>
-
-      <!-- Peta Visual Interaktif -->
-      <div class="md:col-span-7 bg-white rounded-2xl border border-neutral-300 overflow-hidden min-h-[300px] flex flex-col">
-        <iframe
-          title="Peta Lokasi Sabuk TBM Cipeundeuy"
-          src="https://www.google.com/maps?q=Desa+Wangunjaya,+Kecamatan+Bungbulang,+Kabupaten+Garut&output=embed"
-          class="w-full flex-1 min-h-[260px] grayscale contrast-125 border-0"
-          loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade">
-        </iframe>
-        <div class="px-5 py-3.5 bg-neutral-50 border-t border-neutral-200 flex flex-wrap items-center justify-between gap-2 text-xs text-neutral-600">
-          <span><strong>Alamat:</strong> Kp. Cipeundeuy RT 01 RW 07, Desa Wangunjaya, Kec. Bungbulang, Garut</span>
-          <a href="https://maps.app.goo.gl/2cdaeong4B2LWvL3A" target="_blank" rel="noopener noreferrer" class="font-bold text-neutral-950 underline">Petunjuk Arah</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Tentang, Media Sosial & Tim Penggerak -->
-  <section id="tentang" class="pb-16 md:pb-20 max-w-6xl mx-auto px-4 sm:px-6 reveal">
-    <div class="bg-neutral-950 text-neutral-100 rounded-3xl p-8 md:p-12 grid md:grid-cols-12 gap-8 items-center shadow-xl">
-      <div class="md:col-span-7 space-y-4">
-        <span class="text-xs font-bold uppercase tracking-widest text-neutral-400">Profil Komunitas</span>
-        <h2 class="font-serif-judul text-2xl sm:text-3xl font-bold text-white">Tentang Sabuk TBM Cipeundeuy</h2>
-        <p class="text-neutral-300 text-sm sm:text-base leading-relaxed">
-          Bermula dari kepedulian terhadap minimnya akses bahan bacaan di wilayah pedesaan, Sabuk TBM Cipeundeuy didirikan pada 7 November 2018 oleh <strong>Apit Sulaeman</strong> bersama rekan-rekan penggerak pemuda desa (<strong>Yogi, Anang, Lukman, dan Dendi</strong>).
-        </p>
-        <p class="text-neutral-300 text-sm sm:text-base leading-relaxed">
-          Kami percaya bahwa buku harus mendatangi pembaca, bukan sekadar menunggu di rak. Melalui kolaborasi dengan sekolah, karang taruna, dan pegiat literasi Garut, kami terus merawat nyala literasi di Bungbulang.
-        </p>
-
-        <!-- Tautan Media Sosial Resmi -->
-        <div class="pt-3 flex flex-wrap gap-3">
-          <a href="https://www.instagram.com/sabuktbmcipeundeuy/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-neutral-900 border border-neutral-700 text-xs font-bold text-white hover:bg-white hover:text-neutral-950 transition">
-            Instagram @sabuktbmcipeundeuy
-          </a>
-          <a href="https://www.facebook.com/search/top?q=sabuk%20tbm%20cipeundeuy" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-neutral-900 border border-neutral-700 text-xs font-bold text-white hover:bg-white hover:text-neutral-950 transition">
-            Facebook Sabuk TBM Cipeundeuy
-          </a>
-        </div>
-      </div>
-
-      <div class="md:col-span-5 bg-neutral-900 p-6 rounded-2xl border border-neutral-700 space-y-4 text-sm">
-        <p class="font-bold text-white uppercase text-xs tracking-widest border-b border-neutral-800 pb-2">Gabung Relawan, Kolaborasi & Donasi</p>
-        <p class="text-neutral-400">Tertarik bergabung menjadi relawan, berkolaborasi kegiatan, atau mendonasikan buku bacaan anak/remaja?</p>
-        <div class="space-y-2 text-neutral-200">
-          <p><strong>WhatsApp:</strong> <a href="https://wa.me/6285223388665?text=Halo%20Sabuk%20TBM%20Cipeundeuy,%20saya%20ingin%20bergabung%20/%20menghubungi%20pengurus." target="_blank" rel="noopener noreferrer" class="underline hover:text-white">0852-2338-8665</a></p>
-          <p><strong>Email:</strong> Sabuktbmcipeundeuy@gmail.com</p>
-          <p><strong>Alamat:</strong> Kp. Cipeundeuy, Desa Wangunjaya, Kec. Bungbulang, Kab. Garut, Jawa Barat</p>
-        </div>
-        <div class="pt-1">
-          <a href="https://wa.me/6285223388665?text=Halo%20Sabuk%20TBM%20Cipeundeuy,%20saya%20ingin%20join%20relawan%20/%20kolaborasi%20/%20donasi%20buku." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 w-full py-3.5 px-4 rounded-xl bg-white text-neutral-950 font-bold text-xs uppercase tracking-wider hover:bg-neutral-200 transition">
-            Join & Chat WhatsApp Sekarang
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer id="kontak" class="bg-white border-t border-neutral-300 py-8 text-center text-xs text-neutral-500">
-    <div class="max-w-6xl mx-auto px-4 space-y-1.5">
-      <p class="font-bold text-neutral-900 uppercase tracking-wider">Sabuk TBM Cipeundeuy &bull; Desa Wangunjaya, Bungbulang, Garut</p>
-      <p>Taman Bacaan Masyarakat &bull; Berdiri Sejak 7 November 2018 &bull; <a href="https://wa.me/6285223388665?text=Halo%20Sabuk%20TBM%20Cipeundeuy" target="_blank" rel="noopener noreferrer" class="font-semibold text-neutral-800 underline">WhatsApp: 0852-2338-8665</a></p>
-    </div>
-  </footer>
-
-  <!-- Tombol WhatsApp Melayang (Pojok Kanan Bawah) -->
-  <a href="https://wa.me/6285223388665?text=Halo%20Sabuk%20TBM%20Cipeundeuy,%20saya%20ingin%20join%20/%20menghubungi%20pengurus%20TBM." target="_blank" rel="noopener noreferrer" aria-label="Join & Chat WhatsApp Sabuk TBM Cipeundeuy" class="fixed bottom-5 right-5 z-40 flex items-center gap-2.5 px-4 py-3 rounded-full bg-neutral-950 text-white border-2 border-white shadow-xl hover:bg-neutral-800 hover:scale-105 transition-all duration-300">
-    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
-    <span class="text-xs font-bold tracking-wide">Join / Chat WA</span>
-  </a>
-
-  <!-- Modal Pop-up Pembaca Jurnal Lengkap + Galeri Multi-Foto + Share WA -->
-  <div id="modal-jurnal" class="fixed inset-0 z-50 hidden bg-neutral-950/80 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-white border-2 border-neutral-950 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl relative">
-      <button id="tutup-modal" aria-label="Tutup" class="sticky top-3 float-right mr-3 mt-3 z-10 w-9 h-9 rounded-full bg-neutral-950 text-white font-bold flex items-center justify-center hover:bg-neutral-700 transition">
-        &times;
-      </button>
-      <img id="modal-foto" src="" alt="" class="w-full max-h-80 object-cover border-b border-neutral-200 bg-neutral-100">
-      <!-- Thumbnail Galeri jika Foto Lebih dari 1 -->
-      <div id="modal-galeri-thumb" class="hidden px-6 pt-3 flex gap-2 overflow-x-auto"></div>
-
-      <div class="p-6 sm:p-8 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <span id="modal-tanggal" class="inline-block px-3 py-1 bg-neutral-100 border border-neutral-300 rounded-md text-[11px] font-bold uppercase tracking-wider text-neutral-700"></span>
-          <a id="modal-share-wa" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-neutral-950 text-white text-xs font-bold hover:bg-neutral-800 transition">
-            Bagikan Jurnal ke WA &rarr;
-          </a>
-        </div>
-        <h3 id="modal-judul" class="font-serif-judul text-2xl sm:text-3xl font-bold text-neutral-950 leading-snug"></h3>
-        <div id="modal-isi" class="text-sm sm:text-base text-neutral-700 leading-relaxed space-y-4 whitespace-pre-line pt-2 border-t border-neutral-200"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Script Interaktif, Katalog Buku & Jurnal Kegiatan -->
-  <script>
-    const SHEET_ID = "1cVrh7cSRcEnb2qWhd9dcPxNBu0zmO_l5ZC8uhKQMLkY";
-    const SHEET_JURNAL_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=0`;
-    const SHEET_BUKU_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=Buku`;
-
-    const wadahBerita = document.getElementById("wadah-berita");
-    const inputCari = document.getElementById("input-cari");
-    const wadahBuku = document.getElementById("wadah-buku");
-    const inputCariBuku = document.getElementById("input-cari-buku");
-    const filterKategoriBuku = document.getElementById("filter-kategori-buku");
-
-    let semuaBerita = [];
-    let semuaBuku = [];
-
-    // Menu Mobile
-    const btnMenuMobile = document.getElementById("btn-menu-mobile");
-    const menuMobile = document.getElementById("menu-mobile");
-    btnMenuMobile.addEventListener("click", () => menuMobile.classList.toggle("hidden"));
-    menuMobile.querySelectorAll("a").forEach(link => {
-      link.addEventListener("click", () => menuMobile.classList.add("hidden"));
-    });
-
-    // Reveal Scroll
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) entry.target.classList.add("active");
-      });
-    }, { threshold: 0.1 });
-    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
-
-    // Counter Angka
-    document.querySelectorAll(".counter").forEach(counter => {
-      const target = +counter.getAttribute("data-target");
-      const start = target > 100 ? target - 18 : 0;
-      let current = start;
-      const step = Math.max(1, Math.ceil((target - start) / 25));
-      const timer = setInterval(() => {
-        current += step;
-        if (current >= target) {
-          counter.textContent = target;
-          clearInterval(timer);
-        } else {
-          counter.textContent = current;
-        }
-      }, 35);
-    });
-
-    // Parser CSV
-    function parseCSV(text) {
-      const rows = [];
-      let row = [];
-      let current = "";
-      let inQuotes = false;
-
-      for (let i = 0; i < text.length; i++) {
-        const char = text[i];
-        const nextChar = text[i + 1];
-
-        if (char === '"' && inQuotes && nextChar === '"') {
-          current += '"';
-          i++;
-        } else if (char === '"') {
-          inQuotes = !inQuotes;
-        } else if (char === ',' && !inQuotes) {
-          row.push(current.trim());
-          current = "";
-        } else if ((char === '\n' || char === '\r') && !inQuotes) {
-          if (char === '\r' && nextChar === '\n') i++;
-          row.push(current.trim());
-          if (row.some(cell => cell !== "")) rows.push(row);
-          row = [];
-          current = "";
-        } else {
-          current += char;
-        }
-      }
-      if (current || row.length) {
-        row.push(current.trim());
-        if (row.some(cell => cell !== "")) rows.push(row);
-      }
-      return rows;
-    }
-
-    function formatSatuGambar(url) {
-      if (!url) return "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=800&q=80";
-      const driveMatch = url.trim().match(/\/d\/([a-zA-Z0-9_-]+)/);
-      if (driveMatch && driveMatch[1]) {
-        return `https://lh3.googleusercontent.com/d/${driveMatch[1]}`;
-      }
-      return url.trim();
-    }
-
-    function parseDaftarFoto(rawUrl) {
-      if (!rawUrl) return ["https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=800&q=80"];
-      const list = rawUrl.split(",").map(u => u.trim()).filter(Boolean).map(formatSatuGambar);
-      return list.length ? list : ["https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=800&q=80"];
-    }
-
-    // Modal Reader & Galeri Multi-Foto
-    const modal = document.getElementById("modal-jurnal");
-    const tutupModal = document.getElementById("tutup-modal");
-
-    function bukaJurnal(index) {
-      const item = semuaBerita[index];
-      if (!item) return;
-
-      document.getElementById("modal-tanggal").textContent = item.tanggal;
-      document.getElementById("modal-judul").textContent = item.judul;
-      document.getElementById("modal-isi").textContent = item.ringkasan;
-
-      const modalFoto = document.getElementById("modal-foto");
-      const modalGaleri = document.getElementById("modal-galeri-thumb");
-      modalFoto.src = item.fotos[0];
-
-      if (item.fotos.length > 1) {
-        modalGaleri.classList.remove("hidden");
-        modalGaleri.innerHTML = item.fotos.map((src, idx) => `
-          <img src="${src}" onclick="document.getElementById('modal-foto').src='${src}'" class="w-16 h-16 object-cover rounded-lg border-2 ${idx === 0 ? 'border-neutral-950' : 'border-neutral-300'} cursor-pointer hover:border-neutral-950 transition">
-        `).join("");
-      } else {
-        modalGaleri.classList.add("hidden");
-        modalGaleri.innerHTML = "";
-      }
-
-      const pesanWA = encodeURIComponent(`*${item.judul}*\n(${item.tanggal})\n\nBaca jurnal lengkap Sabuk TBM Cipeundeuy di: https://asrosadie009-creator.github.io/sabuktbmcipeundeuy/`);
-      document.getElementById("modal-share-wa").href = `https://wa.me/?text=${pesanWA}`;
-
-      modal.classList.remove("hidden");
-      document.body.style.overflow = "hidden";
-    }
-
-    function sembunyikanModal() {
-      modal.classList.add("hidden");
-      document.body.style.overflow = "";
-    }
-
-    tutupModal.addEventListener("click", sembunyikanModal);
-    modal.addEventListener("click", (e) => { if (e.target === modal) sembunyikanModal(); });
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape") sembunyikanModal(); });
-
-    // Render Kartu Berita
-    function tampilkanBerita(daftar) {
-      if (daftar.length === 0) {
-        wadahBerita.innerHTML = `<p class="col-span-full text-center text-neutral-500 text-sm py-8">Tidak ada kegiatan yang cocok dengan pencarian tersebut.</p>`;
-        return;
-      }
-
-      wadahBerita.innerHTML = daftar.map((item) => `
-        <article onclick="bukaJurnal(${item.id})" class="cursor-pointer bg-neutral-50 rounded-2xl overflow-hidden border border-neutral-300 flex flex-col hover:border-neutral-950 hover:-translate-y-1.5 hover:shadow-lg transition-all duration-300 group">
-          <div class="overflow-hidden border-b border-neutral-200 relative">
-            <img src="${item.fotos[0]}" alt="${item.judul}" class="w-full h-52 object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition duration-500 bg-neutral-200" loading="lazy">
-            ${item.fotos.length > 1 ? `<span class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-md bg-neutral-950/85 text-white text-[10px] font-bold">+${item.fotos.length - 1} Foto</span>` : ""}
-          </div>
-          <div class="p-6 flex-1 flex flex-col">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-neutral-500 mb-2">${item.tanggal}</span>
-            <h3 class="font-serif-judul text-lg font-bold text-neutral-950 leading-snug mb-2.5 group-hover:underline">${item.judul}</h3>
-            <p class="text-sm text-neutral-600 leading-relaxed line-clamp-3 flex-1">${item.ringkasan}</p>
-            <div class="pt-4 mt-4 border-t border-neutral-200 flex items-center justify-between text-xs font-bold text-neutral-950">
-              <span>Baca Jurnal Lengkap</span>
-              <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
-            </div>
-          </div>
-        </article>
-      `).join("");
-    }
-
-    inputCari.addEventListener("input", (e) => {
-      const kata = e.target.value.toLowerCase();
-      const hasil = semuaBerita.filter(b =>
-        b.judul.toLowerCase().includes(kata) ||
-        b.ringkasan.toLowerCase().includes(kata) ||
-        b.tanggal.toLowerCase().includes(kata)
-      );
-      tampilkanBerita(hasil);
-    });
-
-    async function muatBerita() {
-      try {
-        const response = await fetch(SHEET_JURNAL_URL);
-        if (!response.ok) throw new Error("Gagal mengakses sheet");
-        const csvText = await response.text();
-        const data = parseCSV(csvText);
-
-        semuaBerita = data.slice(1).reverse().map((row, idx) => ({
-          id: idx,
-          tanggal: row[0] || "Kegiatan TBM",
-          judul: row[1] || "Tanpa Judul",
-          ringkasan: row[2] || "",
-          fotos: parseDaftarFoto(row[3])
-        }));
-
-        if (semuaBerita.length === 0) {
-          wadahBerita.innerHTML = `<p class="col-span-full text-center text-neutral-500 text-sm py-8">Belum ada catatan kegiatan di Google Sheets.</p>`;
-          return;
-        }
-        tampilkanBerita(semuaBerita);
-      } catch (err) {
-        wadahBerita.innerHTML = `<p class="col-span-full text-center text-neutral-600 text-sm py-6">Pastikan Google Sheets disetel publik (Viewer) dengan kolom: Tanggal | Judul | Ringkasan | Link_Foto.</p>`;
-      }
-    }
-
-    // Render Katalog Buku
-    function tampilkanBuku(daftar) {
-      if (daftar.length === 0) {
-        wadahBuku.innerHTML = `<p class="col-span-full text-center text-neutral-500 text-sm py-6">Tidak ada buku yang cocok dengan pencarian.</p>`;
-        return;
-      }
-
-      wadahBuku.innerHTML = daftar.map(buku => {
-        const tersedia = buku.status.toLowerCase().includes("tersedia");
-        const pesanPinjam = encodeURIComponent(`Halo Sabuk TBM Cipeundeuy, saya ingin meminjam buku:\n*Judul:* ${buku.judul}\n*Penulis:* ${buku.penulis}`);
-        return `
-          <div class="bg-white p-5 rounded-2xl border border-neutral-300 hover:border-neutral-950 transition flex flex-col justify-between space-y-4">
-            <div class="space-y-2">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-neutral-100 border border-neutral-300 text-neutral-700">${buku.kategori}</span>
-                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded ${tersedia ? 'bg-neutral-950 text-white' : 'bg-neutral-200 text-neutral-600'}">${buku.status}</span>
-              </div>
-              <h3 class="font-serif-judul font-bold text-base text-neutral-950 leading-snug pt-1">${buku.judul}</h3>
-              <p class="text-xs text-neutral-500">Penulis: ${buku.penulis}</p>
-            </div>
-            ${tersedia
-              ? `<a href="https://wa.me/6285223388665?text=${pesanPinjam}" target="_blank" rel="noopener noreferrer" class="block text-center py-2 px-3 rounded-xl border border-neutral-950 text-xs font-bold text-neutral-950 hover:bg-neutral-950 hover:text-white transition">Pinjam Buku via WA</a>`
-              : `<span class="block text-center py-2 px-3 rounded-xl bg-neutral-100 text-xs font-semibold text-neutral-400">Sedang Dipinjam</span>`
-            }
-          </div>
-        `;
-      }).join("");
-    }
-
-    function filterBuku() {
-      const kata = inputCariBuku.value.toLowerCase();
-      const kat = filterKategoriBuku.value;
-      const hasil = semuaBuku.filter(b => {
-        const cocokKata = b.judul.toLowerCase().includes(kata) || b.penulis.toLowerCase().includes(kata);
-        const cocokKat = kat === "SEMUA" || b.kategori === kat;
-        return cocokKata && cocokKat;
-      });
-      tampilkanBuku(hasil);
-    }
-
-    inputCariBuku.addEventListener("input", filterBuku);
-    filterKategoriBuku.addEventListener("change", filterBuku);
-
-    async function muatBuku() {
-      // Data bawaan jika tab "Buku" di Google Sheets belum dibuat
       const contohBuku = [
         { judul: "Laskar Pelangi", penulis: "Andrea Hirata", kategori: "Novel Remaja", status: "Tersedia" },
         { judul: "Negeri 5 Menara", penulis: "Ahmad Fuadi", kategori: "Novel Remaja", status: "Tersedia" },
