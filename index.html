@@ -24,13 +24,11 @@
     }
     .font-serif-judul { font-family: 'Lora', serif; }
 
-    /* Latar Titik Halus ala Kertas Buku */
     .bg-paper-grid {
       background-image: radial-gradient(#d4d4d4 0.85px, transparent 0.85px);
       background-size: 20px 20px;
     }
 
-    /* Animasi Muncul Halus (Aman Tanpa Menyembunyikan Konten Jika JS Lambat) */
     @keyframes naikHalus {
       from { opacity: 0; transform: translateY(16px); }
       to { opacity: 1; transform: translateY(0); }
@@ -39,7 +37,6 @@
       animation: naikHalus 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
     }
 
-    /* Pita Teks Berjalan (Marquee) */
     @keyframes jalanTeks {
       0% { transform: translateX(0%); }
       100% { transform: translateX(-50%); }
@@ -52,6 +49,15 @@
     .marquee-track:hover {
       animation-play-state: paused;
     }
+
+    /* Animasi Bar Equalizer Audio */
+    @keyframes eqBar {
+      0%, 100% { height: 4px; }
+      50% { height: 14px; }
+    }
+    .eq-aktif span:nth-child(1) { animation: eqBar 0.6s infinite ease-in-out; }
+    .eq-aktif span:nth-child(2) { animation: eqBar 0.9s infinite ease-in-out 0.2s; }
+    .eq-aktif span:nth-child(3) { animation: eqBar 0.7s infinite ease-in-out 0.4s; }
 
     .line-clamp-3 {
       display: -webkit-box;
@@ -67,6 +73,16 @@
   </style>
 </head>
 <body class="bg-neutral-50 text-neutral-900 antialiased selection:bg-neutral-950 selection:text-white">
+
+  <!-- Garis Progres Baca di Paling Atas -->
+  <div class="fixed top-0 left-0 w-full h-1 z-50 bg-transparent pointer-events-none">
+    <div id="progres-baca" class="h-full bg-neutral-950 w-0 transition-all duration-150"></div>
+  </div>
+
+  <!-- Audio Latar (File musik.mp3 di GitHub) -->
+  <audio id="audio-latar" preload="auto">
+    <source src="musik.mp3" type="audio/mpeg">
+  </audio>
 
   <!-- Navbar -->
   <header class="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b-2 border-neutral-900">
@@ -158,9 +174,14 @@
               <p class="text-[11px] text-neutral-500 mt-1 font-medium">Gratis</p>
             </div>
           </div>
-          <blockquote class="italic font-serif-judul text-xs sm:text-sm text-neutral-700 bg-neutral-100 p-3.5 rounded-xl border-l-4 border-neutral-950">
-            "Buku harus mendatangi pembaca, bukan sekadar menunggu di rak."
-          </blockquote>
+          <div class="bg-neutral-100 p-3.5 rounded-xl border-l-4 border-neutral-950 space-y-2">
+            <blockquote id="teks-kutipan" class="italic font-serif-judul text-xs sm:text-sm text-neutral-700 transition-opacity duration-300">
+              "Buku harus mendatangi pembaca, bukan sekadar menunggu di rak."
+            </blockquote>
+            <button id="btn-ganti-kutipan" type="button" class="text-[11px] font-bold text-neutral-600 hover:text-neutral-950 underline">
+              Ganti kutipan literasi &orarr;
+            </button>
+          </div>
           <p class="text-xs text-neutral-600 leading-relaxed pt-1 border-t border-neutral-200">
             Penggerak lokal: <strong>Apit Sulaeman, Yogi, Anang, Lukman,</strong> dan <strong>Dendi</strong>.
           </p>
@@ -238,7 +259,6 @@
         </div>
       </div>
 
-      <!-- Wadah Daftar Buku -->
       <div id="wadah-buku" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         <div class="col-span-full text-center py-8 text-neutral-500 text-sm">Memuat daftar koleksi buku dari Google Sheets...</div>
       </div>
@@ -260,7 +280,6 @@
         </div>
       </div>
 
-      <!-- Wadah Kartu Berita -->
       <div id="wadah-berita" class="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div class="col-span-full text-center py-10 text-neutral-500 text-sm">Memuat kabar kegiatan terbaru...</div>
       </div>
@@ -270,7 +289,6 @@
   <!-- Jadwal Operasional & Peta Lokasi -->
   <section id="lokasi" class="py-14 sm:py-20 max-w-6xl mx-auto px-4 sm:px-6">
     <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-stretch">
-      <!-- Jadwal Layanan -->
       <div class="md:col-span-5 min-w-0 bg-white p-6 sm:p-7 rounded-2xl border-2 border-neutral-900 shadow-[5px_5px_0px_0px_rgba(10,10,10,1)] flex flex-col justify-between space-y-6">
         <div class="space-y-4">
           <span class="text-xs font-bold uppercase tracking-widest text-neutral-500">Kunjungan & Layanan</span>
@@ -298,7 +316,6 @@
         </a>
       </div>
 
-      <!-- Peta Visual Interaktif -->
       <div class="md:col-span-7 min-w-0 bg-white rounded-2xl border border-neutral-300 overflow-hidden flex flex-col">
         <iframe
           title="Peta Lokasi Sabuk TBM Cipeundeuy"
@@ -316,7 +333,7 @@
   </section>
 
   <!-- Tentang, Media Sosial & Tim Penggerak -->
-  <section id="tentang" class="pb-16 sm:pb-20 max-w-6xl mx-auto px-4 sm:px-6">
+  <section id="tentang" class="pb-24 sm:pb-24 max-w-6xl mx-auto px-4 sm:px-6">
     <div class="bg-neutral-950 text-neutral-100 rounded-3xl p-6 sm:p-10 md:p-12 grid grid-cols-1 md:grid-cols-12 gap-8 items-center shadow-xl">
       <div class="md:col-span-7 min-w-0 space-y-4">
         <span class="text-xs font-bold uppercase tracking-widest text-neutral-400">Profil Komunitas</span>
@@ -356,14 +373,35 @@
   </section>
 
   <!-- Footer -->
-  <footer id="kontak" class="bg-white border-t border-neutral-300 py-8 text-center text-xs text-neutral-500 w-full">
+  <footer id="kontak" class="bg-white border-t border-neutral-300 pt-8 pb-20 text-center text-xs text-neutral-500 w-full">
     <div class="max-w-6xl mx-auto px-4 space-y-1.5">
       <p class="font-bold text-neutral-900 uppercase tracking-wider">Sabuk TBM Cipeundeuy &bull; Desa Wangunjaya, Bungbulang, Garut</p>
       <p>Taman Bacaan Masyarakat &bull; Berdiri Sejak 7 November 2018 &bull; <a href="https://wa.me/6285223388665?text=Halo%20Sabuk%20TBM%20Cipeundeuy" target="_blank" rel="noopener noreferrer" class="font-semibold text-neutral-800 underline">WhatsApp: 0852-2338-8665</a></p>
     </div>
   </footer>
 
-  <!-- Tombol WhatsApp Melayang -->
+  <!-- Pemutar Audio Mini Bolak-Balik (Pojok Kiri Bawah) -->
+  <button id="btn-audio" type="button" aria-label="Putar atau Jeda Musik Latar" class="fixed bottom-4 left-4 z-40 flex items-center gap-2.5 px-3.5 py-2.5 rounded-full bg-white text-neutral-950 border-2 border-neutral-950 shadow-xl hover:bg-neutral-100 transition">
+    <span id="ikon-audio-play" class="w-6 h-6 rounded-full bg-neutral-950 text-white flex items-center justify-center shrink-0">
+      <svg class="w-3.5 h-3.5 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+    </span>
+    <span id="ikon-audio-eq" class="hidden w-6 h-6 rounded-full bg-neutral-950 text-white items-end justify-center gap-0.5 pb-1.5 shrink-0 eq-aktif">
+      <span class="w-0.5 bg-white rounded-full"></span>
+      <span class="w-0.5 bg-white rounded-full"></span>
+      <span class="w-0.5 bg-white rounded-full"></span>
+    </span>
+    <div class="text-left pr-1">
+      <span id="label-audio" class="text-xs font-bold tracking-wide block leading-none">Putar Audio</span>
+      <span id="arah-audio" class="text-[9px] text-neutral-500 font-semibold block mt-0.5">Bolak-Balik Otomatis</span>
+    </div>
+  </button>
+
+  <!-- Tombol Kembali ke Atas (Tengah Bawah, Muncul Saat Scroll) -->
+  <button id="btn-ke-atas" type="button" aria-label="Kembali ke atas" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-40 px-3 py-2 rounded-full bg-white/95 border border-neutral-400 text-neutral-900 text-[11px] font-bold shadow-md hover:bg-neutral-950 hover:text-white transition">
+    &uarr; Atas
+  </button>
+
+  <!-- Tombol WhatsApp Melayang (Pojok Kanan Bawah) -->
   <a href="https://wa.me/6285223388665?text=Halo%20Sabuk%20TBM%20Cipeundeuy,%20saya%20ingin%20join%20/%20menghubungi%20pengurus%20TBM." target="_blank" rel="noopener noreferrer" aria-label="Join & Chat WhatsApp Sabuk TBM Cipeundeuy" class="fixed bottom-4 right-4 z-40 flex items-center gap-2 px-4 py-3 rounded-full bg-neutral-950 text-white border-2 border-white shadow-xl hover:bg-neutral-800 hover:scale-105 transition">
     <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
     <span class="text-xs font-bold tracking-wide">Join / Chat WA</span>
@@ -391,12 +429,160 @@
     </div>
   </div>
 
-  <!-- Script Katalog Buku & Jurnal Kegiatan -->
+  <!-- Script Audio Bolak-Balik, Interaksi & Google Sheets -->
   <script>
+    // === 1. PROGRES BACA & TOMBOL KE ATAS ===
+    const progresBaca = document.getElementById("progres-baca");
+    const btnKeAtas = document.getElementById("btn-ke-atas");
+
+    window.addEventListener("scroll", () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const persen = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      progresBaca.style.width = persen + "%";
+
+      if (scrollTop > 450) {
+        btnKeAtas.classList.remove("hidden");
+      } else {
+        btnKeAtas.classList.add("hidden");
+      }
+    });
+
+    btnKeAtas.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // === 2. KUTIPAN LITERASI INTERAKTIF ===
+    const daftarKutipan = [
+      "\"Buku harus mendatangi pembaca, bukan sekadar menunggu di rak.\"",
+      "\"Satu buku yang dibaca anak desa hari ini adalah jendela dunia bagi masa depannya.\"",
+      "\"Membaca adalah cara paling sederhana untuk bepergian ke mana saja tanpa meninggalkan kampung halaman.\"",
+      "\"Taman baca bukan sekadar tumpukan kertas, melainkan ruang tumbuh mimpi anak-anak.\""
+    ];
+    let indeksKutipan = 0;
+    const teksKutipan = document.getElementById("teks-kutipan");
+    document.getElementById("btn-ganti-kutipan").addEventListener("click", (e) => {
+      e.stopPropagation();
+      indeksKutipan = (indeksKutipan + 1) % daftarKutipan.length;
+      teksKutipan.style.opacity = "0";
+      setTimeout(() => {
+        teksKutipan.textContent = daftarKutipan[indeksKutipan];
+        teksKutipan.style.opacity = "1";
+      }, 180);
+    });
+
+    // === 3. PEMUTAR AUDIO BOLAK-BALIK (PING-PONG LOOP) ===
+    const audioLatar = document.getElementById("audio-latar");
+    const btnAudio = document.getElementById("btn-audio");
+    const ikonPlay = document.getElementById("ikon-audio-play");
+    const ikonEq = document.getElementById("ikon-audio-eq");
+    const labelAudio = document.getElementById("label-audio");
+    const arahAudio = document.getElementById("arah-audio");
+
+    audioLatar.volume = 0.45;
+    let sedangMundur = false;
+    let intervalMundur = null;
+    let audioAktif = false;
+
+    function perbaruiTampilanAudio(statusPutar, teksArah) {
+      if (statusPutar) {
+        ikonPlay.classList.add("hidden");
+        ikonEq.classList.remove("hidden");
+        ikonEq.classList.add("flex");
+        labelAudio.textContent = "Jeda Audio";
+        arahAudio.textContent = teksArah || "Memutar Maju \u2192";
+      } else {
+        ikonEq.classList.add("hidden");
+        ikonEq.classList.remove("flex");
+        ikonPlay.classList.remove("hidden");
+        labelAudio.textContent = "Putar Audio";
+        arahAudio.textContent = "Bolak-Balik Otomatis";
+      }
+    }
+
+    function hentikanMundur() {
+      if (intervalMundur) {
+        clearInterval(intervalMundur);
+        intervalMundur = null;
+      }
+      sedangMundur = false;
+    }
+
+    // Saat lagu selesai sampai akhir -> otomatis putar balik mundur ke awal lalu maju lagi
+    audioLatar.addEventListener("ended", () => {
+      if (!audioAktif) return;
+      sedangMundur = true;
+      perbaruiTampilanAudio(true, "Memutar Balik \u2190");
+
+      intervalMundur = setInterval(() => {
+        if (!audioAktif) {
+          hentikanMundur();
+          return;
+        }
+        if (audioLatar.currentTime <= 0.15) {
+          // Sudah kembali sampai detik 0 -> putar maju lagi dari awal!
+          hentikanMundur();
+          audioLatar.currentTime = 0;
+          audioLatar.play().then(() => {
+            perbaruiTampilanAudio(true, "Memutar Maju \u2192");
+          }).catch(() => {});
+        } else {
+          // Mundur bertahap secara halus
+          audioLatar.currentTime = Math.max(0, audioLatar.currentTime - 0.12);
+        }
+      }, 60);
+    });
+
+    function mulaiPutarAudio() {
+      audioAktif = true;
+      if (sedangMundur) {
+        perbaruiTampilanAudio(true, "Memutar Balik \u2190");
+        return;
+      }
+      audioLatar.play().then(() => {
+        perbaruiTampilanAudio(true, "Memutar Maju \u2192");
+      }).catch(() => {
+        audioAktif = false;
+        alert("Pastikan file musik.mp3 sudah diunggah di repositori GitHub sejajar dengan index.html.");
+      });
+    }
+
+    function jedaSemuaAudio() {
+      audioAktif = false;
+      hentikanMundur();
+      audioLatar.pause();
+      perbaruiTampilanAudio(false);
+    }
+
+    btnAudio.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (!audioAktif) {
+        mulaiPutarAudio();
+      } else {
+        jedaSemuaAudio();
+      }
+    });
+
+    // Otomatis mulai memutar saat pengunjung menyentuh/mengklik layar pertama kali
+    let sudahInteraksiAwal = false;
+    function pemicuInteraksiAwal() {
+      if (sudahInteraksiAwal) return;
+      sudahInteraksiAwal = true;
+      audioAktif = true;
+      audioLatar.play().then(() => {
+        perbaruiTampilanAudio(true, "Memutar Maju \u2192");
+      }).catch(() => {
+        audioAktif = false;
+      });
+      document.removeEventListener("click", pemicuInteraksiAwal);
+      document.removeEventListener("touchstart", pemicuInteraksiAwal);
+    }
+    document.addEventListener("click", pemicuInteraksiAwal);
+    document.addEventListener("touchstart", pemicuInteraksiAwal);
+
+    // === 4. KONEKSI GOOGLE SHEETS (JURNAL & KATALOG BUKU) ===
     const SHEET_ID = "1cVrh7cSRcEnb2qWhd9dcPxNBu0zmO_l5ZC8uhKQMLkY";
     const SHEET_JURNAL_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=0`;
-
-    // Beberapa variasi URL untuk menarik tab "Buku" agar pasti tembus tanpa blokir CORS
     const DAFTAR_URL_BUKU = [
       `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&sheet=Buku`,
       `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=Buku`,
@@ -413,7 +599,6 @@
     let semuaBerita = [];
     let semuaBuku = [];
 
-    // Menu Mobile
     const btnMenuMobile = document.getElementById("btn-menu-mobile");
     const menuMobile = document.getElementById("menu-mobile");
     btnMenuMobile.addEventListener("click", () => menuMobile.classList.toggle("hidden"));
@@ -421,7 +606,6 @@
       link.addEventListener("click", () => menuMobile.classList.add("hidden"));
     });
 
-    // Parser CSV
     function parseCSV(text) {
       const rows = [];
       let row = [];
@@ -472,7 +656,6 @@
       return list.length ? list : ["https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=800&q=80"];
     }
 
-    // Modal Reader
     const modal = document.getElementById("modal-jurnal");
     const tutupModal = document.getElementById("tutup-modal");
 
@@ -514,7 +697,6 @@
     modal.addEventListener("click", (e) => { if (e.target === modal) sembunyikanModal(); });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") sembunyikanModal(); });
 
-    // Render Kartu Berita
     function tampilkanBerita(daftar) {
       if (daftar.length === 0) {
         wadahBerita.innerHTML = `<p class="col-span-full text-center text-neutral-500 text-sm py-8">Tidak ada kegiatan yang cocok dengan pencarian tersebut.</p>`;
@@ -575,7 +757,6 @@
       }
     }
 
-    // Render Katalog Buku
     function tampilkanBuku(daftar) {
       if (daftar.length === 0) {
         wadahBuku.innerHTML = `<p class="col-span-full text-center text-neutral-500 text-sm py-6">Tidak ada buku yang cocok dengan pencarian.</p>`;
@@ -630,7 +811,6 @@
           if (csvText.trim().startsWith("<!DOCTYPE") || csvText.trim().startsWith("<html")) continue;
 
           const data = parseCSV(csvText);
-          // Pastikan baris pertama bukan header dari sheet jurnal (Tanggal | Judul)
           const headerPertama = (data[0] && data[0][0]) ? data[0][0].toLowerCase() : "";
           if (headerPertama.includes("tanggal")) continue;
 
@@ -646,9 +826,7 @@
             berhasilDariSheet = true;
             break;
           }
-        } catch (e) {
-          // Lanjut ke URL cadangan berikutnya
-        }
+        } catch (e) {}
       }
 
       if (!berhasilDariSheet) {
