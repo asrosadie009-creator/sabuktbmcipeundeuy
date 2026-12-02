@@ -396,7 +396,7 @@
     </div>
   </button>
 
-  <!-- Tombol Kembali ke Atas (Tengah Bawah, Muncul Saat Scroll) -->
+  <!-- Tombol Kembali ke Atas (Tengah Bawah) -->
   <button id="btn-ke-atas" type="button" aria-label="Kembali ke atas" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-40 px-3 py-2 rounded-full bg-white/95 border border-neutral-400 text-neutral-900 text-[11px] font-bold shadow-md hover:bg-neutral-950 hover:text-white transition">
     &uarr; Atas
   </button>
@@ -508,7 +508,6 @@
       sedangMundur = false;
     }
 
-    // Saat lagu selesai sampai akhir -> otomatis putar balik mundur ke awal lalu maju lagi
     audioLatar.addEventListener("ended", () => {
       if (!audioAktif) return;
       sedangMundur = true;
@@ -520,14 +519,12 @@
           return;
         }
         if (audioLatar.currentTime <= 0.15) {
-          // Sudah kembali sampai detik 0 -> putar maju lagi dari awal!
           hentikanMundur();
           audioLatar.currentTime = 0;
           audioLatar.play().then(() => {
             perbaruiTampilanAudio(true, "Memutar Maju \u2192");
           }).catch(() => {});
         } else {
-          // Mundur bertahap secara halus
           audioLatar.currentTime = Math.max(0, audioLatar.currentTime - 0.12);
         }
       }, 60);
@@ -563,7 +560,6 @@
       }
     });
 
-    // Otomatis mulai memutar saat pengunjung menyentuh/mengklik layar pertama kali
     let sudahInteraksiAwal = false;
     function pemicuInteraksiAwal() {
       if (sudahInteraksiAwal) return;
@@ -580,14 +576,10 @@
     document.addEventListener("click", pemicuInteraksiAwal);
     document.addEventListener("touchstart", pemicuInteraksiAwal);
 
-    // === 4. KONEKSI GOOGLE SHEETS (JURNAL & KATALOG BUKU) ===
+    // === 4. KONEKSI GOOGLE SHEETS (update_jurnal & koleksi_buku) ===
     const SHEET_ID = "1cVrh7cSRcEnb2qWhd9dcPxNBu0zmO_l5ZC8uhKQMLkY";
-    const SHEET_JURNAL_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=0`;
-    const DAFTAR_URL_BUKU = [
-      `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&sheet=Buku`,
-      `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=Buku`,
-      `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=buku`
-    ];
+    const SHEET_JURNAL_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=update_jurnal`;
+    const SHEET_BUKU_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=koleksi_buku`;
 
     const wadahBerita = document.getElementById("wadah-berita");
     const inputCari = document.getElementById("input-cari");
@@ -753,7 +745,7 @@
         }
         tampilkanBerita(semuaBerita);
       } catch (err) {
-        wadahBerita.innerHTML = `<p class="col-span-full text-center text-neutral-600 text-sm py-6">Pastikan Google Sheets disetel publik (Viewer) dengan kolom: Tanggal | Judul | Ringkasan | Link_Foto.</p>`;
+        wadahBerita.innerHTML = `<p class="col-span-full text-center text-neutral-600 text-sm py-6">Pastikan Google Sheets disetel publik (Viewer) dengan tab <strong>update_jurnal</strong>.</p>`;
       }
     }
 
@@ -801,55 +793,39 @@
     filterKategoriBuku.addEventListener("change", filterBuku);
 
     async function muatBuku() {
-      let berhasilDariSheet = false;
+      try {
+        const response = await fetch(SHEET_BUKU_URL);
+        if (!response.ok) throw new Error("Gagal mengakses tab koleksi_buku");
+        const csvText = await response.text();
+        const data = parseCSV(csvText);
 
-      for (const url of DAFTAR_URL_BUKU) {
-        try {
-          const response = await fetch(url);
-          if (!response.ok) continue;
-          const csvText = await response.text();
-          if (csvText.trim().startsWith("<!DOCTYPE") || csvText.trim().startsWith("<html")) continue;
+        semuaBuku = data.slice(1).map(row => ({
+          judul: row[0] || "",
+          penulis: row[1] || "-",
+          kategori: row[2] || "Umum",
+          status: row[3] || "Tersedia"
+        })).filter(b => b.judul !== "");
 
-          const data = parseCSV(csvText);
-          const headerPertama = (data[0] && data[0][0]) ? data[0][0].toLowerCase() : "";
-          if (headerPertama.includes("tanggal")) continue;
+        if (semuaBuku.length === 0) {
+          wadahBuku.innerHTML = `<p class="col-span-full text-center text-neutral-500 text-sm py-6">Belum ada data buku di tab <strong>koleksi_buku</strong>.</p>`;
+          statJumlahBuku.textContent = "0";
+          return;
+        }
 
-          const parsed = data.slice(1).map(row => ({
-            judul: row[0] || "",
-            penulis: row[1] || "-",
-            kategori: row[2] || "Umum",
-            status: row[3] || "Tersedia"
-          })).filter(b => b.judul !== "");
+        statJumlahBuku.textContent = semuaBuku.length;
 
-          if (parsed.length > 0) {
-            semuaBuku = parsed;
-            berhasilDariSheet = true;
-            break;
-          }
-        } catch (e) {}
+        const kategoriUnik = [...new Set(semuaBuku.map(b => b.kategori))];
+        kategoriUnik.forEach(k => {
+          const opt = document.createElement("option");
+          opt.value = k;
+          opt.textContent = k;
+          filterKategoriBuku.appendChild(opt);
+        });
+
+        tampilkanBuku(semuaBuku);
+      } catch (e) {
+        wadahBuku.innerHTML = `<p class="col-span-full text-center text-neutral-600 text-sm py-6">Gagal memuat data dari tab <strong>koleksi_buku</strong>. Pastikan spreadsheet disetel publik (Viewer).</p>`;
       }
-
-      if (!berhasilDariSheet) {
-        semuaBuku = [
-          { judul: "Laskar Pelangi", penulis: "Andrea Hirata", kategori: "Novel Remaja", status: "Tersedia" },
-          { judul: "Negeri 5 Menara", penulis: "Ahmad Fuadi", kategori: "Novel Remaja", status: "Tersedia" },
-          { judul: "Ensiklopedia Sains Anak", penulis: "Tim Pustaka", kategori: "Pengetahuan Umum", status: "Tersedia" },
-          { judul: "Kumpulan Dongeng Nusantara", penulis: "Redaksi Anak", kategori: "Cerita Anak", status: "Tersedia" }
-        ];
-        document.getElementById("info-sumber-buku").innerHTML = `Menampilkan contoh katalog. Untuk menampilkan data dari Google Sheets, buat tab bernama <strong>Buku</strong> dengan kolom: <strong>Judul_Buku | Penulis | Kategori | Status</strong>.`;
-      }
-
-      statJumlahBuku.textContent = semuaBuku.length + "+";
-
-      const kategoriUnik = [...new Set(semuaBuku.map(b => b.kategori))];
-      kategoriUnik.forEach(k => {
-        const opt = document.createElement("option");
-        opt.value = k;
-        opt.textContent = k;
-        filterKategoriBuku.appendChild(opt);
-      });
-
-      tampilkanBuku(semuaBuku);
     }
 
     muatBerita();
