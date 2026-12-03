@@ -70,7 +70,6 @@
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
-    /* Sembunyikan scrollbar pada baris kategori & carousel */
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
@@ -103,7 +102,7 @@
 </head>
 <body class="bg-white text-neutral-900 antialiased selection:bg-[#D71920] selection:text-white pb-20">
 
-  <!-- Garis Progres Baca Merah di Paling Atas -->
+  <!-- Garis Progres Baca Merah -->
   <div class="fixed top-0 left-0 w-full h-0.5 z-50 bg-transparent pointer-events-none">
     <div id="progres-baca" class="h-full bg-[#D71920] w-0 transition-all duration-150"></div>
   </div>
@@ -115,7 +114,6 @@
 
   <!-- HEADER UTAMA ALA PORTAL BERITA EDITORIAL -->
   <header class="sticky top-0 z-40 w-full bg-white border-b border-neutral-200">
-    <!-- Baris Atas: Logo Merah, Tombol Gabung Merah, Ikon Profil & Cari -->
     <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
       <a href="#beranda" class="flex items-center gap-2.5 min-w-0 group">
         <img src="logo.jpeg" alt="Logo Sabuk TBM" onerror="this.style.display='none';" class="w-8 h-8 object-cover rounded border border-neutral-200 shrink-0">
@@ -126,7 +124,6 @@
       </a>
 
       <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">
-        <!-- Tombol Audio Mini di Header -->
         <button id="btn-audio" type="button" aria-label="Putar atau Jeda Audio" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded border border-neutral-300 text-neutral-700 hover:border-neutral-900 text-xs font-semibold transition">
           <span id="ikon-audio-play" class="flex items-center justify-center text-[#D71920]">
             <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
@@ -139,24 +136,21 @@
           <span id="label-audio" class="hidden sm:inline text-[11px]">Audio</span>
         </button>
 
-        <!-- Tombol Aksi Merah (Seperti tombol Langganan) -->
         <a href="https://wa.me/6285223388665?text=Halo%20Sabuk%20TBM%20Cipeundeuy,%20saya%20ingin%20bergabung%20/%20donasi%20buku." target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 bg-[#D71920] hover:bg-[#b5141a] text-white text-xs sm:text-sm font-bold rounded transition">
           Gabung / Donasi
         </a>
 
-        <!-- Ikon Profil -->
         <a href="#tentang" aria-label="Profil TBM" class="w-8 h-8 rounded-full border border-neutral-800 flex items-center justify-center text-neutral-800 hover:bg-neutral-100 transition">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/></svg>
         </a>
 
-        <!-- Ikon Cari (Membuka Bar Pencarian) -->
         <button id="btn-toggle-search" type="button" aria-label="Cari Jurnal atau Buku" class="w-8 h-8 flex items-center justify-center text-neutral-800 hover:text-[#D71920] transition">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
         </button>
       </div>
     </div>
 
-    <!-- Baris Pencarian Cepat (Tersembunyi secara bawaan, muncul saat ikon kaca pembesar diklik) -->
+    <!-- Bar Pencarian Cepat -->
     <div id="bar-pencarian-atas" class="hidden border-t border-neutral-200 bg-neutral-50 px-4 py-2.5">
       <div class="max-w-5xl mx-auto flex items-center gap-2">
         <input type="text" id="input-cari" placeholder="Ketik kata kunci jurnal kegiatan atau arsip TBM..." class="flex-1 px-3 py-1.5 text-xs sm:text-sm bg-white border border-neutral-300 rounded focus:outline-none focus:border-[#D71920]">
@@ -164,7 +158,7 @@
       </div>
     </div>
 
-    <!-- Baris Navigasi Kategori Horizontal (Bisa digeser ke samping di HP) -->
+    <!-- Navigasi Kategori Horizontal -->
     <nav class="border-t border-neutral-100 bg-white">
       <div class="max-w-5xl mx-auto px-4 flex items-center gap-5 sm:gap-7 overflow-x-auto no-scrollbar py-2.5 text-xs sm:text-sm font-semibold whitespace-nowrap">
         <a href="#beranda" class="text-[#D71920] font-bold">Beranda</a>
@@ -182,9 +176,8 @@
     </nav>
   </header>
 
-  <!-- SECTION 1: HEADLINE UTAMA + DAFTAR BERITA BERIKON S+ (Seperti Gambar 3) -->
+  <!-- SECTION 1: HEADLINE UTAMA + DAFTAR BERITA BERIKON S+ -->
   <section id="beranda" class="max-w-5xl mx-auto px-4 pt-5 pb-7">
-    <!-- Foto Sampul Utama Lebar Penuh dengan Overlay Caption -->
     <div class="relative w-full h-56 sm:h-80 bg-neutral-900 overflow-hidden mb-4 group">
       <div id="wadah-sampul-slide" class="absolute inset-0 w-full h-full">
         <img src="sampul.jpg"
@@ -194,7 +187,6 @@
       </div>
       <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent"></div>
 
-      <!-- Indikator Slide Sampul -->
       <div id="indikator-sampul" class="hidden absolute top-3 right-3 z-20 flex items-center gap-1.5 bg-black/50 px-2.5 py-1 rounded-full"></div>
 
       <div class="absolute bottom-3 left-3 right-3 flex items-end justify-between gap-2 text-white">
@@ -207,7 +199,6 @@
       </div>
     </div>
 
-    <!-- Judul Headline Utama Besar -->
     <div class="mb-4">
       <h1 id="headline-utama-judul" class="text-2xl sm:text-4xl font-extrabold text-neutral-950 leading-tight tracking-tight">
         Menjemput Minat Baca Hingga ke Pelosok Garut Selatan
@@ -217,7 +208,6 @@
       </p>
     </div>
 
-    <!-- Daftar 3–4 Sorotan Jurnal Terbaru dengan Badge Kotak Merah S+ -->
     <div id="daftar-headline-splus" class="divide-y divide-neutral-200 border-t border-b border-neutral-300">
       <div class="py-3 flex items-start gap-2.5">
         <span class="shrink-0 mt-0.5 w-5 h-5 bg-[#D71920] text-white text-[10px] font-black flex items-center justify-center rounded-xs">S+</span>
@@ -228,7 +218,7 @@
     </div>
   </section>
 
-  <!-- SECTION 2: ARTIKEL TERBARU (Thumbnail Kotak di Kiri, Judul & Badge S+ di Kanan) -->
+  <!-- SECTION 2: ARTIKEL TERBARU -->
   <section id="berita" class="max-w-5xl mx-auto px-4 pb-8">
     <div class="flex items-center justify-between mb-3">
       <h2 class="text-sm sm:text-base font-extrabold uppercase tracking-wide text-neutral-950">
@@ -241,7 +231,6 @@
       <div class="py-6 text-center text-xs text-neutral-500">Memuat daftar jurnal dari Google Sheets...</div>
     </div>
 
-    <!-- Tombol Lihat Semua Jurnal -->
     <div id="wadah-tombol-jurnal" class="hidden pt-4 text-center">
       <button id="btn-toggle-jurnal" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 border border-neutral-900 text-xs font-bold text-neutral-950 hover:bg-neutral-950 hover:text-white transition">
         Lihat Semua Jurnal Kegiatan &rarr;
@@ -249,10 +238,9 @@
     </div>
   </section>
 
-  <!-- SECTION 3: BLOK HITAM KONTRAS "DARI SABUK PLUS" (Seperti "DARI TEMPO PLUS" di Gambar 1) -->
+  <!-- SECTION 3: BLOK HITAM KONTRAS "DARI SABUK PLUS" -->
   <section id="sabuk-plus" class="w-full bg-[#0A0A0A] text-white py-8 sm:py-10">
     <div class="max-w-5xl mx-auto px-4">
-      <!-- Baris Atas Blok Hitam -->
       <div class="flex items-center justify-between gap-3 mb-5">
         <div class="flex items-center gap-2.5">
           <span class="w-6 h-6 bg-[#D71920] text-white text-xs font-black flex items-center justify-center rounded-xs">S+</span>
@@ -263,7 +251,6 @@
         </a>
       </div>
 
-      <!-- Kartu Program Unggulan Horizontal Scroll -->
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
         <article class="group">
           <div class="w-full h-44 bg-neutral-800 overflow-hidden mb-3">
@@ -311,7 +298,7 @@
     </div>
   </section>
 
-  <!-- SECTION 4: BANNER INFORMASI / DONASI BUKU (Seperti Kotak Info di Gambar 2) -->
+  <!-- SECTION 4: BANNER INFORMASI / DONASI BUKU -->
   <section class="max-w-5xl mx-auto px-4 pt-6">
     <div class="bg-neutral-100 border border-neutral-200 p-4 text-center space-y-1.5">
       <p class="text-xs text-neutral-600">
@@ -324,7 +311,7 @@
     </div>
   </section>
 
-  <!-- SECTION 5: KATALOG KOLEKSI BUKU (Gaya Daftar Editorial Bersih + Filter) -->
+  <!-- SECTION 5: KATALOG KOLEKSI BUKU -->
   <section id="katalog" class="max-w-5xl mx-auto px-4 pt-8 pb-6">
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b-2 border-neutral-950">
       <div class="flex items-center gap-2.5">
@@ -351,14 +338,12 @@
     </div>
   </section>
 
-  <!-- SECTION 6: SOROTAN / ARTIKEL TRENDING (Seperti "ARTIKEL TRENDING" di Gambar 2) -->
+  <!-- SECTION 6: SOROTAN / ARTIKEL TRENDING -->
   <section id="trending" class="max-w-5xl mx-auto px-4 pt-6 pb-8">
     <h2 class="text-base sm:text-lg font-extrabold uppercase tracking-wide text-neutral-950 pb-3 border-b-2 border-neutral-950">
       AGENDA &amp; SOROTAN LITERASI
     </h2>
-    <div id="wadah-trending" class="divide-y divide-neutral-200">
-      <!-- Diisi otomatis dari jurnal terbaru / agenda tetap -->
-    </div>
+    <div id="wadah-trending" class="divide-y divide-neutral-200"></div>
   </section>
 
   <!-- SECTION 7: JEJAK SAPA PENGUNJUNG -->
@@ -459,7 +444,7 @@
     </div>
   </section>
 
-  <!-- BILAH NAVIGASI BAWAH TETAP (BOTTOM NAVIGATION BAR ALA APLIKASI BERITA) -->
+  <!-- BILAH NAVIGASI BAWAH TETAP -->
   <nav aria-label="Navigasi Utama Bawah" class="fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-neutral-200 shadow-[0_-2px_10px_rgba(0,0,0,0.04)]">
     <div class="max-w-5xl mx-auto grid grid-cols-4 text-center py-1.5">
       <a href="#beranda" class="flex flex-col items-center justify-center py-1 text-[#D71920] font-semibold">
@@ -484,7 +469,7 @@
     </div>
   </nav>
 
-  <!-- MODAL PEMBACA JURNAL LENGKAP + KOMENTAR PER JURNAL -->
+  <!-- MODAL PEMBACA JURNAL LENGKAP + BANNER SHARE OTOMATIS + KOMENTAR -->
   <div id="modal-jurnal" class="fixed inset-0 z-50 hidden bg-black/80 flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
     <div class="bg-white border border-neutral-900 max-w-2xl w-full max-h-[92vh] overflow-y-auto shadow-2xl relative">
       <button id="tutup-modal" aria-label="Tutup" class="sticky top-3 float-right mr-3 mt-3 z-10 w-8 h-8 bg-[#D71920] text-white font-bold flex items-center justify-center hover:bg-neutral-950 transition">
@@ -530,7 +515,7 @@
     </div>
   </div>
 
-  <!-- SCRIPT LOGIKA DATA GOOGLE SHEETS, AUDIO & INTERAKSI -->
+  <!-- SCRIPT LOGIKA DATA GOOGLE SHEETS, BANNER SHARE OTOMATIS & AUDIO -->
   <script>
     // === 1. PROGRES BACA & BAR PENCARIAN ATAS ===
     const progresBaca = document.getElementById("progres-baca");
@@ -729,9 +714,9 @@
       else hentikanAudio();
     });
 
-    // === 4. KONEKSI GOOGLE SHEETS ===
+    // === 4. KONEKSI GOOGLE SHEETS & APPS SCRIPT ===
     const SHEET_ID = "1cVrh7cSRcEnb2qWhd9dcPxNBu0zmO_l5ZC8uhKQMLkY";
-    const APPS_SCRIPT_KOMENTAR_URL = "https://script.google.com/macros/s/AKfycbwBByqV2X0kPbETIRgZd1XPbg_fZaYxsnwwNIbSq7XPvFSpCbFpshDCAVxY72sKqzNt/exec";
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwBByqV2X0kPbETIRgZd1XPbg_fZaYxsnwwNIbSq7XPvFSpCbFpshDCAVxY72sKqzNt/exec";
 
     const SHEET_JURNAL_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=update_jurnal`;
     const SHEET_BUKU_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=koleksi_buku`;
@@ -818,7 +803,7 @@
       }[m]));
     }
 
-    // === MODAL JURNAL ===
+    // === MODAL JURNAL & LINK SHARE BANNER OTOMATIS ===
     const modal = document.getElementById("modal-jurnal");
     const tutupModal = document.getElementById("tutup-modal");
 
@@ -907,7 +892,9 @@
         modalGaleri.innerHTML = "";
       }
 
-      const pesanWA = encodeURIComponent(`*${item.judul}*\n(${item.tanggal})\n\nBaca jurnal lengkap Sabuk TBM Cipeundeuy di: https://asrosadie009-creator.github.io/sabuktbmcipeundeuy/`);
+      // Link Share otomatis lewat Apps Script doGet agar memunculkan banner foto jurnal ini
+      const urlShareOtomatis = `${APPS_SCRIPT_URL}?jurnal=${index}`;
+      const pesanWA = encodeURIComponent(`*${item.judul}*\n(${item.tanggal})\n\nBaca selengkapnya di Sabuk TBM Cipeundeuy:\n${urlShareOtomatis}`);
       document.getElementById("modal-share-wa").href = `https://wa.me/?text=${pesanWA}`;
 
       renderKomentarKhususJurnal(item.judul);
@@ -926,7 +913,7 @@
     modal.addEventListener("click", (e) => { if (e.target === modal) sembunyikanModal(); });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") sembunyikanModal(); });
 
-    // === RENDER BERITA GAYA EDITORIAL (GAMBAR KOTAK KIRI, JUDUL & S+ DI KANAN) ===
+    // === RENDER BERITA GAYA EDITORIAL ===
     function tampilkanBerita(daftar) {
       if (daftar.length === 0) {
         wadahBerita.innerHTML = `<p class="text-center text-neutral-500 text-xs py-6">Belum ada jurnal kegiatan yang sesuai.</p>`;
@@ -934,7 +921,6 @@
         return;
       }
 
-      // Isi Daftar Sorotan S+ di bawah Headline Utama (maksimal 3 teratas)
       daftarHeadlineSplus.innerHTML = daftar.slice(0, 3).map(item => `
         <div onclick="bukaJurnal(${item.id})" class="py-3 flex items-start gap-2.5 cursor-pointer group">
           <span class="shrink-0 mt-0.5 w-5 h-5 bg-[#D71920] text-white text-[10px] font-black flex items-center justify-center rounded-xs">S+</span>
@@ -976,7 +962,6 @@
         </article>
       `).join("");
 
-      // Isi Bagian Agenda & Sorotan Literasi (Trending)
       wadahTrending.innerHTML = daftar.slice(0, 4).map((item) => `
         <article onclick="bukaJurnal(${item.id})" class="py-3.5 flex items-start gap-3.5 cursor-pointer group">
           <div class="w-20 h-16 sm:w-24 sm:h-20 shrink-0 bg-neutral-200 overflow-hidden">
@@ -1042,6 +1027,13 @@
           return;
         }
         tampilkanBerita(semuaBerita);
+
+        // Buka jurnal otomatis jika diklik dari link bagikan (?jurnal=...)
+        const params = new URLSearchParams(window.location.search);
+        const idxJurnal = params.get("jurnal");
+        if (idxJurnal !== null && semuaBerita[Number(idxJurnal)]) {
+          bukaJurnal(Number(idxJurnal));
+        }
       } catch (err) {
         wadahBerita.innerHTML = `<p class="text-center text-neutral-600 text-xs py-6">Pastikan Google Sheets disetel publik (Viewer) dengan tab <strong>update_jurnal</strong>.</p>`;
       }
@@ -1202,9 +1194,9 @@
         renderKomentarKhususJurnal(jurnalAktifDiModal.judul);
       }
 
-      if (APPS_SCRIPT_KOMENTAR_URL && APPS_SCRIPT_KOMENTAR_URL.startsWith("http")) {
+      if (APPS_SCRIPT_URL && APPS_SCRIPT_URL.startsWith("http")) {
         try {
-          await fetch(APPS_SCRIPT_KOMENTAR_URL, {
+          await fetch(APPS_SCRIPT_URL, {
             method: "POST",
             mode: "no-cors",
             headers: { "Content-Type": "application/json" },
