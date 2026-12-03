@@ -566,7 +566,7 @@
     </div>
   </div>
 
-  <!-- SCRIPT LOGIKA DATA GOOGLE SHEETS, GALERI FOTO KHUSUS, SHARE LINK WEB UTAMA & AUDIO -->
+  <!-- SCRIPT LOGIKA DATA GOOGLE SHEETS, GALERI FOTO KHUSUS, SHARE LINK BANNER & AUDIO -->
   <script>
     // === 1. PROGRES BACA & BAR PENCARIAN ATAS ===
     const progresBaca = document.getElementById("progres-baca");
@@ -937,7 +937,7 @@
       tampilkanGaleriFoto();
     });
 
-    // === MODAL JURNAL & TOMBOL SALIN LINK + SHARE WA RESMI ===
+    // === MODAL JURNAL & TOMBOL SALIN LINK + SHARE WA DENGAN FOTO JURNAL ===
     const modal = document.getElementById("modal-jurnal");
     const tutupModal = document.getElementById("tutup-modal");
     const btnCopyLink = document.getElementById("modal-copy-link");
@@ -1050,7 +1050,7 @@
         modalGaleri.innerHTML = "";
       }
 
-      urlJurnalAktif = `${SITE_URL}?jurnal=${index}`;
+      urlJurnalAktif = `${APPS_SCRIPT_URL}?jurnal=${index}`;
       teksCopyLink.textContent = "Salin Link";
       btnCopyLink.classList.remove("bg-neutral-950", "text-white");
 
