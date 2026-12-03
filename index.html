@@ -13,7 +13,7 @@
   <meta property="og:image" content="https://sabuk-tbm-cipeundeuy.github.io/logo.jpeg">
   <meta property="og:url" content="https://sabuk-tbm-cipeundeuy.github.io/">
 
-  <!-- Schema Markup Data Terstruktur Google (Library / Organisasi Lokal) -->
+  <!-- Schema Markup Data Terstruktur Google -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -23,12 +23,9 @@
     "url": "https://sabuk-tbm-cipeundeuy.github.io/",
     "logo": "https://sabuk-tbm-cipeundeuy.github.io/logo.jpeg",
     "image": "https://sabuk-tbm-cipeundeuy.github.io/sampul.jpg",
-    "description": "Taman Baca Masyarakat di Kampung Cipeundeuy, Desa Wangunjaya, Bungbulang, Garut yang berdiri sejak 7 November 2018. Menyediakan layanan baca gratis, lapak baca keliling, dan Program Bookpacker.",
+    "description": "Taman Baca Masyarakat di Kampung Cipeundeuy, Desa Wangunjaya, Bungbulang, Garut yang berdiri sejak 7 November 2018.",
     "foundingDate": "2018-11-07",
-    "founder": {
-      "@type": "Person",
-      "name": "Apit Sulaeman"
-    },
+    "founder": { "@type": "Person", "name": "Apit Sulaeman" },
     "telephone": "+6285223388665",
     "email": "Sabuktbmcipeundeuy@gmail.com",
     "address": {
@@ -38,25 +35,7 @@
       "addressRegion": "Jawa Barat",
       "postalCode": "44165",
       "addressCountry": "ID"
-    },
-    "openingHoursSpecification": [
-      {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-        "opens": "14:00",
-        "closes": "17:00"
-      },
-      {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": ["Saturday", "Sunday"],
-        "opens": "09:00",
-        "closes": "16:00"
-      }
-    ],
-    "sameAs": [
-      "https://www.instagram.com/sabuktbmcipeundeuy/",
-      "https://www.facebook.com/search/top?q=sabuk%20tbm%20cipeundeuy"
-    ]
+    }
   }
   </script>
 
@@ -68,6 +47,13 @@
       max-width: 100%;
       overflow-x: hidden;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #081526;
+      color: #F8FAFC;
+    }
+
+    /* Pola latar belakang halus ala aplikasi modern gelap */
+    .bg-app-navy {
+      background: radial-gradient(circle at 50% 0%, #0F2744 0%, #081526 65%, #050E1A 100%);
     }
 
     .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -87,12 +73,6 @@
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
-    .line-clamp-3 {
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
     .wrap-aman {
       overflow-wrap: break-word;
       word-wrap: break-word;
@@ -100,600 +80,581 @@
     }
   </style>
 </head>
-<body class="bg-white text-neutral-900 antialiased selection:bg-[#D71920] selection:text-white pb-20">
-
-  <!-- Garis Progres Baca Merah -->
-  <div class="fixed top-0 left-0 w-full h-0.5 z-50 bg-transparent pointer-events-none">
-    <div id="progres-baca" class="h-full bg-[#D71920] w-0 transition-all duration-150"></div>
-  </div>
+<body class="bg-app-navy min-h-screen antialiased selection:bg-[#FFD100] selection:text-[#081526] pb-24">
 
   <!-- Audio Latar Cadangan -->
   <audio id="audio-cadangan" loop preload="auto">
     <source src="musik.mp3" type="audio/mpeg">
   </audio>
 
-  <!-- HEADER UTAMA ALA PORTAL BERITA EDITORIAL -->
-  <header class="sticky top-0 z-40 w-full bg-white border-b border-neutral-200">
-    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
-      <a href="#beranda" class="flex items-center gap-2.5 min-w-0 group">
-        <img src="logo.jpeg" alt="Logo Sabuk TBM" onerror="this.style.display='none';" class="w-8 h-8 object-cover rounded border border-neutral-200 shrink-0">
-        <div class="min-w-0">
-          <span class="font-black tracking-tight text-[#D71920] text-xl sm:text-2xl uppercase leading-none block">SABUK TBM</span>
-          <span class="text-[10px] font-medium text-neutral-500 tracking-wider uppercase block mt-0.5 truncate">Cipeundeuy &bull; Est. 2018</span>
-        </div>
-      </a>
+  <!-- HEADER ATAS ALA APLIKASI: TAB "TERBARU" & "EKSKLUSIF" -->
+  <header class="sticky top-0 z-40 w-full bg-[#081526]/95 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-lg mx-auto px-4 pt-2.5 pb-1 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <img src="logo.jpeg" alt="Logo Sabuk TBM" onerror="this.style.display='none';" class="w-6 h-6 rounded-full object-cover border border-[#FFD100]">
+        <span class="text-[11px] font-extrabold tracking-wider uppercase text-slate-300">SABUK TBM CIPEUNDEUY</span>
+      </div>
 
-      <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">
-        <button id="btn-audio" type="button" aria-label="Putar atau Jeda Audio" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded border border-neutral-300 text-neutral-700 hover:border-neutral-900 text-xs font-semibold transition">
-          <span id="ikon-audio-play" class="flex items-center justify-center text-[#D71920]">
-            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+      <div class="flex items-center gap-2">
+        <button id="btn-audio" type="button" aria-label="Putar Audio" class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white text-[11px] font-semibold transition">
+          <span id="ikon-audio-play" class="text-[#FFD100]">
+            <svg class="w-3 h-3 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
           </span>
-          <span id="ikon-audio-eq" class="hidden items-end justify-center gap-0.5 h-3.5 eq-aktif">
-            <span class="w-0.5 bg-[#D71920] rounded-full"></span>
-            <span class="w-0.5 bg-[#D71920] rounded-full"></span>
-            <span class="w-0.5 bg-[#D71920] rounded-full"></span>
+          <span id="ikon-audio-eq" class="hidden items-end justify-center gap-0.5 h-3 eq-aktif">
+            <span class="w-0.5 bg-[#FFD100] rounded-full"></span>
+            <span class="w-0.5 bg-[#FFD100] rounded-full"></span>
+            <span class="w-0.5 bg-[#FFD100] rounded-full"></span>
           </span>
-          <span id="label-audio" class="hidden sm:inline text-[11px]">Audio</span>
+          <span id="label-audio">Audio</span>
         </button>
 
-        <a href="https://wa.me/6285223388665?text=Halo%20Sabuk%20TBM%20Cipeundeuy,%20saya%20ingin%20bergabung%20/%20donasi%20buku." target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 bg-[#D71920] hover:bg-[#b5141a] text-white text-xs sm:text-sm font-bold rounded transition">
-          Gabung / Donasi
-        </a>
-
-        <a href="#tentang" aria-label="Profil TBM" class="w-8 h-8 rounded-full border border-neutral-800 flex items-center justify-center text-neutral-800 hover:bg-neutral-100 transition">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/></svg>
-        </a>
-
-        <button id="btn-toggle-search" type="button" aria-label="Cari Jurnal atau Buku" class="w-8 h-8 flex items-center justify-center text-neutral-800 hover:text-[#D71920] transition">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
+        <button id="btn-toggle-search" type="button" aria-label="Cari" class="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
         </button>
       </div>
     </div>
 
     <!-- Bar Pencarian Cepat -->
-    <div id="bar-pencarian-atas" class="hidden border-t border-neutral-200 bg-neutral-50 px-4 py-2.5">
-      <div class="max-w-5xl mx-auto flex items-center gap-2">
-        <input type="text" id="input-cari" placeholder="Ketik kata kunci jurnal kegiatan atau arsip TBM..." class="flex-1 px-3 py-1.5 text-xs sm:text-sm bg-white border border-neutral-300 rounded focus:outline-none focus:border-[#D71920]">
-        <button type="button" id="btn-tutup-search" class="px-3 py-1.5 text-xs font-bold text-neutral-600 hover:text-neutral-900">Tutup</button>
+    <div id="bar-pencarian-atas" class="hidden max-w-lg mx-auto px-4 py-2">
+      <div class="flex items-center gap-2">
+        <input type="text" id="input-cari" placeholder="Cari jurnal kegiatan atau dokumentasi..." class="flex-1 px-3 py-1.5 text-xs bg-[#0E223D] text-white placeholder-slate-400 border border-white/20 rounded-lg focus:outline-none focus:border-[#FFD100]">
+        <button type="button" id="btn-tutup-search" class="px-2.5 py-1.5 text-xs font-bold text-[#FFD100]">Tutup</button>
       </div>
     </div>
 
-    <!-- Navigasi Kategori Horizontal -->
-    <nav class="border-t border-neutral-100 bg-white">
-      <div class="max-w-5xl mx-auto px-4 flex items-center gap-5 sm:gap-7 overflow-x-auto no-scrollbar py-2.5 text-xs sm:text-sm font-semibold whitespace-nowrap">
-        <a href="#beranda" class="text-[#D71920] font-bold">Beranda</a>
-        <a href="#katalog" class="inline-flex items-center gap-1.5 text-neutral-600 hover:text-[#D71920] transition">
-          <span>Katalog Buku</span>
-          <span class="px-2 py-0.5 rounded-full bg-[#D71920] text-white text-[10px] font-bold">Gratis</span>
-        </a>
-        <a href="#berita" class="text-neutral-600 hover:text-[#D71920] transition">Jurnal Kegiatan</a>
-        <a href="#galeri-foto" class="text-neutral-600 hover:text-[#D71920] transition">Galeri Foto</a>
-        <a href="#galeri-video" class="text-neutral-600 hover:text-[#D71920] transition">Galeri Video</a>
-        <a href="#trending" class="text-neutral-600 hover:text-[#D71920] transition">Sorotan</a>
-        <a href="#buku-tamu" class="text-neutral-600 hover:text-[#D71920] transition">Jejak Sapa</a>
-        <a href="#lokasi" class="text-neutral-600 hover:text-[#D71920] transition">Jadwal & Lokasi</a>
-        <a href="#tentang" class="text-neutral-600 hover:text-[#D71920] transition">Tentang Kami</a>
-      </div>
-    </nav>
+    <!-- Navigasi Sub-Tab Atas (TERBARU & EKSKLUSIF) -->
+    <div id="subtab-media" class="max-w-lg mx-auto flex items-center justify-center gap-10 pt-1">
+      <button type="button" id="tab-terbaru" onclick="pilihSubTabMedia('terbaru')" class="relative pb-2.5 text-sm font-extrabold tracking-wider uppercase text-white transition">
+        TERBARU
+        <span id="garis-tab-terbaru" class="absolute bottom-0 left-0 right-0 h-1 bg-white rounded-full"></span>
+      </button>
+      <button type="button" id="tab-eksklusif" onclick="pilihSubTabMedia('eksklusif')" class="relative pb-2.5 text-sm font-bold tracking-wider uppercase text-slate-400 hover:text-white transition">
+        EKSKLUSIF
+        <span id="garis-tab-eksklusif" class="hidden absolute bottom-0 left-0 right-0 h-1 bg-white rounded-full"></span>
+      </button>
+    </div>
   </header>
 
-  <!-- SECTION 1: HEADLINE UTAMA + DAFTAR BERITA BERIKON S+ -->
-  <section id="beranda" class="max-w-5xl mx-auto px-4 pt-5 pb-7">
-    <div class="relative w-full h-56 sm:h-80 bg-neutral-900 overflow-hidden mb-4 group">
-      <div id="wadah-sampul-slide" class="absolute inset-0 w-full h-full">
-        <img src="sampul.jpg"
-             onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/1RTIvxJh8Ig_axvo-apDeFuaGFhdUzxV9';"
-             alt="Kegiatan Literasi Sabuk TBM Cipeundeuy"
-             class="sampul-item absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-1000">
-      </div>
-      <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent"></div>
+  <!-- ===================================================================== -->
+  <!-- HALAMAN 1: MEDIA (BERISI TAB "TERBARU" & TAB "EKSKLUSIF")             -->
+  <!-- ===================================================================== -->
+  <main id="view-media" class="max-w-lg mx-auto px-4 pt-4 space-y-6">
 
-      <div id="indikator-sampul" class="hidden absolute top-3 right-3 z-20 flex items-center gap-1.5 bg-black/50 px-2.5 py-1 rounded-full"></div>
+    <!-- KONTEN SUB-TAB: TERBARU -->
+    <div id="konten-terbaru" class="space-y-6">
+      <!-- HERO CARD POSTER UTAMA ALA PERSIB APP -->
+      <section class="space-y-3">
+        <div id="hero-card" onclick="bukaHeroAktif()" class="relative w-full aspect-[4/4.3] rounded-2xl overflow-hidden bg-[#0E223D] border border-white/10 shadow-2xl cursor-pointer group">
+          <img id="hero-img"
+               src="sampul.jpg"
+               onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/1RTIvxJh8Ig_axvo-apDeFuaGFhdUzxV9';"
+               alt="Sorotan Sabuk TBM Cipeundeuy"
+               class="w-full h-full object-cover object-center group-hover:scale-[1.02] transition-transform duration-500">
+          <div class="absolute inset-0 bg-gradient-to-t from-[#081526] via-transparent to-black/20"></div>
 
-      <div class="absolute bottom-3 left-3 right-3 flex items-end justify-between gap-2 text-white">
-        <span class="text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-neutral-200">
-          DOKUMENTASI SABUK TBM / KP. CIPEUNDEUY, BUNGBULANG
-        </span>
-        <span class="px-2 py-0.5 bg-[#D71920] text-white text-[10px] font-bold uppercase tracking-wider shrink-0">
-          Est. 2018
-        </span>
-      </div>
-    </div>
-
-    <div class="mb-4">
-      <h1 id="headline-utama-judul" class="text-2xl sm:text-4xl font-extrabold text-neutral-950 leading-tight tracking-tight">
-        Menjemput Minat Baca Hingga ke Pelosok Garut Selatan
-      </h1>
-      <p id="headline-utama-ringkasan" class="text-xs sm:text-sm text-neutral-600 mt-2 leading-relaxed">
-        Berdiri sejak 7 November 2018 di Kp. Cipeundeuy, Desa Wangunjaya, Kec. Bungbulang. Menghadirkan layanan baca gratis, lapak baca keliling, dan Program Bookpacker bersama Apit Sulaeman, Yogi, Anang, Lukman, dan Dendi.
-      </p>
-    </div>
-
-    <div id="daftar-headline-splus" class="divide-y divide-neutral-200 border-t border-b border-neutral-300">
-      <div class="py-3 flex items-start gap-2.5">
-        <span class="shrink-0 mt-0.5 w-5 h-5 bg-[#D71920] text-white text-[10px] font-black flex items-center justify-center rounded-xs">S+</span>
-        <a href="#berita" class="text-sm sm:text-base font-medium text-neutral-900 hover:text-[#D71920] transition leading-snug">
-          Memuat sorotan jurnal kegiatan terbaru dari Google Sheets...
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- SECTION 2: ARTIKEL TERBARU -->
-  <section id="berita" class="max-w-5xl mx-auto px-4 pb-8">
-    <div class="flex items-center justify-between mb-3">
-      <h2 class="text-sm sm:text-base font-extrabold uppercase tracking-wide text-neutral-950">
-        JURNAL KEGIATAN TERBARU
-      </h2>
-      <span id="badge-total-jurnal" class="text-xs font-bold text-[#D71920]">0 Jurnal</span>
-    </div>
-
-    <div id="wadah-berita" class="divide-y divide-neutral-200 border-t border-neutral-200">
-      <div class="py-6 text-center text-xs text-neutral-500">Memuat daftar jurnal dari Google Sheets...</div>
-    </div>
-
-    <div id="wadah-tombol-jurnal" class="hidden pt-4 text-center">
-      <button id="btn-toggle-jurnal" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 border border-neutral-900 text-xs font-bold text-neutral-950 hover:bg-neutral-950 hover:text-white transition">
-        Lihat Semua Jurnal Kegiatan &rarr;
-      </button>
-    </div>
-  </section>
-
-  <!-- SECTION 3: BLOK HITAM KONTRAS PROGRAM UNGGULAN -->
-  <section id="gerakan-literasi" class="w-full bg-[#0A0A0A] text-white py-8 sm:py-10">
-    <div class="max-w-5xl mx-auto px-4">
-      <div class="flex items-center justify-between gap-3 mb-5">
-        <div class="flex items-center gap-2.5">
-          <span class="w-6 h-6 bg-[#D71920] text-white text-xs font-black flex items-center justify-center rounded-xs">GL</span>
-          <h2 class="text-base sm:text-lg font-extrabold uppercase tracking-wide text-white">GERAKAN LITERASI</h2>
+          <!-- Badge Kategori Kuning di Kiri Bawah Gambar -->
+          <div class="absolute bottom-3 left-3 flex items-center gap-2">
+            <span id="hero-badge" class="px-2.5 py-0.5 bg-[#FFD100] text-[#081526] text-[11px] font-black uppercase tracking-wider rounded-xs shadow">
+              JURNAL
+            </span>
+          </div>
         </div>
-        <a href="https://wa.me/6285223388665?text=Halo%20Sabuk%20TBM%20Cipeundeuy,%20saya%20ingin%20mendukung%20atau%20berkolaborasi%20program%20TBM." target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 bg-[#D71920] hover:bg-[#b5141a] text-white text-xs font-bold rounded transition">
-          Kolaborasi
+
+        <!-- Judul Utama, Tanggal & Indikator Slider Kuning -->
+        <div class="space-y-2 pt-0.5">
+          <h1 id="hero-judul" onclick="bukaHeroAktif()" class="text-xl sm:text-2xl font-extrabold text-white leading-snug tracking-tight cursor-pointer hover:text-[#FFD100] transition wrap-aman">
+            Menjemput Minat Baca Hingga ke Pelosok Garut Selatan
+          </h1>
+          <p id="hero-tanggal" class="text-xs text-slate-400 font-medium">
+            Sabuk TBM Cipeundeuy &bull; Est. 7 November 2018
+          </p>
+
+          <!-- Indikator Slider Garis Kuning -->
+          <div id="hero-indikator" class="flex items-center gap-2 pt-1.5">
+            <span class="h-1.5 w-14 rounded-full bg-[#FFD100]"></span>
+            <span class="h-1.5 w-8 rounded-full bg-white/20"></span>
+            <span class="h-1.5 w-8 rounded-full bg-white/20"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- DAFTAR JURNAL KEGIATAN TERBARU -->
+      <section class="space-y-3 pt-2 border-t border-white/10">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xs font-extrabold uppercase tracking-wider text-[#FFD100]">JURNAL KEGIATAN</h2>
+          <span id="badge-total-jurnal" class="text-[11px] font-semibold text-slate-400">0 Jurnal</span>
+        </div>
+
+        <div id="wadah-berita" class="space-y-3">
+          <div class="py-6 text-center text-xs text-slate-400">Memuat jurnal kegiatan dari Google Sheets...</div>
+        </div>
+
+        <div id="wadah-tombol-jurnal" class="hidden pt-1 text-center">
+          <button id="btn-toggle-jurnal" type="button" class="w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-bold text-white transition">
+            Lihat Semua Jurnal Kegiatan
+          </button>
+        </div>
+      </section>
+
+      <!-- GALERI FOTO KEGIATAN (TERPISAH DARI VIDEO) -->
+      <section class="space-y-3 pt-2 border-t border-white/10">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xs font-extrabold uppercase tracking-wider text-[#FFD100]">GALERI FOTO KEGIATAN</h2>
+          <span id="badge-total-foto" class="text-[11px] font-semibold text-slate-400">0 Foto</span>
+        </div>
+
+        <div id="wadah-galeri-foto" class="grid grid-cols-3 gap-2">
+          <div class="col-span-full py-6 text-center text-xs text-slate-400">Memuat galeri foto...</div>
+        </div>
+
+        <div id="wadah-tombol-foto" class="hidden pt-1 text-center">
+          <button id="btn-toggle-foto" type="button" class="w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-bold text-white transition">
+            Lihat Semua Foto
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <!-- KONTEN SUB-TAB: EKSKLUSIF (VIDEO KEGIATAN & PROGRAM UNGGULAN) -->
+    <div id="konten-eksklusif" class="hidden space-y-6">
+      <!-- GALERI VIDEO KEGIATAN -->
+      <section class="space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-sm font-extrabold uppercase tracking-wider text-white">VIDEO DOKUMENTASI</h2>
+            <p class="text-[11px] text-slate-400">Liputan lapak baca &amp; kegiatan Sabuk TBM Cipeundeuy</p>
+          </div>
+          <span id="badge-total-video" class="px-2.5 py-0.5 rounded bg-[#FFD100] text-[#081526] text-[11px] font-black">0 Video</span>
+        </div>
+
+        <div id="wadah-galeri-video" class="space-y-4">
+          <div class="py-6 text-center text-xs text-slate-400">Memuat daftar video kegiatan...</div>
+        </div>
+
+        <div id="wadah-tombol-video" class="hidden pt-1 text-center">
+          <button id="btn-toggle-video" type="button" class="w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-bold text-white transition">
+            Lihat Semua Video
+          </button>
+        </div>
+      </section>
+
+      <!-- PROGRAM UNGGULAN EKSKLUSIF TBM -->
+      <section class="space-y-3 pt-2 border-t border-white/10">
+        <h2 class="text-xs font-extrabold uppercase tracking-wider text-[#FFD100]">PROGRAM GERAKAN LITERASI</h2>
+        <div class="space-y-3">
+          <div class="p-4 rounded-2xl bg-[#0E223D] border border-white/10 space-y-1.5">
+            <span class="px-2 py-0.5 bg-[#FFD100] text-[#081526] text-[10px] font-black uppercase rounded-xs">PROGRAM 01</span>
+            <h3 class="text-sm font-bold text-white">Layanan Baca Gratis &amp; Peminjaman Buku Desa</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">Akses buku cerita anak, fiksi remaja, dan pengetahuan umum tanpa biaya di sekretariat Kp. Cipeundeuy.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-[#0E223D] border border-white/10 space-y-1.5">
+            <span class="px-2 py-0.5 bg-[#FFD100] text-[#081526] text-[10px] font-black uppercase rounded-xs">PROGRAM 02</span>
+            <h3 class="text-sm font-bold text-white">Lapak Baca Jemput Bola Ruang Publik &amp; Sekolah</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">Gelar lapak baca terbuka di lapangan desa dan kolaborasi literasi bersama siswa SD hingga SMP di Bungbulang.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-[#0E223D] border border-white/10 space-y-1.5">
+            <span class="px-2 py-0.5 bg-[#FFD100] text-[#081526] text-[10px] font-black uppercase rounded-xs">PROGRAM 03</span>
+            <h3 class="text-sm font-bold text-white">Program Bookpacker: Ransel Buku Pelosok</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">Membawa ransel berisi bacaan bermutu langsung ke kampung-kampung yang jauh dari jangkauan perpustakaan.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- HALAMAN 2: AGENDA (JADWAL BUKA & LOKASI SEKRETARIAT)                  -->
+  <!-- ===================================================================== -->
+  <section id="view-agenda" class="hidden max-w-lg mx-auto px-4 pt-5 space-y-5">
+    <div>
+      <span class="px-2.5 py-0.5 bg-[#FFD100] text-[#081526] text-[10px] font-black uppercase rounded-xs">JADWAL &amp; LOKASI</span>
+      <h2 class="text-xl font-extrabold text-white mt-2">Agenda Layanan &amp; Sekretariat</h2>
+      <p class="text-xs text-slate-400 mt-1">Kp. Cipeundeuy RT 01 RW 07, Desa Wangunjaya, Kec. Bungbulang, Kab. Garut 44165.</p>
+    </div>
+
+    <div class="rounded-2xl bg-[#0E223D] border border-white/10 divide-y divide-white/10 text-xs">
+      <div class="p-4 flex items-center justify-between">
+        <div>
+          <p class="font-bold text-white">Senin – Jumat</p>
+          <p class="text-[11px] text-slate-400">Layanan Baca &amp; Peminjaman</p>
+        </div>
+        <span class="px-2.5 py-1 rounded-lg bg-[#FFD100]/15 text-[#FFD100] font-bold">14.00 – 17.00 WIB</span>
+      </div>
+      <div class="p-4 flex items-center justify-between">
+        <div>
+          <p class="font-bold text-white">Sabtu – Minggu</p>
+          <p class="text-[11px] text-slate-400">Taman Baca &amp; Kelas Kreatif Anak</p>
+        </div>
+        <span class="px-2.5 py-1 rounded-lg bg-[#FFD100]/15 text-[#FFD100] font-bold">09.00 – 16.00 WIB</span>
+      </div>
+      <div class="p-4 flex items-center justify-between">
+        <div>
+          <p class="font-bold text-white">Lapak Baca Keliling</p>
+          <p class="text-[11px] text-slate-400">Program Bookpacker &amp; Sekolah</p>
+        </div>
+        <span class="px-2.5 py-1 rounded-lg bg-white/10 text-slate-200 font-bold">Sesuai Agenda</span>
+      </div>
+    </div>
+
+    <div class="rounded-2xl overflow-hidden border border-white/15 bg-[#0E223D]">
+      <iframe
+        title="Peta Lokasi Sabuk TBM Cipeundeuy"
+        src="https://www.google.com/maps?q=Desa+Wangunjaya,+Kecamatan+Bungbulang,+Kabupaten+Garut&output=embed"
+        class="w-full h-56 border-0 block"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+      <div class="p-3.5 flex items-center justify-between gap-2">
+        <span class="text-xs text-slate-300 font-medium">Desa Wangunjaya, Bungbulang</span>
+        <a href="https://maps.app.goo.gl/Zeyx412gxszCsABP6" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-[#FFD100] text-[#081526] text-xs font-extrabold hover:brightness-105 transition">
+          Buka Google Maps &rarr;
         </a>
       </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
-        <article class="group">
-          <div class="w-full h-44 bg-neutral-800 overflow-hidden mb-3">
-            <img src="sampul.jpg" onerror="this.src='https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=800&q=80';" alt="Layanan Baca Gratis" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-          </div>
-          <h3 class="font-bold text-base sm:text-lg text-white leading-snug group-hover:text-[#D71920] transition">
-            Layanan Baca Gratis &amp; Peminjaman Buku Desa
-          </h3>
-          <p class="text-xs text-neutral-400 mt-1.5 leading-relaxed">
-            Akses buku cerita anak, fiksi remaja, dan pengetahuan umum tanpa biaya di sekretariat Kp. Cipeundeuy.
-          </p>
-        </article>
-
-        <article class="group">
-          <div class="w-full h-44 bg-neutral-800 overflow-hidden mb-3">
-            <img src="sampul2.jpg" onerror="this.src='https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=800&q=80';" alt="Lapak Baca Jemput Bola" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-          </div>
-          <h3 class="font-bold text-base sm:text-lg text-white leading-snug group-hover:text-[#D71920] transition">
-            Lapak Baca Jemput Bola di Ruang Publik &amp; Sekolah
-          </h3>
-          <p class="text-xs text-neutral-400 mt-1.5 leading-relaxed">
-            Gelar lapak baca terbuka di lapangan desa dan kolaborasi literasi bersama siswa SD hingga SMP di Bungbulang.
-          </p>
-        </article>
-
-        <article class="group">
-          <div class="w-full h-44 bg-neutral-800 overflow-hidden mb-3">
-            <img src="sampul3.jpg" onerror="this.src='https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=800&q=80';" alt="Program Bookpacker" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-          </div>
-          <h3 class="font-bold text-base sm:text-lg text-white leading-snug group-hover:text-[#D71920] transition">
-            Program Bookpacker: Ransel Buku Menyusuri Pelosok
-          </h3>
-          <p class="text-xs text-neutral-400 mt-1.5 leading-relaxed">
-            Membawa ransel berisi bacaan bermutu langsung ke kampung-kampung yang jauh dari jangkauan perpustakaan.
-          </p>
-        </article>
-      </div>
-
-      <div class="mt-6 text-center">
-        <a href="#katalog" class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-white hover:text-[#D71920] transition">
-          <span>Jelajahi Katalog Koleksi Buku</span>
-          <span>&rarr;</span>
-        </a>
-      </div>
     </div>
   </section>
 
-  <!-- SECTION 4A: GALERI FOTO KEGIATAN (TERPISAH DARI VIDEO) -->
-  <section id="galeri-foto" class="max-w-5xl mx-auto px-4 pt-8 pb-6">
-    <div class="flex items-center justify-between pb-3 mb-4 border-b-2 border-neutral-950">
-      <div class="flex items-center gap-2.5">
-        <h2 class="text-base sm:text-lg font-extrabold uppercase tracking-wide text-neutral-950">GALERI FOTO KEGIATAN</h2>
-        <span id="badge-total-foto" class="px-2 py-0.5 bg-[#D71920] text-white text-[11px] font-bold rounded-xs">0 Foto</span>
+  <!-- ===================================================================== -->
+  <!-- HALAMAN 3: KATALOG (DAFTAR BUKU GRATIS + LINK AFILIASI OPSIONAL)      -->
+  <!-- ===================================================================== -->
+  <section id="view-katalog" class="hidden max-w-lg mx-auto px-4 pt-5 space-y-4">
+    <div class="flex items-center justify-between">
+      <div>
+        <span class="px-2.5 py-0.5 bg-[#FFD100] text-[#081526] text-[10px] font-black uppercase rounded-xs">KOLEKSI BACAAN</span>
+        <h2 class="text-xl font-extrabold text-white mt-1.5">Katalog Buku TBM</h2>
       </div>
-      <span class="text-[11px] text-neutral-500 hidden sm:inline">Klik foto untuk memperbesar</span>
+      <span id="badge-total-buku" class="px-2.5 py-1 rounded-lg bg-white/10 text-[#FFD100] text-xs font-extrabold">0 Judul</span>
     </div>
 
-    <div id="wadah-galeri-foto" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 sm:gap-3">
-      <div class="col-span-full py-6 text-center text-xs text-neutral-500">Memuat galeri dokumentasi foto...</div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+      <select id="filter-kategori-buku" class="px-3 py-2 text-xs font-semibold bg-[#0E223D] text-white border border-white/15 rounded-xl focus:outline-none focus:border-[#FFD100]">
+        <option value="SEMUA">Semua Kategori</option>
+      </select>
+      <input type="text" id="input-cari-buku" placeholder="Cari judul atau penulis..." class="px-3 py-2 text-xs bg-[#0E223D] text-white placeholder-slate-400 border border-white/15 rounded-xl focus:outline-none focus:border-[#FFD100]">
     </div>
 
-    <div id="wadah-tombol-foto" class="hidden pt-4 text-center">
-      <button id="btn-toggle-foto" type="button" class="px-4 py-2 border border-neutral-900 text-xs font-bold text-neutral-950 hover:bg-neutral-950 hover:text-white transition">
-        Lihat Semua Foto Dokumentasi
-      </button>
-    </div>
-  </section>
-
-  <!-- SECTION 4B: GALERI VIDEO KEGIATAN (KHUSUS VIDEO, TIDAK BERCAMPUR DENGAN FOTO) -->
-  <section id="galeri-video" class="max-w-5xl mx-auto px-4 pt-4 pb-8">
-    <div class="flex items-center justify-between pb-3 mb-4 border-b-2 border-neutral-950">
-      <div class="flex items-center gap-2.5">
-        <h2 class="text-base sm:text-lg font-extrabold uppercase tracking-wide text-neutral-950">GALERI VIDEO KEGIATAN</h2>
-        <span id="badge-total-video" class="px-2 py-0.5 bg-neutral-950 text-white text-[11px] font-bold rounded-xs">0 Video</span>
-      </div>
-      <span class="text-[11px] text-neutral-500 hidden sm:inline">YouTube &amp; Google Drive</span>
+    <div id="wadah-buku" class="space-y-2.5">
+      <div class="py-6 text-center text-xs text-slate-400">Memuat daftar koleksi buku dari Google Sheets...</div>
     </div>
 
-    <div id="wadah-galeri-video" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-      <div class="col-span-full py-6 text-center text-xs text-neutral-500">Memuat daftar video dokumentasi...</div>
-    </div>
-
-    <div id="wadah-tombol-video" class="hidden pt-4 text-center">
-      <button id="btn-toggle-video" type="button" class="px-4 py-2 border border-neutral-900 text-xs font-bold text-neutral-950 hover:bg-neutral-950 hover:text-white transition">
-        Lihat Semua Video Kegiatan
-      </button>
-    </div>
-  </section>
-
-  <!-- SECTION 5: BANNER INFORMASI / DONASI BUKU -->
-  <section class="max-w-5xl mx-auto px-4 pt-2">
-    <div class="bg-neutral-100 border border-neutral-200 p-4 text-center space-y-1.5">
-      <p class="text-xs text-neutral-600">
-        Punya buku bacaan anak atau remaja yang layak baca? <a href="https://wa.me/6285223388665?text=Halo%20Sabuk%20TBM%20Cipeundeuy,%20saya%20ingin%20mendonasikan%20buku." target="_blank" rel="noopener noreferrer" class="underline font-semibold text-neutral-900 hover:text-[#D71920]">Kirim donasi buku di sini</a>
-      </p>
-      <div class="py-3">
-        <span class="text-2xl font-black text-neutral-400 tracking-widest">S &bull; T &bull; B &bull; M</span>
-        <p class="text-[11px] text-neutral-500 mt-1">100% Layanan Baca Gratis &bull; Dikelola Sukarela Sejak 7 November 2018</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- SECTION 6: KATALOG KOLEKSI BUKU -->
-  <section id="katalog" class="max-w-5xl mx-auto px-4 pt-8 pb-6">
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b-2 border-neutral-950">
-      <div class="flex items-center gap-2.5">
-        <h2 class="text-base sm:text-lg font-extrabold uppercase tracking-wide text-neutral-950">KATALOG KOLEKSI BUKU</h2>
-        <span id="badge-total-buku" class="px-2 py-0.5 bg-[#D71920] text-white text-[11px] font-bold rounded-xs">0 Judul</span>
-      </div>
-
-      <div class="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
-        <select id="filter-kategori-buku" class="px-2.5 py-1.5 text-xs font-semibold bg-white border border-neutral-300 rounded focus:outline-none focus:border-[#D71920]">
-          <option value="SEMUA">Semua Kategori</option>
-        </select>
-        <input type="text" id="input-cari-buku" placeholder="Cari judul / penulis..." class="px-3 py-1.5 text-xs bg-white border border-neutral-300 rounded focus:outline-none focus:border-[#D71920]">
-      </div>
-    </div>
-
-    <div id="wadah-buku" class="divide-y divide-neutral-200">
-      <div class="py-6 text-center text-xs text-neutral-500">Memuat daftar koleksi buku dari Google Sheets...</div>
-    </div>
-
-    <div id="wadah-tombol-buku" class="hidden pt-4 text-center">
-      <button id="btn-toggle-buku" type="button" class="px-4 py-2 border border-neutral-900 text-xs font-bold text-neutral-950 hover:bg-neutral-950 hover:text-white transition">
+    <div id="wadah-tombol-buku" class="hidden pt-1 text-center">
+      <button id="btn-toggle-buku" type="button" class="w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-bold text-white transition">
         Lihat Semua Koleksi Buku
       </button>
     </div>
   </section>
 
-  <!-- SECTION 7: SOROTAN / ARTIKEL TRENDING -->
-  <section id="trending" class="max-w-5xl mx-auto px-4 pt-6 pb-8">
-    <h2 class="text-base sm:text-lg font-extrabold uppercase tracking-wide text-neutral-950 pb-3 border-b-2 border-neutral-950">
-      AGENDA &amp; SOROTAN LITERASI
-    </h2>
-    <div id="wadah-trending" class="divide-y divide-neutral-200"></div>
-  </section>
-
-  <!-- SECTION 8: JEJAK SAPA PENGUNJUNG -->
-  <section id="buku-tamu" class="max-w-5xl mx-auto px-4 pb-8">
-    <div class="border border-neutral-300 bg-neutral-50 p-4 sm:p-5">
-      <div class="flex items-center justify-between pb-3 mb-3 border-b border-neutral-200">
-        <div>
-          <h2 class="text-sm sm:text-base font-extrabold uppercase tracking-wide text-neutral-950">JEJAK SAPA PENGUNJUNG</h2>
-          <p class="text-xs text-neutral-500">Tulis salam atau dukungan untuk gerakan literasi Sabuk TBM Cipeundeuy.</p>
-        </div>
-        <span class="px-2.5 py-0.5 bg-neutral-900 text-white text-[11px] font-bold">
-          <span id="jumlah-komentar">0</span> Jejak
-        </span>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
-        <form id="form-komentar" class="md:col-span-5 space-y-2">
-          <div class="grid grid-cols-2 gap-2">
-            <input type="text" id="komentar-nama" required placeholder="Nama kamu *" class="w-full px-3 py-1.5 text-xs bg-white border border-neutral-300 focus:outline-none focus:border-[#D71920]">
-            <input type="text" id="komentar-asal" placeholder="Asal / Komunitas" class="w-full px-3 py-1.5 text-xs bg-white border border-neutral-300 focus:outline-none focus:border-[#D71920]">
-          </div>
-          <div class="flex gap-2">
-            <textarea id="komentar-pesan" rows="2" required placeholder="Tulis pesan singkat..." class="flex-1 min-w-0 px-3 py-1.5 text-xs bg-white border border-neutral-300 focus:outline-none focus:border-[#D71920] resize-none"></textarea>
-            <button type="submit" id="btn-kirim-komentar" class="shrink-0 px-4 py-1.5 bg-[#D71920] hover:bg-[#b5141a] text-white font-bold text-xs transition">
-              Kirim
-            </button>
-          </div>
-          <p id="status-komentar" class="text-[11px] text-[#D71920] font-semibold hidden"></p>
-        </form>
-
-        <div id="wadah-komentar" class="md:col-span-7 space-y-2 max-h-44 overflow-y-auto pr-1">
-          <div class="p-3 bg-white border border-neutral-200 text-xs text-neutral-500 text-center">Memuat jejak pengunjung...</div>
-        </div>
-      </div>
+  <!-- ===================================================================== -->
+  <!-- HALAMAN 4: DUKUNGAN (DONASI BUKU, KOLABORASI & DUKUNG TBM)            -->
+  <!-- ===================================================================== -->
+  <section id="view-dukungan" class="hidden max-w-lg mx-auto px-4 pt-5 space-y-4">
+    <div>
+      <span class="px-2.5 py-0.5 bg-[#FFD100] text-[#081526] text-[10px] font-black uppercase rounded-xs">DUKUNGAN LITERASI</span>
+      <h2 class="text-xl font-extrabold text-white mt-1.5">Dukung Gerakan Sabuk TBM</h2>
+      <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+        100% layanan baca kami gratis dan dikelola sukarela sejak 7 November 2018. Kamu bisa ikut menjaga nyala literasi di Bungbulang melalui cara berikut:
+      </p>
     </div>
-  </section>
 
-  <!-- SECTION 9: JADWAL, LOKASI & PROFIL KOMUNITAS -->
-  <section id="lokasi" class="max-w-5xl mx-auto px-4 pb-8">
-    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 border-t-2 border-neutral-950 pt-6">
-      <div class="md:col-span-6 space-y-3">
-        <h2 class="text-base font-extrabold uppercase tracking-wide text-neutral-950">JADWAL &amp; LOKASI SEKRETARIAT</h2>
-        <div class="divide-y divide-neutral-200 border-y border-neutral-200 text-xs">
-          <div class="py-2 flex justify-between">
-            <span class="font-bold text-neutral-900">Senin – Jumat</span>
-            <span class="text-neutral-600">14.00 – 17.00 WIB</span>
-          </div>
-          <div class="py-2 flex justify-between">
-            <span class="font-bold text-neutral-900">Sabtu – Minggu</span>
-            <span class="text-neutral-600">09.00 – 16.00 WIB</span>
-          </div>
-          <div class="py-2 flex justify-between">
-            <span class="font-bold text-neutral-900">Lapak Keliling</span>
-            <span class="text-neutral-600">Sesuai Agenda</span>
-          </div>
-        </div>
-        <p class="text-xs text-neutral-600">
-          <strong>Alamat:</strong> Kp. Cipeundeuy RT 01 RW 07, Desa Wangunjaya, Kec. Bungbulang, Kab. Garut 44165.
+    <div class="space-y-3">
+      <div class="p-4 rounded-2xl bg-[#0E223D] border border-white/10 space-y-2.5">
+        <h3 class="text-sm font-extrabold text-[#FFD100]">1. Donasi Buku Layak Baca</h3>
+        <p class="text-xs text-slate-300 leading-relaxed">
+          Kirimkan buku cerita anak, novel remaja, komik edukasi, atau buku pengetahuan umum ke sekretariat Kp. Cipeundeuy, Desa Wangunjaya, Bungbulang, Garut.
         </p>
-        <a href="https://maps.app.goo.gl/Zeyx412gxszCsABP6" target="_blank" rel="noopener noreferrer" class="inline-block px-4 py-2 bg-neutral-950 text-white text-xs font-bold hover:bg-[#D71920] transition">
-          Buka di Google Maps &rarr;
+        <a href="https://wa.me/6285223388665?text=Halo%20Sabuk%20TBM%20Cipeundeuy,%20saya%20ingin%20mendonasikan%20buku." target="_blank" rel="noopener noreferrer" class="inline-block px-4 py-2 rounded-xl bg-[#FFD100] text-[#081526] text-xs font-extrabold">
+          Konfirmasi Donasi via WA &rarr;
         </a>
       </div>
 
-      <div class="md:col-span-6">
-        <iframe
-          title="Peta Lokasi Sabuk TBM Cipeundeuy"
-          src="https://www.google.com/maps?q=Desa+Wangunjaya,+Kecamatan+Bungbulang,+Kabupaten+Garut&output=embed"
-          class="w-full h-44 border border-neutral-300 block"
-          loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade">
-        </iframe>
+      <div class="p-4 rounded-2xl bg-[#0E223D] border border-white/10 space-y-2.5">
+        <h3 class="text-sm font-extrabold text-white">2. Kolaborasi Lapak Baca &amp; Relawan</h3>
+        <p class="text-xs text-slate-300 leading-relaxed">
+          Terbuka untuk kerja sama kegiatan literasi sekolah, komunitas, maupun dukungan logistik Program Bookpacker di Garut Selatan.
+        </p>
+        <a href="https://wa.me/6285223388665?text=Halo%20Sabuk%20TBM%20Cipeundeuy,%20saya%20ingin%20berkolaborasi%20kegiatan%20literasi." target="_blank" rel="noopener noreferrer" class="inline-block px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold">
+          Hubungi Pengurus TBM &rarr;
+        </a>
+      </div>
+
+      <div class="p-4 rounded-2xl bg-[#0E223D] border border-white/10 space-y-2">
+        <h3 class="text-sm font-extrabold text-white">3. Beli Buku Sekaligus Dukung TBM</h3>
+        <p class="text-xs text-slate-300 leading-relaxed">
+          Pada tab <strong>Katalog</strong>, buku yang memiliki tautan pembelian resmi (afiliasi) dapat dipesan langsung untuk koleksi pribadimu sekaligus membantu operasional TBM.
+        </p>
+        <button type="button" onclick="pilihMenuBawah('katalog')" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-[#FFD100] text-xs font-bold">
+          Buka Katalog Buku &rarr;
+        </button>
       </div>
     </div>
   </section>
 
-  <!-- SECTION 10: PROFIL REDAKSI / TENTANG KOMUNITAS -->
-  <section id="tentang" class="max-w-5xl mx-auto px-4 pb-10">
-    <div class="bg-neutral-950 text-white p-6 sm:p-8 space-y-4">
-      <div class="flex items-center gap-2">
-        <span class="w-5 h-5 bg-[#D71920] text-white text-[10px] font-black flex items-center justify-center">GL</span>
-        <h2 class="text-sm sm:text-base font-extrabold uppercase tracking-wider">TENTANG SABUK TBM CIPEUNDEUY</h2>
+  <!-- ===================================================================== -->
+  <!-- HALAMAN 5: SABUK TBM (PROFIL KOMUNITAS & JEJAK SAPA PENGUNJUNG)        -->
+  <!-- ===================================================================== -->
+  <section id="view-profil" class="hidden max-w-lg mx-auto px-4 pt-5 space-y-5">
+    <div class="p-5 rounded-2xl bg-[#0E223D] border border-white/10 space-y-3">
+      <div class="flex items-center gap-3">
+        <img src="logo.jpeg" alt="Logo Sabuk TBM" onerror="this.style.display='none';" class="w-12 h-12 rounded-xl object-cover border border-[#FFD100]">
+        <div>
+          <span class="px-2 py-0.5 bg-[#FFD100] text-[#081526] text-[10px] font-black uppercase rounded-xs">EST. 7 NOV 2018</span>
+          <h2 class="text-base font-extrabold text-white mt-1">Sabuk TBM Cipeundeuy</h2>
+          <p class="text-[11px] text-slate-400">Desa Wangunjaya, Kec. Bungbulang, Garut</p>
+        </div>
       </div>
-      <p class="text-xs sm:text-sm text-neutral-300 leading-relaxed">
-        Didirikan pada <strong>7 November 2018</strong> oleh <strong>Apit Sulaeman</strong> bersama <strong>Yogi, Anang, Lukman, dan Dendi</strong> di Kp. Cipeundeuy, Desa Wangunjaya, Kec. Bungbulang, Kab. Garut. Kami meyakini bahwa buku harus mendatangi pembaca, bukan sekadar menunggu di rak.
+
+      <p class="text-xs text-slate-300 leading-relaxed">
+        Didirikan pada <strong>7 November 2018</strong> oleh <strong>Apit Sulaeman</strong> bersama <strong>Yogi, Anang, Lukman, dan Dendi</strong>. Kami meyakini bahwa buku harus mendatangi pembaca, bukan sekadar menunggu di rak.
       </p>
+
       <div class="flex flex-wrap gap-2 pt-1 text-xs font-bold">
-        <a href="https://wa.me/6285223388665?text=Halo%20Sabuk%20TBM%20Cipeundeuy" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 bg-[#D71920] text-white hover:bg-[#b5141a] transition">
+        <a href="https://wa.me/6285223388665?text=Halo%20Sabuk%20TBM%20Cipeundeuy" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-[#FFD100] text-[#081526] font-extrabold">
           WA: 0852-2338-8665
         </a>
-        <a href="https://www.instagram.com/sabuktbmcipeundeuy/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 border border-neutral-700 text-neutral-200 hover:border-white transition">
+        <a href="https://www.instagram.com/sabuktbmcipeundeuy/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-white/10 text-white hover:bg-white/20">
           Instagram
         </a>
-        <a href="https://www.facebook.com/search/top?q=sabuk%20tbm%20cipeundeuy" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 border border-neutral-700 text-neutral-200 hover:border-white transition">
+        <a href="https://www.facebook.com/search/top?q=sabuk%20tbm%20cipeundeuy" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-white/10 text-white hover:bg-white/20">
           Facebook
         </a>
       </div>
     </div>
+
+    <!-- JEJAK SAPA PENGUNJUNG -->
+    <div class="p-4 rounded-2xl bg-[#0E223D] border border-white/10 space-y-3">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-sm font-extrabold text-white uppercase">Jejak Sapa Pengunjung</h3>
+          <p class="text-[11px] text-slate-400">Tulis salam atau dukungan untuk gerakan literasi TBM</p>
+        </div>
+        <span class="px-2.5 py-0.5 rounded bg-[#FFD100] text-[#081526] text-[11px] font-black">
+          <span id="jumlah-komentar">0</span> Jejak
+        </span>
+      </div>
+
+      <form id="form-komentar" class="space-y-2">
+        <div class="grid grid-cols-2 gap-2">
+          <input type="text" id="komentar-nama" required placeholder="Nama kamu *" class="w-full px-3 py-2 text-xs bg-[#081526] text-white placeholder-slate-400 border border-white/15 rounded-xl focus:outline-none focus:border-[#FFD100]">
+          <input type="text" id="komentar-asal" placeholder="Asal / Komunitas" class="w-full px-3 py-2 text-xs bg-[#081526] text-white placeholder-slate-400 border border-white/15 rounded-xl focus:outline-none focus:border-[#FFD100]">
+        </div>
+        <div class="flex gap-2">
+          <textarea id="komentar-pesan" rows="2" required placeholder="Tulis pesan singkat..." class="flex-1 min-w-0 px-3 py-2 text-xs bg-[#081526] text-white placeholder-slate-400 border border-white/15 rounded-xl focus:outline-none focus:border-[#FFD100] resize-none"></textarea>
+          <button type="submit" id="btn-kirim-komentar" class="shrink-0 px-4 py-2 rounded-xl bg-[#FFD100] text-[#081526] font-extrabold text-xs">
+            Kirim
+          </button>
+        </div>
+        <p id="status-komentar" class="text-[11px] text-[#FFD100] font-semibold hidden"></p>
+      </form>
+
+      <div id="wadah-komentar" class="space-y-2 max-h-56 overflow-y-auto pr-1">
+        <div class="p-3 rounded-xl bg-[#081526] text-xs text-slate-400 text-center">Memuat jejak pengunjung...</div>
+      </div>
+    </div>
   </section>
 
-  <!-- BILAH NAVIGASI BAWAH TETAP -->
-  <nav aria-label="Navigasi Utama Bawah" class="fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-neutral-200 shadow-[0_-2px_10px_rgba(0,0,0,0.04)]">
-    <div class="max-w-5xl mx-auto grid grid-cols-5 text-center py-1.5">
-      <a href="#beranda" class="flex flex-col items-center justify-center py-1 text-[#D71920] font-semibold">
-        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"/></svg>
-        <span class="text-[10px]">Beranda</span>
-      </a>
+  <!-- ===================================================================== -->
+  <!-- BILAH NAVIGASI BAWAH 5 MENU ALA APLIKASI PERSIB                       -->
+  <!-- ===================================================================== -->
+  <nav aria-label="Navigasi Utama Aplikasi" class="fixed bottom-0 left-0 right-0 z-40 bg-[#0B1726] border-t border-white/10">
+    <div class="max-w-lg mx-auto grid grid-cols-5 text-center py-2">
+      <!-- 1. Media -->
+      <button type="button" id="nav-media" onclick="pilihMenuBawah('media')" class="flex flex-col items-center justify-center gap-1 text-[#FFD100] font-semibold transition">
+        <span id="ikon-nav-media" class="w-6 h-5 rounded bg-[#FFD100] text-[#081526] flex items-center justify-center">
+          <svg class="w-3 h-3 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+        <span class="text-[11px]">Media</span>
+      </button>
 
-      <a href="#berita" class="flex flex-col items-center justify-center py-1 text-neutral-600 hover:text-[#D71920] transition">
-        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 7.5h1.5m-1.5 3h1.5m-7.5 3h7.5m-7.5 3h7.5m3-9h3.375c.621 0 1.125.504 1.125 1.125V18a2.25 2.25 0 01-2.25 2.25M16.5 7.5V18a2.25 2.25 0 002.25 2.25M16.5 7.5V4.875c0-.621-.504-1.125-1.125-1.125H4.125C3.504 3.75 3 4.254 3 4.875V18a2.25 2.25 0 002.25 2.25h13.5"/></svg>
-        <span class="text-[10px]">Jurnal</span>
-      </a>
+      <!-- 2. Agenda -->
+      <button type="button" id="nav-agenda" onclick="pilihMenuBawah('agenda')" class="flex flex-col items-center justify-center gap-1 text-slate-400 hover:text-white transition">
+        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20a2 2 0 002 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10z"/></svg>
+        <span class="text-[11px]">Agenda</span>
+      </button>
 
-      <a href="#galeri-foto" class="flex flex-col items-center justify-center py-1 text-neutral-600 hover:text-[#D71920] transition">
-        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/></svg>
-        <span class="text-[10px]">Foto</span>
-      </a>
+      <!-- 3. Katalog -->
+      <button type="button" id="nav-katalog" onclick="pilihMenuBawah('katalog')" class="flex flex-col items-center justify-center gap-1 text-slate-400 hover:text-white transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg>
+        <span class="text-[11px]">Katalog</span>
+      </button>
 
-      <a href="#galeri-video" class="flex flex-col items-center justify-center py-1 text-neutral-600 hover:text-[#D71920] transition">
-        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15.91 11.672a.375.375 0 010 .656l-5.603 3.113a.375.375 0 01-.557-.328V8.887c0-.286.307-.466.557-.327l5.603 3.112z"/></svg>
-        <span class="text-[10px]">Video</span>
-      </a>
+      <!-- 4. Dukungan -->
+      <button type="button" id="nav-dukungan" onclick="pilihMenuBawah('dukungan')" class="flex flex-col items-center justify-center gap-1 text-slate-400 hover:text-white transition">
+        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm3.09 15L12 15.13 8.91 17l.82-3.51-2.73-2.36 3.59-.31L12 7.5l1.41 3.32 3.59.31-2.73 2.36.82 3.51z"/></svg>
+        <span class="text-[11px]">Dukungan</span>
+      </button>
 
-      <a href="#katalog" class="flex flex-col items-center justify-center py-1 text-neutral-600 hover:text-[#D71920] transition">
-        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg>
-        <span class="text-[10px]">Katalog</span>
-      </a>
+      <!-- 5. Sabuk TBM -->
+      <button type="button" id="nav-profil" onclick="pilihMenuBawah('profil')" class="flex flex-col items-center justify-center gap-1 text-slate-400 hover:text-white transition">
+        <span class="w-5 h-5 rounded-sm border border-current flex items-center justify-center text-[9px] font-black tracking-tighter">
+          TBM
+        </span>
+        <span class="text-[11px]">Sabuk TBM</span>
+      </button>
     </div>
   </nav>
 
-  <!-- MODAL PEMBACA JURNAL LENGKAP + PEMUTAR VIDEO OTOMATIS + SALIN LINK & SHARE WA -->
-  <div id="modal-jurnal" class="fixed inset-0 z-50 hidden bg-black/80 flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
-    <div class="bg-white border border-neutral-900 max-w-2xl w-full max-h-[92vh] overflow-y-auto shadow-2xl relative">
-      <button id="tutup-modal" aria-label="Tutup" class="sticky top-3 float-right mr-3 mt-3 z-10 w-8 h-8 bg-[#D71920] text-white font-bold flex items-center justify-center hover:bg-neutral-950 transition">
+  <!-- ===================================================================== -->
+  <!-- MODAL PEMBACA JURNAL LENGKAP + VIDEO PLAYER + SHARE LINK & WA         -->
+  <!-- ===================================================================== -->
+  <div id="modal-jurnal" class="fixed inset-0 z-50 hidden bg-black/85 flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-[#0E223D] border border-white/15 rounded-2xl max-w-lg w-full max-h-[92vh] overflow-y-auto shadow-2xl relative text-white">
+      <button id="tutup-modal" aria-label="Tutup" class="sticky top-3 float-right mr-3 mt-3 z-10 w-8 h-8 rounded-full bg-[#FFD100] text-[#081526] font-black flex items-center justify-center shadow">
         &times;
       </button>
 
-      <!-- Wadah Media Utama Modal (Bisa Foto maupun Video) -->
-      <div id="modal-media-utama" class="w-full bg-neutral-950 border-b border-neutral-200 overflow-hidden">
-        <img id="modal-foto" src="" alt="" class="w-full max-h-72 sm:max-h-80 object-cover bg-neutral-100 transition-opacity duration-500">
+      <div id="modal-media-utama" class="w-full bg-black border-b border-white/10 overflow-hidden">
+        <img id="modal-foto" src="" alt="" class="w-full max-h-72 object-cover">
       </div>
-      <div id="modal-galeri-thumb" class="hidden px-5 pt-3 flex gap-2 overflow-x-auto"></div>
+      <div id="modal-galeri-thumb" class="hidden px-4 pt-3 flex gap-2 overflow-x-auto"></div>
 
-      <div class="p-5 sm:p-7 space-y-4">
+      <div class="p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <span id="modal-tanggal" class="inline-block px-2.5 py-1 bg-neutral-100 text-[11px] font-bold uppercase tracking-wider text-neutral-700"></span>
-          
-          <div class="flex flex-wrap items-center gap-2">
-            <button id="modal-copy-link" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 border border-neutral-900 bg-white text-neutral-950 text-xs font-bold hover:bg-neutral-100 transition">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244"/></svg>
+          <span id="modal-tanggal" class="inline-block px-2.5 py-1 rounded bg-white/10 text-[11px] font-bold text-[#FFD100]"></span>
+
+          <div class="flex items-center gap-2">
+            <button id="modal-copy-link" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition">
               <span id="teks-copy-link">Salin Link</span>
             </button>
 
-            <a id="modal-share-wa" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#D71920] text-white text-xs font-bold hover:bg-[#b5141a] transition">
-              Bagikan ke WA &rarr;
+            <a id="modal-share-wa" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#FFD100] text-[#081526] text-xs font-extrabold transition">
+              Bagikan WA &rarr;
             </a>
           </div>
         </div>
 
-        <h3 id="modal-judul" class="text-xl sm:text-2xl font-extrabold text-neutral-950 leading-snug wrap-aman"></h3>
-        <div id="modal-isi" class="text-sm sm:text-base text-neutral-700 leading-relaxed space-y-4 whitespace-pre-line pt-2 border-t border-neutral-200 wrap-aman"></div>
+        <h3 id="modal-judul" class="text-lg sm:text-xl font-extrabold text-white leading-snug wrap-aman"></h3>
+        <div id="modal-isi" class="text-xs sm:text-sm text-slate-200 leading-relaxed space-y-3 whitespace-pre-line pt-3 border-t border-white/10 wrap-aman"></div>
 
         <!-- Komentar Khusus Jurnal -->
-        <div class="pt-4 border-t-2 border-neutral-900 space-y-3 bg-neutral-50 -mx-5 sm:-mx-7 -mb-5 sm:-mb-7 p-5 sm:p-6">
+        <div class="pt-4 border-t border-white/15 space-y-3 bg-[#081526] -mx-5 -mb-5 p-5 rounded-b-2xl">
           <div class="flex items-center justify-between">
-            <h4 class="font-bold text-sm text-neutral-950 uppercase">Tanggapan Pembaca</h4>
-            <span class="text-xs font-bold text-[#D71920]"><span id="jumlah-komentar-jurnal">0</span> Komentar</span>
+            <h4 class="font-bold text-xs text-white uppercase">Tanggapan Pembaca</h4>
+            <span class="text-xs font-bold text-[#FFD100]"><span id="jumlah-komentar-jurnal">0</span> Komentar</span>
           </div>
 
           <form id="form-komentar-jurnal" class="space-y-2">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              <input type="text" id="kj-nama" required placeholder="Nama kamu *" class="w-full px-3 py-1.5 text-xs bg-white border border-neutral-300 focus:outline-none focus:border-[#D71920]">
-              <input type="text" id="kj-asal" placeholder="Asal daerah / sekolah (opsional)" class="w-full px-3 py-1.5 text-xs bg-white border border-neutral-300 focus:outline-none focus:border-[#D71920]">
+            <div class="grid grid-cols-2 gap-2">
+              <input type="text" id="kj-nama" required placeholder="Nama kamu *" class="w-full px-3 py-1.5 text-xs bg-[#0E223D] text-white placeholder-slate-400 border border-white/15 rounded-lg focus:outline-none focus:border-[#FFD100]">
+              <input type="text" id="kj-asal" placeholder="Asal (opsional)" class="w-full px-3 py-1.5 text-xs bg-[#0E223D] text-white placeholder-slate-400 border border-white/15 rounded-lg focus:outline-none focus:border-[#FFD100]">
             </div>
             <div class="flex gap-2">
-              <input type="text" id="kj-pesan" required placeholder="Tulis tanggapan untuk kegiatan ini..." class="flex-1 min-w-0 px-3 py-1.5 text-xs bg-white border border-neutral-300 focus:outline-none focus:border-[#D71920]">
-              <button type="submit" id="btn-kirim-kj" class="shrink-0 px-4 py-1.5 bg-[#D71920] text-white font-bold text-xs hover:bg-[#b5141a] transition">
+              <input type="text" id="kj-pesan" required placeholder="Tulis tanggapan..." class="flex-1 min-w-0 px-3 py-1.5 text-xs bg-[#0E223D] text-white placeholder-slate-400 border border-white/15 rounded-lg focus:outline-none focus:border-[#FFD100]">
+              <button type="submit" id="btn-kirim-kj" class="shrink-0 px-3.5 py-1.5 rounded-lg bg-[#FFD100] text-[#081526] font-extrabold text-xs">
                 Kirim
               </button>
             </div>
-            <p id="status-kj" class="text-[11px] text-[#D71920] font-semibold hidden"></p>
+            <p id="status-kj" class="text-[11px] text-[#FFD100] font-semibold hidden"></p>
           </form>
 
-          <div id="wadah-komentar-jurnal" class="space-y-2 max-h-44 overflow-y-auto pr-1 pt-1"></div>
+          <div id="wadah-komentar-jurnal" class="space-y-2 max-h-40 overflow-y-auto pr-1"></div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- MODAL LIGHTBOX ZOOM GALERI FOTO -->
+  <!-- MODAL LIGHTBOX FOTO -->
   <div id="modal-lightbox" class="fixed inset-0 z-50 hidden bg-black/95 flex flex-col items-center justify-center p-4">
-    <button id="tutup-lightbox" aria-label="Tutup Foto" class="absolute top-4 right-4 z-10 w-9 h-9 bg-[#D71920] text-white font-bold text-lg flex items-center justify-center hover:bg-neutral-800 transition">
+    <button id="tutup-lightbox" aria-label="Tutup Foto" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-[#FFD100] text-[#081526] font-black text-lg flex items-center justify-center">
       &times;
     </button>
-
-    <div class="max-w-4xl w-full flex flex-col items-center">
-      <img id="lightbox-img" src="" alt="" class="max-h-[75vh] max-w-full object-contain border border-neutral-800 bg-black">
-      <div class="w-full max-w-2xl mt-3 flex items-center justify-between gap-3 text-white">
+    <div class="max-w-lg w-full flex flex-col items-center">
+      <img id="lightbox-img" src="" alt="" class="max-h-[70vh] max-w-full object-contain rounded-xl border border-white/15">
+      <div class="w-full mt-3 flex items-center justify-between gap-2 text-white">
         <div class="min-w-0">
-          <span id="lightbox-tanggal" class="text-[11px] text-[#D71920] font-bold uppercase tracking-wider block"></span>
-          <p id="lightbox-judul" class="text-sm sm:text-base font-bold text-white truncate"></p>
+          <span id="lightbox-tanggal" class="text-[10px] text-[#FFD100] font-bold uppercase block"></span>
+          <p id="lightbox-judul" class="text-xs font-bold text-white truncate"></p>
         </div>
         <div class="flex items-center gap-2 shrink-0">
-          <button id="lightbox-prev" type="button" class="px-3 py-1.5 border border-neutral-700 text-xs font-bold hover:border-white transition">&larr; Sebelumnya</button>
-          <button id="lightbox-next" type="button" class="px-3 py-1.5 border border-neutral-700 text-xs font-bold hover:border-white transition">Berikutnya &rarr;</button>
+          <button id="lightbox-prev" type="button" class="px-3 py-1.5 rounded-lg bg-white/10 text-xs font-bold">&larr;</button>
+          <button id="lightbox-next" type="button" class="px-3 py-1.5 rounded-lg bg-white/10 text-xs font-bold">&rarr;</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- MODAL PEMUTAR VIDEO KHUSUS -->
+  <!-- MODAL PEMUTAR VIDEO -->
   <div id="modal-video" class="fixed inset-0 z-50 hidden bg-black/95 flex flex-col items-center justify-center p-4">
-    <button id="tutup-modal-video" aria-label="Tutup Video" class="absolute top-4 right-4 z-10 w-9 h-9 bg-[#D71920] text-white font-bold text-lg flex items-center justify-center hover:bg-neutral-800 transition">
+    <button id="tutup-modal-video" aria-label="Tutup Video" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-[#FFD100] text-[#081526] font-black text-lg flex items-center justify-center">
       &times;
     </button>
-
-    <div class="max-w-4xl w-full">
-      <div id="wadah-player-video" class="w-full aspect-video bg-black border border-neutral-800 overflow-hidden"></div>
+    <div class="max-w-lg w-full">
+      <div id="wadah-player-video" class="w-full aspect-video bg-black rounded-xl overflow-hidden border border-white/15"></div>
       <div class="mt-3 text-white">
-        <span id="video-modal-tanggal" class="text-[11px] text-[#D71920] font-bold uppercase tracking-wider block"></span>
-        <h3 id="video-modal-judul" class="text-sm sm:text-lg font-bold text-white mt-0.5"></h3>
+        <span id="video-modal-tanggal" class="text-[11px] text-[#FFD100] font-bold uppercase block"></span>
+        <h3 id="video-modal-judul" class="text-sm font-bold text-white mt-0.5"></h3>
       </div>
     </div>
   </div>
 
-  <!-- SCRIPT LOGIKA DATA GOOGLE SHEETS, PEMISAH FOTO & VIDEO OTOMATIS, SHARE LINK & AUDIO -->
+  <!-- SCRIPT LOGIKA DATA GOOGLE SHEETS, NAVIGASI TAB APLIKASI, FOTO/VIDEO & AUDIO -->
   <script>
-    // === 1. PROGRES BACA & BAR PENCARIAN ATAS ===
-    const progresBaca = document.getElementById("progres-baca");
-    window.addEventListener("scroll", () => {
-      const scrollTop = window.scrollY;
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const persen = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-      progresBaca.style.width = persen + "%";
-    });
+    // === 1. NAVIGASI TAB BAWAH & SUB-TAB ATAS ===
+    const daftarView = ["media", "agenda", "katalog", "dukungan", "profil"];
 
+    function pilihMenuBawah(namaTab) {
+      daftarView.forEach(v => {
+        const viewEl = document.getElementById(`view-${v}`);
+        const navEl = document.getElementById(`nav-${v}`);
+        if (v === namaTab) {
+          viewEl.classList.remove("hidden");
+          navEl.classList.remove("text-slate-400");
+          navEl.classList.add("text-[#FFD100]", "font-semibold");
+        } else {
+          viewEl.classList.add("hidden");
+          navEl.classList.remove("text-[#FFD100]", "font-semibold");
+          navEl.classList.add("text-slate-400");
+        }
+      });
+
+      // Sub-tab TERBARU / EKSKLUSIF hanya muncul di menu Media
+      const subtabMedia = document.getElementById("subtab-media");
+      if (namaTab === "media") {
+        subtabMedia.classList.remove("hidden");
+      } else {
+        subtabMedia.classList.add("hidden");
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function pilihSubTabMedia(sub) {
+      const tabTerbaru = document.getElementById("tab-terbaru");
+      const tabEksklusif = document.getElementById("tab-eksklusif");
+      const garisTerbaru = document.getElementById("garis-tab-terbaru");
+      const garisEksklusif = document.getElementById("garis-tab-eksklusif");
+      const kontenTerbaru = document.getElementById("konten-terbaru");
+      const kontenEksklusif = document.getElementById("konten-eksklusif");
+
+      if (sub === "terbaru") {
+        tabTerbaru.classList.replace("text-slate-400", "text-white");
+        tabEksklusif.classList.replace("text-white", "text-slate-400");
+        garisTerbaru.classList.remove("hidden");
+        garisEksklusif.classList.add("hidden");
+        kontenTerbaru.classList.remove("hidden");
+        kontenEksklusif.classList.add("hidden");
+      } else {
+        tabEksklusif.classList.replace("text-slate-400", "text-white");
+        tabTerbaru.classList.replace("text-white", "text-slate-400");
+        garisEksklusif.classList.remove("hidden");
+        garisTerbaru.classList.add("hidden");
+        kontenEksklusif.classList.remove("hidden");
+        kontenTerbaru.classList.add("hidden");
+      }
+    }
+
+    // === 2. BAR PENCARIAN ATAS ===
     const btnToggleSearch = document.getElementById("btn-toggle-search");
     const btnTutupSearch = document.getElementById("btn-tutup-search");
     const barPencarianAtas = document.getElementById("bar-pencarian-atas");
     const inputCari = document.getElementById("input-cari");
 
     btnToggleSearch.addEventListener("click", () => {
+      pilihMenuBawah("media");
+      pilihSubTabMedia("terbaru");
       barPencarianAtas.classList.toggle("hidden");
-      if (!barPencarianAtas.classList.contains("hidden")) {
-        inputCari.focus();
-      }
+      if (!barPencarianAtas.classList.contains("hidden")) inputCari.focus();
     });
-    btnTutupSearch.addEventListener("click", () => {
-      barPencarianAtas.classList.add("hidden");
-    });
+    btnTutupSearch.addEventListener("click", () => barPencarianAtas.classList.add("hidden"));
 
-    // === 2. SLIDESHOW FOTO SAMPUL OTOMATIS ===
-    const wadahSampulSlide = document.getElementById("wadah-sampul-slide");
-    const indikatorSampul = document.getElementById("indikator-sampul");
-    const kandidatSampul = ["sampul.jpg", "sampul2.jpg", "sampul3.jpg", "sampul4.jpg", "sampul5.jpg", "sampul6.jpg"];
-
-    function cekGambarAda(src) {
-      return new Promise((resolve) => {
-        const img = new Image();
-        img.onload = () => resolve(src);
-        img.onerror = () => resolve(null);
-        img.src = src;
-      });
-    }
-
-    async function jalankanSlideshowSampul() {
-      const hasilCek = await Promise.all(kandidatSampul.map(cekGambarAda));
-      const daftarSampulValid = hasilCek.filter(Boolean);
-      if (daftarSampulValid.length <= 1) return;
-
-      wadahSampulSlide.innerHTML = daftarSampulValid.map((src, idx) => `
-        <img src="${src}"
-             alt="Foto Sampul ${idx + 1} Sabuk TBM Cipeundeuy"
-             class="sampul-layer absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-1000 ${idx === 0 ? 'opacity-100' : 'opacity-0'}">
-      `).join("");
-
-      indikatorSampul.classList.remove("hidden");
-      indikatorSampul.innerHTML = daftarSampulValid.map((_, idx) => `
-        <button type="button" aria-label="Sampul ${idx + 1}" onclick="pindahSampul(${idx})" class="titik-sampul w-2 h-2 rounded-full transition-all ${idx === 0 ? 'bg-[#D71920] w-4' : 'bg-white/60'}"></button>
-      `).join("");
-
-      let indeksSampul = 0;
-      const layers = document.querySelectorAll(".sampul-layer");
-      const titik = document.querySelectorAll(".titik-sampul");
-
-      window.pindahSampul = function(targetIdx) {
-        layers[indeksSampul].classList.remove("opacity-100");
-        layers[indeksSampul].classList.add("opacity-0");
-        titik[indeksSampul].classList.remove("bg-[#D71920]", "w-4");
-        titik[indeksSampul].classList.add("bg-white/60");
-
-        indeksSampul = targetIdx;
-
-        layers[indeksSampul].classList.remove("opacity-0");
-        layers[indeksSampul].classList.add("opacity-100");
-        titik[indeksSampul].classList.remove("bg-white/60");
-        titik[indeksSampul].classList.add("bg-[#D71920]", "w-4");
-      };
-
-      setInterval(() => {
-        const berikutnya = (indeksSampul + 1) % daftarSampulValid.length;
-        window.pindahSampul(berikutnya);
-      }, 4500);
-    }
-    jalankanSlideshowSampul();
-
-    // === 3. PEMUTAR AUDIO BOLAK-BALIK ===
+    // === 3. PEMUTAR AUDIO LATAR ===
     const btnAudio = document.getElementById("btn-audio");
     const ikonPlay = document.getElementById("ikon-audio-play");
     const ikonEq = document.getElementById("ikon-audio-eq");
@@ -701,14 +662,8 @@
     const audioCadangan = document.getElementById("audio-cadangan");
     audioCadangan.volume = 0.45;
 
-    let audioCtx = null;
-    let bufferMaju = null;
-    let bufferMundur = null;
-    let sumberAktif = null;
-    let gainNode = null;
-    let sedangDiputar = false;
-    let arahMaju = true;
-    let pakaiCadangan = false;
+    let audioCtx = null, bufferMaju = null, bufferMundur = null, sumberAktif = null, gainNode = null;
+    let sedangDiputar = false, arahMaju = true, pakaiCadangan = false;
 
     function perbaruiTampilanAudio(statusPutar) {
       if (statusPutar) {
@@ -730,25 +685,16 @@
         const AudioContextClass = window.AudioContext || window.webkitAudioContext;
         if (!audioCtx) audioCtx = new AudioContextClass();
         if (audioCtx.state === "suspended") await audioCtx.resume();
-
         const res = await fetch("musik.mp3");
-        if (!res.ok) throw new Error("File musik.mp3 belum ada");
+        if (!res.ok) throw new Error("Tidak ada musik.mp3");
         const arrayBuf = await res.arrayBuffer();
         bufferMaju = await audioCtx.decodeAudioData(arrayBuf);
-
-        bufferMundur = audioCtx.createBuffer(
-          bufferMaju.numberOfChannels,
-          bufferMaju.length,
-          bufferMaju.sampleRate
-        );
+        bufferMundur = audioCtx.createBuffer(bufferMaju.numberOfChannels, bufferMaju.length, bufferMaju.sampleRate);
         for (let ch = 0; ch < bufferMaju.numberOfChannels; ch++) {
           const dataAsli = bufferMaju.getChannelData(ch);
           const dataBalik = bufferMundur.getChannelData(ch);
-          for (let i = 0; i < dataAsli.length; i++) {
-            dataBalik[i] = dataAsli[dataAsli.length - 1 - i];
-          }
+          for (let i = 0; i < dataAsli.length; i++) dataBalik[i] = dataAsli[dataAsli.length - 1 - i];
         }
-
         gainNode = audioCtx.createGain();
         gainNode.gain.value = 0.45;
         gainNode.connect(audioCtx.destination);
@@ -761,14 +707,11 @@
 
     function putarSegmenPingPong() {
       if (!sedangDiputar || pakaiCadangan || !audioCtx || !bufferMaju) return;
-      if (sumberAktif) {
-        try { sumberAktif.stop(); } catch (e) {}
-      }
+      if (sumberAktif) { try { sumberAktif.stop(); } catch (e) {} }
       sumberAktif = audioCtx.createBufferSource();
       sumberAktif.buffer = arahMaju ? bufferMaju : bufferMundur;
       sumberAktif.connect(gainNode);
       perbaruiTampilanAudio(true);
-
       sumberAktif.onended = () => {
         if (!sedangDiputar) return;
         arahMaju = !arahMaju;
@@ -785,9 +728,7 @@
         if (audioCtx.state === "suspended") await audioCtx.resume();
         putarSegmenPingPong();
       } else {
-        audioCadangan.play().then(() => {
-          perbaruiTampilanAudio(true);
-        }).catch(() => {
+        audioCadangan.play().then(() => perbaruiTampilanAudio(true)).catch(() => {
           sedangDiputar = false;
           perbaruiTampilanAudio(false);
         });
@@ -796,22 +737,17 @@
 
     function hentikanAudio() {
       sedangDiputar = false;
-      if (sumberAktif) {
-        sumberAktif.onended = null;
-        try { sumberAktif.stop(); } catch (e) {}
-        sumberAktif = null;
-      }
+      if (sumberAktif) { sumberAktif.onended = null; try { sumberAktif.stop(); } catch (e) {} sumberAktif = null; }
       audioCadangan.pause();
       perbaruiTampilanAudio(false);
     }
 
     btnAudio.addEventListener("click", (e) => {
       e.stopPropagation();
-      if (!sedangDiputar) mulaiAudio();
-      else hentikanAudio();
+      if (!sedangDiputar) mulaiAudio(); else hentikanAudio();
     });
 
-    // === 4. KONEKSI GOOGLE SHEETS & APPS SCRIPT ===
+    // === 4. KONEKSI GOOGLE SHEETS & PARSER DATA ===
     const SITE_URL = "https://sabuk-tbm-cipeundeuy.github.io/";
     const SHEET_ID = "1cVrh7cSRcEnb2qWhd9dcPxNBu0zmO_l5ZC8uhKQMLkY";
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzUVkSjmr3T4J3uCklDkN5LL1_CjvP0h2u1Nww7UuQ4Uk9ibaIh3I6gDotKzfJwrg-7/exec";
@@ -822,40 +758,11 @@
     const SHEET_BUKU_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=koleksi_buku`;
     const SHEET_KOMENTAR_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=komentar`;
 
-    const wadahBerita = document.getElementById("wadah-berita");
-    const daftarHeadlineSplus = document.getElementById("daftar-headline-splus");
-    const wadahTrending = document.getElementById("wadah-trending");
-    const badgeTotalJurnal = document.getElementById("badge-total-jurnal");
-    const wadahTombolJurnal = document.getElementById("wadah-tombol-jurnal");
-    const btnToggleJurnal = document.getElementById("btn-toggle-jurnal");
-
-    const wadahGaleriFoto = document.getElementById("wadah-galeri-foto");
-    const badgeTotalFoto = document.getElementById("badge-total-foto");
-    const wadahTombolFoto = document.getElementById("wadah-tombol-foto");
-    const btnToggleFoto = document.getElementById("btn-toggle-foto");
-
-    const wadahGaleriVideo = document.getElementById("wadah-galeri-video");
-    const badgeTotalVideo = document.getElementById("badge-total-video");
-    const wadahTombolVideo = document.getElementById("wadah-tombol-video");
-    const btnToggleVideo = document.getElementById("btn-toggle-video");
-
-    const wadahBuku = document.getElementById("wadah-buku");
-    const inputCariBuku = document.getElementById("input-cari-buku");
-    const filterKategoriBuku = document.getElementById("filter-kategori-buku");
-    const badgeTotalBuku = document.getElementById("badge-total-buku");
-    const wadahTombolBuku = document.getElementById("wadah-tombol-buku");
-    const btnToggleBuku = document.getElementById("btn-toggle-buku");
-
-    const BATAS_TAMPIL_BUKU = 4;
-    const BATAS_TAMPIL_JURNAL = 5;
-    const BATAS_TAMPIL_FOTO = 8;
-    const BATAS_TAMPIL_VIDEO = 6;
-
-    let tampilkanSemuaBuku = false;
-    let tampilkanSemuaJurnal = false;
-    let tampilkanSemuaFoto = false;
-    let tampilkanSemuaVideo = false;
     let semuaBerita = [];
+    let daftarHero = [];
+    let indeksHeroAktif = 0;
+    let intervalHero = null;
+
     let semuaFotoGaleri = [];
     let semuaVideoGaleri = [];
     let indeksFotoLightbox = 0;
@@ -865,33 +772,25 @@
     let urlJurnalAktif = "";
     let intervalSlideshowModal = null;
 
+    let tampilkanSemuaJurnal = false;
+    let tampilkanSemuaFoto = false;
+    let tampilkanSemuaVideo = false;
+    let tampilkanSemuaBuku = false;
+
     function parseCSV(text) {
       const rows = [];
-      let row = [];
-      let current = "";
-      let inQuotes = false;
-
+      let row = [], current = "", inQuotes = false;
       for (let i = 0; i < text.length; i++) {
-        const char = text[i];
-        const nextChar = text[i + 1];
-
-        if (char === '"' && inQuotes && nextChar === '"') {
-          current += '"';
-          i++;
-        } else if (char === '"') {
-          inQuotes = !inQuotes;
-        } else if (char === ',' && !inQuotes) {
-          row.push(current.trim());
-          current = "";
-        } else if ((char === '\n' || char === '\r') && !inQuotes) {
+        const char = text[i], nextChar = text[i + 1];
+        if (char === '"' && inQuotes && nextChar === '"') { current += '"'; i++; }
+        else if (char === '"') { inQuotes = !inQuotes; }
+        else if (char === ',' && !inQuotes) { row.push(current.trim()); current = ""; }
+        else if ((char === '\n' || char === '\r') && !inQuotes) {
           if (char === '\r' && nextChar === '\n') i++;
           row.push(current.trim());
           if (row.some(cell => cell !== "")) rows.push(row);
-          row = [];
-          current = "";
-        } else {
-          current += char;
-        }
+          row = []; current = "";
+        } else { current += char; }
       }
       if (current || row.length) {
         row.push(current.trim());
@@ -900,12 +799,16 @@
       return rows;
     }
 
-    // === PARSER OTOMATIS PEMISAH MEDIA (FOTO VS VIDEO YOUTUBE / DRIVE / MP4) ===
+    function escapeHTML(str) {
+      return (str || "").replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
     function analisisSatuMedia(rawUrl) {
       const url = (rawUrl || "").trim();
       if (!url) return null;
 
-      // 1. Cek YouTube (watch?v=, youtu.be/, shorts/, embed/)
       const ytMatch = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
       if (ytMatch && ytMatch[1]) {
         const ytId = ytMatch[1];
@@ -918,23 +821,14 @@
         };
       }
 
-      // 2. Cek file video langsung (.mp4, .webm, .ogg)
       if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(url)) {
-        return {
-          tipe: "video",
-          sumber: "mp4",
-          embedUrl: url,
-          thumb: "sampul.jpg",
-          asli: url
-        };
+        return { tipe: "video", sumber: "mp4", embedUrl: url, thumb: "sampul.jpg", asli: url };
       }
 
-      // 3. Cek Google Drive (jika ditandai #video atau /video atau link preview video)
       const driveMatch = url.match(/\/d\/([a-zA-Z0-9_-]+)/);
       if (driveMatch && driveMatch[1]) {
         const fileId = driveMatch[1];
-        const ditandaiVideo = /(#video|\?video|video=1)/i.test(url);
-        if (ditandaiVideo) {
+        if (/(#video|\?video|video=1)/i.test(url)) {
           return {
             tipe: "video",
             sumber: "gdrive",
@@ -943,211 +837,155 @@
             asli: url
           };
         }
-        return {
-          tipe: "foto",
-          src: `https://lh3.googleusercontent.com/d/${fileId}`,
-          asli: url
-        };
+        return { tipe: "foto", src: `https://lh3.googleusercontent.com/d/${fileId}`, asli: url };
       }
 
-      // 4. Default dianggap Foto
-      return {
-        tipe: "foto",
-        src: url,
-        asli: url
-      };
+      return { tipe: "foto", src: url, asli: url };
     }
 
     function parseMediaCampuran(rawUrl) {
-      const daftar = (rawUrl || "")
-        .split(",")
-        .map(u => analisisSatuMedia(u))
-        .filter(Boolean);
-
+      const daftar = (rawUrl || "").split(",").map(u => analisisSatuMedia(u)).filter(Boolean);
       const fotos = daftar.filter(m => m.tipe === "foto").map(m => m.src);
       const videos = daftar.filter(m => m.tipe === "video");
+      let sampulUtama = "sampul.jpg";
+      if (fotos.length > 0) sampulUtama = fotos[0];
+      else if (videos.length > 0) sampulUtama = videos[0].thumb;
 
-      // Thumbnail sampul jurnal: pakai foto pertama jika ada, jika jurnal khusus video pakai thumbnail video
-      let sampulUtama = "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=800&q=80";
-      if (fotos.length > 0) {
-        sampulUtama = fotos[0];
-      } else if (videos.length > 0) {
-        sampulUtama = videos[0].thumb;
-      }
-
-      return {
-        semuaMedia: daftar,
-        fotos: fotos,
-        videos: videos,
-        sampulUtama: sampulUtama,
-        punyaVideo: videos.length > 0
-      };
+      return { semuaMedia: daftar, fotos, videos, sampulUtama, punyaVideo: videos.length > 0 };
     }
 
-    function escapeHTML(str) {
-      return (str || "").replace(/[&<>"']/g, m => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[m]));
-    }
+    // === HERO SLIDER POSTER UTAMA ===
+    function perbaruiTampilanHero(idx) {
+      if (!daftarHero[idx]) return;
+      indeksHeroAktif = idx;
+      const item = daftarHero[idx];
 
-    // === GALERI FOTO KEGIATAN & LIGHTBOX ===
-    const modalLightbox = document.getElementById("modal-lightbox");
-    const lightboxImg = document.getElementById("lightbox-img");
-    const lightboxJudul = document.getElementById("lightbox-judul");
-    const lightboxTanggal = document.getElementById("lightbox-tanggal");
+      document.getElementById("hero-img").src = item.sampulUtama;
+      document.getElementById("hero-badge").textContent = item.punyaVideo ? "VIDEO" : "JURNAL";
+      document.getElementById("hero-judul").textContent = item.judul;
+      document.getElementById("hero-tanggal").textContent = item.tanggal;
 
-    function bukaLightbox(idx) {
-      if (!semuaFotoGaleri[idx]) return;
-      indeksFotoLightbox = idx;
-      const item = semuaFotoGaleri[idx];
-      lightboxImg.src = item.src;
-      lightboxJudul.textContent = item.judul;
-      lightboxTanggal.textContent = item.tanggal;
-      modalLightbox.classList.remove("hidden");
-      document.body.style.overflow = "hidden";
-    }
-
-    function tutupLightbox() {
-      modalLightbox.classList.add("hidden");
-      document.body.style.overflow = "";
-    }
-
-    document.getElementById("tutup-lightbox").addEventListener("click", tutupLightbox);
-    modalLightbox.addEventListener("click", (e) => { if (e.target === modalLightbox) tutupLightbox(); });
-    document.getElementById("lightbox-prev").addEventListener("click", () => {
-      const prev = (indeksFotoLightbox - 1 + semuaFotoGaleri.length) % semuaFotoGaleri.length;
-      bukaLightbox(prev);
-    });
-    document.getElementById("lightbox-next").addEventListener("click", () => {
-      const next = (indeksFotoLightbox + 1) % semuaFotoGaleri.length;
-      bukaLightbox(next);
-    });
-
-    function tampilkanGaleriFoto() {
-      badgeTotalFoto.textContent = `${semuaFotoGaleri.length} Foto`;
-
-      if (semuaFotoGaleri.length === 0) {
-        wadahGaleriFoto.innerHTML = `<div class="col-span-full py-6 text-center text-xs text-neutral-500">Belum ada foto dokumentasi. Tambahkan link foto di tab <strong>update_jurnal</strong> atau <strong>galeri_foto</strong>.</div>`;
-        wadahTombolFoto.classList.add("hidden");
-        return;
-      }
-
-      const daftarTampil = tampilkanSemuaFoto
-        ? semuaFotoGaleri
-        : semuaFotoGaleri.slice(0, BATAS_TAMPIL_FOTO);
-
-      if (semuaFotoGaleri.length > BATAS_TAMPIL_FOTO) {
-        wadahTombolFoto.classList.remove("hidden");
-        btnToggleFoto.textContent = tampilkanSemuaFoto
-          ? "Ringkas Galeri Foto"
-          : `Lihat Semua Foto (${semuaFotoGaleri.length} Dokumentasi)`;
-      } else {
-        wadahTombolFoto.classList.add("hidden");
-      }
-
-      wadahGaleriFoto.innerHTML = daftarTampil.map((foto, idx) => `
-        <div onclick="bukaLightbox(${idx})" class="group relative aspect-square bg-neutral-200 overflow-hidden cursor-pointer border border-neutral-200">
-          <img src="${foto.src}" alt="${escapeHTML(foto.judul)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy">
-          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity p-2.5 flex flex-col justify-end">
-            <span class="text-[9px] font-bold uppercase text-[#D71920] block">${escapeHTML(foto.tanggal)}</span>
-            <p class="text-[11px] font-semibold text-white line-clamp-2 leading-tight">${escapeHTML(foto.judul)}</p>
-          </div>
-        </div>
+      const indikatorEl = document.getElementById("hero-indikator");
+      indikatorEl.innerHTML = daftarHero.map((_, i) => `
+        <button type="button" onclick="perbaruiTampilanHero(${i})" aria-label="Slide ${i + 1}" class="h-1.5 rounded-full transition-all ${i === idx ? 'w-16 bg-[#FFD100]' : 'w-8 bg-white/25'}"></button>
       `).join("");
     }
 
-    btnToggleFoto.addEventListener("click", () => {
-      tampilkanSemuaFoto = !tampilkanSemuaFoto;
-      tampilkanGaleriFoto();
-    });
-
-    // === GALERI VIDEO KEGIATAN & MODAL PEMUTAR VIDEO ===
-    const modalVideo = document.getElementById("modal-video");
-    const wadahPlayerVideo = document.getElementById("wadah-player-video");
-    const videoModalJudul = document.getElementById("video-modal-judul");
-    const videoModalTanggal = document.getElementById("video-modal-tanggal");
-
-    function renderHtmlPemutarVideo(videoObj) {
-      if (videoObj.sumber === "mp4") {
-        return `<video src="${escapeHTML(videoObj.embedUrl)}" controls autoplay playsinline class="w-full h-full object-contain bg-black"></video>`;
+    function bukaHeroAktif() {
+      if (daftarHero[indeksHeroAktif]) {
+        bukaJurnal(daftarHero[indeksHeroAktif].id);
       }
-      return `<iframe src="${escapeHTML(videoObj.embedUrl)}" title="Pemutar Video Kegiatan" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
+    }
+
+    // === GALERI FOTO & LIGHTBOX ===
+    const modalLightbox = document.getElementById("modal-lightbox");
+    function bukaLightbox(idx) {
+      if (!semuaFotoGaleri[idx]) return;
+      indeksFotoLightbox = idx;
+      document.getElementById("lightbox-img").src = semuaFotoGaleri[idx].src;
+      document.getElementById("lightbox-judul").textContent = semuaFotoGaleri[idx].judul;
+      document.getElementById("lightbox-tanggal").textContent = semuaFotoGaleri[idx].tanggal;
+      modalLightbox.classList.remove("hidden");
+    }
+    function tutupLightbox() { modalLightbox.classList.add("hidden"); }
+    document.getElementById("tutup-lightbox").addEventListener("click", tutupLightbox);
+    modalLightbox.addEventListener("click", (e) => { if (e.target === modalLightbox) tutupLightbox(); });
+    document.getElementById("lightbox-prev").addEventListener("click", () => bukaLightbox((indeksFotoLightbox - 1 + semuaFotoGaleri.length) % semuaFotoGaleri.length));
+    document.getElementById("lightbox-next").addEventListener("click", () => bukaLightbox((indeksFotoLightbox + 1) % semuaFotoGaleri.length));
+
+    function tampilkanGaleriFoto() {
+      document.getElementById("badge-total-foto").textContent = `${semuaFotoGaleri.length} Foto`;
+      const wadah = document.getElementById("wadah-galeri-foto");
+      const tombolWadah = document.getElementById("wadah-tombol-foto");
+
+      if (semuaFotoGaleri.length === 0) {
+        wadah.innerHTML = `<div class="col-span-full py-4 text-center text-xs text-slate-400">Belum ada foto dokumentasi.</div>`;
+        tombolWadah.classList.add("hidden");
+        return;
+      }
+
+      const list = tampilkanSemuaFoto ? semuaFotoGaleri : semuaFotoGaleri.slice(0, 6);
+      if (semuaFotoGaleri.length > 6) {
+        tombolWadah.classList.remove("hidden");
+        document.getElementById("btn-toggle-foto").textContent = tampilkanSemuaFoto ? "Ringkas Foto" : `Lihat Semua Foto (${semuaFotoGaleri.length})`;
+      } else {
+        tombolWadah.classList.add("hidden");
+      }
+
+      wadah.innerHTML = list.map((f, idx) => `
+        <div onclick="bukaLightbox(${idx})" class="aspect-square rounded-xl overflow-hidden bg-[#0E223D] border border-white/10 cursor-pointer group">
+          <img src="${f.src}" alt="${escapeHTML(f.judul)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy">
+        </div>
+      `).join("");
+    }
+    document.getElementById("btn-toggle-foto").addEventListener("click", () => { tampilkanSemuaFoto = !tampilkanSemuaFoto; tampilkanGaleriFoto(); });
+
+    // === GALERI VIDEO (SUB-TAB EKSKLUSIF) ===
+    const modalVideo = document.getElementById("modal-video");
+    function renderHtmlPemutarVideo(v) {
+      if (v.sumber === "mp4") return `<video src="${escapeHTML(v.embedUrl)}" controls autoplay playsinline class="w-full h-full object-contain bg-black"></video>`;
+      return `<iframe src="${escapeHTML(v.embedUrl)}" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
     }
 
     function bukaModalVideo(idx) {
-      const vid = semuaVideoGaleri[idx];
-      if (!vid) return;
-      if (sedangDiputar) hentikanAudio(); // Jeda audio latar otomatis saat video diputar
-
-      wadahPlayerVideo.innerHTML = renderHtmlPemutarVideo(vid);
-      videoModalTanggal.textContent = vid.tanggal;
-      videoModalJudul.textContent = vid.judul;
+      const v = semuaVideoGaleri[idx];
+      if (!v) return;
+      if (sedangDiputar) hentikanAudio();
+      document.getElementById("wadah-player-video").innerHTML = renderHtmlPemutarVideo(v);
+      document.getElementById("video-modal-tanggal").textContent = v.tanggal;
+      document.getElementById("video-modal-judul").textContent = v.judul;
       modalVideo.classList.remove("hidden");
-      document.body.style.overflow = "hidden";
     }
-
     function tutupModalVideo() {
-      wadahPlayerVideo.innerHTML = "";
+      document.getElementById("wadah-player-video").innerHTML = "";
       modalVideo.classList.add("hidden");
-      document.body.style.overflow = "";
     }
-
     document.getElementById("tutup-modal-video").addEventListener("click", tutupModalVideo);
     modalVideo.addEventListener("click", (e) => { if (e.target === modalVideo) tutupModalVideo(); });
 
     function tampilkanGaleriVideo() {
-      badgeTotalVideo.textContent = `${semuaVideoGaleri.length} Video`;
+      document.getElementById("badge-total-video").textContent = `${semuaVideoGaleri.length} Video`;
+      const wadah = document.getElementById("wadah-galeri-video");
+      const tombolWadah = document.getElementById("wadah-tombol-video");
 
       if (semuaVideoGaleri.length === 0) {
-        wadahGaleriVideo.innerHTML = `<div class="col-span-full py-6 text-center text-xs text-neutral-500">Belum ada video kegiatan. Masukkan tautan YouTube atau link Google Drive (tambahkan <strong>#video</strong> di akhir link Drive) pada tab <strong>update_jurnal</strong> atau <strong>galeri_video</strong>.</div>`;
-        wadahTombolVideo.classList.add("hidden");
+        wadah.innerHTML = `<div class="p-5 rounded-2xl bg-[#0E223D] border border-white/10 text-center text-xs text-slate-400">Belum ada video. Masukkan link YouTube atau link Google Drive berakhiran <strong>#video</strong> pada tab <strong>update_jurnal</strong> atau <strong>galeri_video</strong>.</div>`;
+        tombolWadah.classList.add("hidden");
         return;
       }
 
-      const daftarTampil = tampilkanSemuaVideo
-        ? semuaVideoGaleri
-        : semuaVideoGaleri.slice(0, BATAS_TAMPIL_VIDEO);
-
-      if (semuaVideoGaleri.length > BATAS_TAMPIL_VIDEO) {
-        wadahTombolVideo.classList.remove("hidden");
-        btnToggleVideo.textContent = tampilkanSemuaVideo
-          ? "Ringkas Galeri Video"
-          : `Lihat Semua Video (${semuaVideoGaleri.length} Video)`;
+      const list = tampilkanSemuaVideo ? semuaVideoGaleri : semuaVideoGaleri.slice(0, 5);
+      if (semuaVideoGaleri.length > 5) {
+        tombolWadah.classList.remove("hidden");
+        document.getElementById("btn-toggle-video").textContent = tampilkanSemuaVideo ? "Ringkas Video" : `Lihat Semua Video (${semuaVideoGaleri.length})`;
       } else {
-        wadahTombolVideo.classList.add("hidden");
+        tombolWadah.classList.add("hidden");
       }
 
-      wadahGaleriVideo.innerHTML = daftarTampil.map((vid, idx) => `
-        <article onclick="bukaModalVideo(${idx})" class="group cursor-pointer border border-neutral-200 bg-white overflow-hidden">
-          <div class="relative aspect-video bg-neutral-900 overflow-hidden">
-            <img src="${vid.thumb}" onerror="this.src='sampul.jpg';" alt="${escapeHTML(vid.judul)}" class="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-300" loading="lazy">
-            <div class="absolute inset-0 bg-black/30 flex items-center justify-center group-hover:bg-black/15 transition">
-              <span class="w-11 h-11 rounded-full bg-[#D71920] text-white flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+      wadah.innerHTML = list.map((v, idx) => `
+        <article onclick="bukaModalVideo(${idx})" class="rounded-2xl bg-[#0E223D] border border-white/10 overflow-hidden cursor-pointer group">
+          <div class="relative aspect-video bg-black overflow-hidden">
+            <img src="${v.thumb}" onerror="this.src='sampul.jpg';" alt="${escapeHTML(v.judul)}" class="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-300" loading="lazy">
+            <div class="absolute inset-0 bg-black/30 flex items-center justify-center">
+              <span class="w-12 h-12 rounded-full bg-[#FFD100] text-[#081526] flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
                 <svg class="w-5 h-5 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
               </span>
             </div>
-            <span class="absolute top-2 left-2 px-2 py-0.5 bg-black/75 text-white text-[10px] font-bold uppercase">
-              ${vid.sumber === 'youtube' ? 'YouTube' : 'Video'}
+            <span class="absolute bottom-2.5 left-2.5 px-2 py-0.5 bg-[#FFD100] text-[#081526] text-[10px] font-black uppercase rounded-xs">
+              ${v.sumber === 'youtube' ? 'YOUTUBE' : 'VIDEO'}
             </span>
           </div>
-          <div class="p-3 space-y-1">
-            <span class="text-[10px] font-bold uppercase text-[#D71920] block">${escapeHTML(vid.tanggal)}</span>
-            <h3 class="text-xs sm:text-sm font-bold text-neutral-950 group-hover:text-[#D71920] transition line-clamp-2 leading-snug wrap-aman">
-              ${escapeHTML(vid.judul)}
-            </h3>
+          <div class="p-3.5 space-y-1">
+            <h3 class="text-sm font-bold text-white group-hover:text-[#FFD100] transition leading-snug wrap-aman">${escapeHTML(v.judul)}</h3>
+            <span class="text-[11px] text-slate-400 block">${escapeHTML(v.tanggal)}</span>
           </div>
         </article>
       `).join("");
     }
+    document.getElementById("btn-toggle-video").addEventListener("click", () => { tampilkanSemuaVideo = !tampilkanSemuaVideo; tampilkanGaleriVideo(); });
 
-    btnToggleVideo.addEventListener("click", () => {
-      tampilkanSemuaVideo = !tampilkanSemuaVideo;
-      tampilkanGaleriVideo();
-    });
-
-    // === MODAL JURNAL & TOMBOL SALIN LINK + SHARE WA LANGSUNG KE SITE_URL ===
+    // === MODAL PEMBACA JURNAL ===
     const modal = document.getElementById("modal-jurnal");
-    const tutupModal = document.getElementById("tutup-modal");
     const btnCopyLink = document.getElementById("modal-copy-link");
     const teksCopyLink = document.getElementById("teks-copy-link");
 
@@ -1155,43 +993,23 @@
       if (!urlJurnalAktif) return;
       try {
         await navigator.clipboard.writeText(urlJurnalAktif);
-        teksCopyLink.textContent = "Link Tersalin!";
-        btnCopyLink.classList.add("bg-neutral-950", "text-white");
-        setTimeout(() => {
-          teksCopyLink.textContent = "Salin Link";
-          btnCopyLink.classList.remove("bg-neutral-950", "text-white");
-        }, 2500);
-      } catch (err) {
-        const inputTemp = document.createElement("input");
-        inputTemp.value = urlJurnalAktif;
-        document.body.appendChild(inputTemp);
-        inputTemp.select();
-        document.execCommand("copy");
-        document.body.removeChild(inputTemp);
-        teksCopyLink.textContent = "Link Tersalin!";
-        setTimeout(() => { teksCopyLink.textContent = "Salin Link"; }, 2500);
-      }
+        teksCopyLink.textContent = "Tersalin!";
+        setTimeout(() => { teksCopyLink.textContent = "Salin Link"; }, 2200);
+      } catch (err) {}
     });
 
     function tampilkanMediaDiModal(mediaObj, idxAktif) {
       const wadahUtama = document.getElementById("modal-media-utama");
       if (!mediaObj) return;
-
       if (mediaObj.tipe === "video") {
         if (sedangDiputar) hentikanAudio();
         wadahUtama.innerHTML = `<div class="w-full aspect-video bg-black">${renderHtmlPemutarVideo(mediaObj)}</div>`;
       } else {
-        wadahUtama.innerHTML = `<img id="modal-foto" src="${escapeHTML(mediaObj.src)}" alt="" class="w-full max-h-72 sm:max-h-80 object-cover bg-neutral-100 transition-opacity duration-500">`;
+        wadahUtama.innerHTML = `<img src="${escapeHTML(mediaObj.src)}" alt="" class="w-full max-h-72 object-cover">`;
       }
-
       document.querySelectorAll(".thumb-modal-item").forEach((el, idx) => {
-        if (idx === idxAktif) {
-          el.classList.remove("border-neutral-300");
-          el.classList.add("border-[#D71920]");
-        } else {
-          el.classList.remove("border-[#D71920]");
-          el.classList.add("border-neutral-300");
-        }
+        el.classList.toggle("border-[#FFD100]", idx === idxAktif);
+        el.classList.toggle("border-white/20", idx !== idxAktif);
       });
     }
 
@@ -1199,27 +1017,22 @@
       const wadahKJ = document.getElementById("wadah-komentar-jurnal");
       const jumlahKJ = document.getElementById("jumlah-komentar-jurnal");
       const tagJurnal = `Jurnal: ${judulJurnal}`.toLowerCase();
+      const terkait = semuaKomentarGlobal.filter(k => (k.asal || "").toLowerCase().includes(tagJurnal));
+      jumlahKJ.textContent = terkait.length;
 
-      const komentarTerkait = semuaKomentarGlobal.filter(k =>
-        (k.asal || "").toLowerCase().includes(tagJurnal)
-      );
-
-      jumlahKJ.textContent = komentarTerkait.length;
-
-      if (komentarTerkait.length === 0) {
-        wadahKJ.innerHTML = `<p class="text-xs text-neutral-500 py-2">Belum ada komentar pada jurnal ini.</p>`;
+      if (terkait.length === 0) {
+        wadahKJ.innerHTML = `<p class="text-xs text-slate-400 py-1">Belum ada tanggapan pada jurnal ini.</p>`;
         return;
       }
-
-      wadahKJ.innerHTML = komentarTerkait.map(k => {
-        const asalBersih = k.asal.replace(/\s*\|\s*Jurnal:.*$/i, "").replace(/^Jurnal:.*$/i, "Pembaca Jurnal");
+      wadahKJ.innerHTML = terkait.map(k => {
+        const asalBersih = k.asal.replace(/\s*\|\s*Jurnal:.*$/i, "").replace(/^Jurnal:.*$/i, "Pembaca");
         return `
-          <div class="bg-white p-2.5 border border-neutral-200 text-xs space-y-1">
+          <div class="bg-[#0E223D] p-2.5 rounded-xl border border-white/10 text-xs space-y-1">
             <div class="flex items-center justify-between gap-2">
-              <span class="font-bold text-neutral-950">${escapeHTML(k.nama)} <span class="font-normal text-neutral-500">&bull; ${escapeHTML(asalBersih)}</span></span>
-              <span class="text-[10px] text-neutral-400 shrink-0">${escapeHTML(k.waktu)}</span>
+              <span class="font-bold text-white">${escapeHTML(k.nama)} <span class="font-normal text-slate-400">&bull; ${escapeHTML(asalBersih)}</span></span>
+              <span class="text-[10px] text-slate-400 shrink-0">${escapeHTML(k.waktu)}</span>
             </div>
-            <p class="text-neutral-700 leading-relaxed wrap-aman">${escapeHTML(k.pesan)}</p>
+            <p class="text-slate-200 leading-relaxed wrap-aman">${escapeHTML(k.pesan)}</p>
           </div>
         `;
       }).join("");
@@ -1228,7 +1041,6 @@
     function bukaJurnal(index) {
       const item = semuaBerita[index];
       if (!item) return;
-
       jurnalAktifDiModal = item;
       if (intervalSlideshowModal) clearInterval(intervalSlideshowModal);
 
@@ -1237,23 +1049,17 @@
       document.getElementById("modal-isi").textContent = item.ringkasan;
 
       const modalGaleri = document.getElementById("modal-galeri-thumb");
-      const daftarMedia = item.semuaMedia.length > 0
-        ? item.semuaMedia
-        : [{ tipe: "foto", src: item.sampulUtama }];
-
+      const daftarMedia = item.semuaMedia.length > 0 ? item.semuaMedia : [{ tipe: "foto", src: item.sampulUtama }];
       tampilkanMediaDiModal(daftarMedia[0], 0);
 
       if (daftarMedia.length > 1) {
         modalGaleri.classList.remove("hidden");
-        modalGaleri.innerHTML = daftarMedia.map((m, idx) => {
-          const thumbSrc = m.tipe === "video" ? m.thumb : m.src;
-          return `
-            <div onclick="pilihMediaModal(${index}, ${idx})" class="thumb-modal-item relative w-14 h-14 shrink-0 border-2 ${idx === 0 ? 'border-[#D71920]' : 'border-neutral-300'} cursor-pointer transition overflow-hidden bg-neutral-900">
-              <img src="${thumbSrc}" onerror="this.src='sampul.jpg';" class="w-full h-full object-cover">
-              ${m.tipe === "video" ? `<span class="absolute inset-0 bg-black/40 flex items-center justify-center text-white text-xs font-bold">&#9654;</span>` : ""}
-            </div>
-          `;
-        }).join("");
+        modalGaleri.innerHTML = daftarMedia.map((m, idx) => `
+          <div onclick="pilihMediaModal(${index}, ${idx})" class="thumb-modal-item relative w-14 h-14 shrink-0 rounded-lg border-2 ${idx === 0 ? 'border-[#FFD100]' : 'border-white/20'} cursor-pointer overflow-hidden bg-black">
+            <img src="${m.tipe === 'video' ? m.thumb : m.src}" onerror="this.src='sampul.jpg';" class="w-full h-full object-cover">
+            ${m.tipe === 'video' ? `<span class="absolute inset-0 bg-black/40 flex items-center justify-center text-[#FFD100] text-xs font-bold">&#9654;</span>` : ""}
+          </div>
+        `).join("");
 
         let idxModal = 0;
         window.pilihMediaModal = function(itemIdx, mediaIdx) {
@@ -1261,29 +1067,17 @@
           idxModal = mediaIdx;
           tampilkanMediaDiModal(semuaBerita[itemIdx].semuaMedia[idxModal], idxModal);
         };
-
-        // Slideshow otomatis hanya berjalan jika semua item adalah foto (tidak memutus video yang sedang diputar)
-        if (!item.punyaVideo) {
-          intervalSlideshowModal = setInterval(() => {
-            idxModal = (idxModal + 1) % daftarMedia.length;
-            tampilkanMediaDiModal(daftarMedia[idxModal], idxModal);
-          }, 3500);
-        }
       } else {
         modalGaleri.classList.add("hidden");
         modalGaleri.innerHTML = "";
       }
 
       urlJurnalAktif = `${SITE_URL}?jurnal=${index}`;
-      teksCopyLink.textContent = "Salin Link";
-      btnCopyLink.classList.remove("bg-neutral-950", "text-white");
-
-      const pesanWA = encodeURIComponent(`*${item.judul}*\n(${item.tanggal})\n\nBaca selengkapnya di Sabuk TBM Cipeundeuy:\n${urlJurnalAktif}`);
+      const pesanWA = encodeURIComponent(`*${item.judul}*\n(${item.tanggal})\n\nBaca di Sabuk TBM Cipeundeuy:\n${urlJurnalAktif}`);
       document.getElementById("modal-share-wa").href = `https://wa.me/?text=${pesanWA}`;
 
       renderKomentarKhususJurnal(item.judul);
       modal.classList.remove("hidden");
-      document.body.style.overflow = "hidden";
     }
 
     function sembunyikanModal() {
@@ -1291,282 +1085,194 @@
       document.getElementById("modal-media-utama").innerHTML = "";
       jurnalAktifDiModal = null;
       modal.classList.add("hidden");
-      document.body.style.overflow = "";
     }
-
-    tutupModal.addEventListener("click", sembunyikanModal);
+    document.getElementById("tutup-modal").addEventListener("click", sembunyikanModal);
     modal.addEventListener("click", (e) => { if (e.target === modal) sembunyikanModal(); });
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") {
-        sembunyikanModal();
-        tutupLightbox();
-        tutupModalVideo();
-      }
-    });
 
-    // === RENDER BERITA GAYA EDITORIAL ===
+    // === RENDER DAFTAR BERITA ===
     function tampilkanBerita(daftar) {
+      const wadah = document.getElementById("wadah-berita");
+      const tombolWadah = document.getElementById("wadah-tombol-jurnal");
+
       if (daftar.length === 0) {
-        wadahBerita.innerHTML = `<p class="text-center text-neutral-500 text-xs py-6">Belum ada jurnal kegiatan yang sesuai.</p>`;
-        wadahTombolJurnal.classList.add("hidden");
+        wadah.innerHTML = `<p class="text-center text-slate-400 text-xs py-4">Belum ada jurnal yang cocok.</p>`;
+        tombolWadah.classList.add("hidden");
         return;
       }
 
-      daftarHeadlineSplus.innerHTML = daftar.slice(0, 3).map(item => `
-        <div onclick="bukaJurnal(${item.id})" class="py-3 flex items-start gap-2.5 cursor-pointer group">
-          <span class="shrink-0 mt-0.5 w-5 h-5 bg-[#D71920] text-white text-[10px] font-black flex items-center justify-center rounded-xs">S+</span>
-          <span class="text-sm sm:text-base font-medium text-neutral-900 group-hover:text-[#D71920] transition leading-snug wrap-aman">
-            ${escapeHTML(item.judul)}
-          </span>
-        </div>
-      `).join("");
+      const sedangCari = inputCari.value.trim() !== "";
+      const list = (tampilkanSemuaJurnal || sedangCari) ? daftar : daftar.slice(0, 5);
 
-      const sedangMencari = inputCari.value.trim() !== "";
-      const daftarTampil = (tampilkanSemuaJurnal || sedangMencari)
-        ? daftar
-        : daftar.slice(0, BATAS_TAMPIL_JURNAL);
-
-      if (!sedangMencari && daftar.length > BATAS_TAMPIL_JURNAL) {
-        wadahTombolJurnal.classList.remove("hidden");
-        btnToggleJurnal.textContent = tampilkanSemuaJurnal
-          ? "Ringkas Daftar Jurnal"
-          : `Lihat Semua Jurnal (${daftar.length} Kegiatan) \u2192`;
+      if (!sedangCari && daftar.length > 5) {
+        tombolWadah.classList.remove("hidden");
+        document.getElementById("btn-toggle-jurnal").textContent = tampilkanSemuaJurnal ? "Ringkas Jurnal" : `Lihat Semua Jurnal (${daftar.length})`;
       } else {
-        wadahTombolJurnal.classList.add("hidden");
+        tombolWadah.classList.add("hidden");
       }
 
-      wadahBerita.innerHTML = daftarTampil.map((item) => `
-        <article onclick="bukaJurnal(${item.id})" class="py-4 flex items-start gap-3.5 sm:gap-4 cursor-pointer group">
-          <div class="relative w-24 h-24 sm:w-32 sm:h-24 shrink-0 bg-neutral-200 overflow-hidden">
+      wadah.innerHTML = list.map(item => `
+        <article onclick="bukaJurnal(${item.id})" class="p-3 rounded-2xl bg-[#0E223D] border border-white/10 flex items-center gap-3.5 cursor-pointer group hover:border-[#FFD100]/50 transition">
+          <div class="relative w-20 h-20 shrink-0 rounded-xl overflow-hidden bg-black">
             <img src="${item.sampulUtama}" onerror="this.src='sampul.jpg';" alt="${escapeHTML(item.judul)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy">
-            ${item.punyaVideo ? `<span class="absolute bottom-1 right-1 px-1.5 py-0.5 bg-[#D71920] text-white text-[9px] font-bold uppercase">&#9654; Video</span>` : ""}
+            <span class="absolute bottom-1 left-1 px-1.5 py-0.2 bg-[#FFD100] text-[#081526] text-[9px] font-black uppercase rounded-xs">
+              ${item.punyaVideo ? 'VIDEO' : 'NEWS'}
+            </span>
           </div>
           <div class="min-w-0 flex-1 space-y-1">
-            <div class="flex items-start gap-2">
-              <span class="shrink-0 mt-0.5 w-4 h-4 sm:w-5 sm:h-5 bg-[#D71920] text-white text-[9px] sm:text-[10px] font-black flex items-center justify-center rounded-xs">S+</span>
-              <h3 class="text-sm sm:text-base font-bold text-neutral-950 group-hover:text-[#D71920] transition leading-snug wrap-aman">
-                ${escapeHTML(item.judul)}
-              </h3>
-            </div>
-            <p class="text-xs text-neutral-600 line-clamp-2 leading-relaxed wrap-aman">${escapeHTML(item.ringkasan)}</p>
-            <span class="text-[11px] font-medium text-neutral-400 block pt-0.5">${escapeHTML(item.tanggal)}</span>
-          </div>
-        </article>
-      `).join("");
-
-      wadahTrending.innerHTML = daftar.slice(0, 4).map((item) => `
-        <article onclick="bukaJurnal(${item.id})" class="py-3.5 flex items-start gap-3.5 cursor-pointer group">
-          <div class="w-20 h-16 sm:w-24 sm:h-20 shrink-0 bg-neutral-200 overflow-hidden">
-            <img src="${item.sampulUtama}" onerror="this.src='sampul.jpg';" alt="${escapeHTML(item.judul)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy">
-          </div>
-          <div class="min-w-0 flex-1">
-            <h3 class="text-sm sm:text-base font-semibold text-neutral-950 group-hover:text-[#D71920] transition leading-snug wrap-aman">
+            <h3 class="text-xs sm:text-sm font-bold text-white group-hover:text-[#FFD100] transition line-clamp-2 leading-snug wrap-aman">
               ${escapeHTML(item.judul)}
             </h3>
-            <span class="text-[11px] text-neutral-400 mt-1 block">${escapeHTML(item.tanggal)}</span>
+            <span class="text-[11px] text-slate-400 block">${escapeHTML(item.tanggal)}</span>
           </div>
         </article>
       `).join("");
     }
 
-    btnToggleJurnal.addEventListener("click", () => {
-      tampilkanSemuaJurnal = !tampilkanSemuaJurnal;
-      tampilkanBerita(semuaBerita);
-    });
-
+    document.getElementById("btn-toggle-jurnal").addEventListener("click", () => { tampilkanSemuaJurnal = !tampilkanSemuaJurnal; tampilkanBerita(semuaBerita); });
     inputCari.addEventListener("input", (e) => {
       const kata = e.target.value.toLowerCase();
-      const hasil = semuaBerita.filter(b =>
-        b.judul.toLowerCase().includes(kata) ||
-        b.ringkasan.toLowerCase().includes(kata) ||
-        b.tanggal.toLowerCase().includes(kata)
-      );
-      tampilkanBerita(hasil);
+      tampilkanBerita(semuaBerita.filter(b => b.judul.toLowerCase().includes(kata) || b.ringkasan.toLowerCase().includes(kata)));
     });
 
     async function muatBeritaDanGaleri() {
-      let fotoKhususGaleri = [];
-      let videoKhususGaleri = [];
+      let fotoKhusus = [], videoKhusus = [];
 
-      // 1. Ambil foto khusus dari tab 'galeri_foto' (jika tab dibuat)
       try {
-        const resGaleri = await fetch(SHEET_GALERI_URL);
-        if (resGaleri.ok) {
-          const csvGaleri = await resGaleri.text();
-          if (!csvGaleri.trim().startsWith("<!DOCTYPE") && !csvGaleri.trim().startsWith("<html")) {
-            const dataG = parseCSV(csvGaleri);
-            const headerCek = (dataG[0] && dataG[0][2]) ? dataG[0][2].toLowerCase() : "";
-            if (headerCek.includes("link") || headerCek.includes("foto")) {
-              dataG.slice(1).reverse().forEach(row => {
-                const tanggal = row[0] || "Dokumentasi TBM";
-                const judul = row[1] || "Kegiatan Sabuk TBM Cipeundeuy";
-                const parsed = parseMediaCampuran(row[2]);
-                parsed.fotos.forEach(src => {
-                  if (!src.includes("unsplash.com")) {
-                    fotoKhususGaleri.push({ src, judul, tanggal });
-                  }
-                });
+        const resG = await fetch(SHEET_GALERI_URL);
+        if (resG.ok) {
+          const csvG = await resG.text();
+          if (!csvG.trim().startsWith("<!DOCTYPE") && !csvG.trim().startsWith("<html")) {
+            const dataG = parseCSV(csvG);
+            if (((dataG[0] && dataG[0][2]) || "").toLowerCase().includes("link")) {
+              dataG.slice(1).reverse().forEach(r => {
+                parseMediaCampuran(r[2]).fotos.forEach(src => fotoKhusus.push({ src, judul: r[1] || "Dokumentasi TBM", tanggal: r[0] || "Dokumentasi" }));
               });
             }
           }
         }
       } catch (e) {}
 
-      // 2. Ambil video khusus dari tab 'galeri_video' (jika tab dibuat)
       try {
-        const resVideo = await fetch(SHEET_VIDEO_URL);
-        if (resVideo.ok) {
-          const csvVideo = await resVideo.text();
-          if (!csvVideo.trim().startsWith("<!DOCTYPE") && !csvVideo.trim().startsWith("<html")) {
-            const dataV = parseCSV(csvVideo);
-            const headerCekV = (dataV[0] && dataV[0][2]) ? dataV[0][2].toLowerCase() : "";
-            if (headerCekV.includes("link") || headerCekV.includes("video")) {
-              dataV.slice(1).reverse().forEach(row => {
-                const tanggal = row[0] || "Video Kegiatan";
-                const judul = row[1] || "Dokumentasi Video Sabuk TBM";
-                const parsed = parseMediaCampuran(row[2]);
-                parsed.videos.forEach(v => {
-                  videoKhususGaleri.push({ ...v, judul, tanggal });
-                });
+        const resV = await fetch(SHEET_VIDEO_URL);
+        if (resV.ok) {
+          const csvV = await resV.text();
+          if (!csvV.trim().startsWith("<!DOCTYPE") && !csvV.trim().startsWith("<html")) {
+            const dataV = parseCSV(csvV);
+            if (((dataV[0] && dataV[0][2]) || "").toLowerCase().includes("link")) {
+              dataV.slice(1).reverse().forEach(r => {
+                parseMediaCampuran(r[2]).videos.forEach(v => videoKhusus.push({ ...v, judul: r[1] || "Video TBM", tanggal: r[0] || "Video" }));
               });
             }
           }
         }
       } catch (e) {}
 
-      // 3. Ambil jurnal dari tab 'update_jurnal' lalu pisahkan otomatis foto vs video
       try {
-        const response = await fetch(SHEET_JURNAL_URL);
-        if (!response.ok) throw new Error("Gagal mengakses sheet");
-        const csvText = await response.text();
-        const data = parseCSV(csvText);
-
-        const judulContohBawaan = [
-          "lapak baca keliling di lapangan desa",
-          "program bookpacker menyapa anak pelosok",
-          "donasi buku cerita anak & pengetahuan"
-        ];
+        const res = await fetch(SHEET_JURNAL_URL);
+        if (!res.ok) throw new Error("Gagal");
+        const data = parseCSV(await res.text());
+        const contoh = ["lapak baca keliling di lapangan desa", "program bookpacker menyapa anak pelosok", "donasi buku cerita anak & pengetahuan"];
 
         semuaBerita = data.slice(1)
-          .filter(row => {
-            const judul = (row[1] || "").trim();
-            if (!judul) return false;
-            return !judulContohBawaan.includes(judul.toLowerCase());
-          })
+          .filter(r => (r[1] || "").trim() && !contoh.includes((r[1] || "").trim().toLowerCase()))
           .reverse()
-          .map((row, idx) => {
-            const mediaParsed = parseMediaCampuran(row[3]);
+          .map((r, idx) => {
+            const m = parseMediaCampuran(r[3]);
             return {
               id: idx,
-              tanggal: row[0] || "Kegiatan TBM",
-              judul: row[1] || "",
-              ringkasan: row[2] || "",
-              semuaMedia: mediaParsed.semuaMedia,
-              fotos: mediaParsed.fotos,
-              videos: mediaParsed.videos,
-              sampulUtama: mediaParsed.sampulUtama,
-              punyaVideo: mediaParsed.punyaVideo
+              tanggal: r[0] || "Kegiatan TBM",
+              judul: r[1] || "",
+              ringkasan: r[2] || "",
+              semuaMedia: m.semuaMedia,
+              fotos: m.fotos,
+              videos: m.videos,
+              sampulUtama: m.sampulUtama,
+              punyaVideo: m.punyaVideo
             };
           });
 
-        badgeTotalJurnal.textContent = `${semuaBerita.length} Jurnal`;
+        document.getElementById("badge-total-jurnal").textContent = `${semuaBerita.length} Jurnal`;
 
-        // Pisahkan Foto -> masuk ke Galeri Foto; Video -> masuk ke Galeri Video
-        const fotoDariJurnal = [];
-        const videoDariJurnal = [];
+        // Isi Hero Slider dari 4 jurnal terbaru
+        if (semuaBerita.length > 0) {
+          daftarHero = semuaBerita.slice(0, 4);
+          perbaruiTampilanHero(0);
+          if (daftarHero.length > 1) {
+            intervalHero = setInterval(() => {
+              perbaruiTampilanHero((indeksHeroAktif + 1) % daftarHero.length);
+            }, 5000);
+          }
+        }
 
+        const fotoJurnal = [], videoJurnal = [];
         semuaBerita.forEach(item => {
-          item.fotos.forEach(src => {
-            if (!src.includes("unsplash.com")) {
-              fotoDariJurnal.push({
-                src,
-                judul: item.judul,
-                tanggal: item.tanggal
-              });
-            }
-          });
-          item.videos.forEach(v => {
-            videoDariJurnal.push({
-              ...v,
-              judul: item.judul,
-              tanggal: item.tanggal
-            });
-          });
+          item.fotos.forEach(src => fotoJurnal.push({ src, judul: item.judul, tanggal: item.tanggal }));
+          item.videos.forEach(v => videoJurnal.push({ ...v, judul: item.judul, tanggal: item.tanggal }));
         });
 
-        semuaFotoGaleri = [...fotoKhususGaleri, ...fotoDariJurnal];
-        semuaVideoGaleri = [...videoKhususGaleri, ...videoDariJurnal];
-
+        semuaFotoGaleri = [...fotoKhusus, ...fotoJurnal];
+        semuaVideoGaleri = [...videoKhusus, ...videoJurnal];
         tampilkanGaleriFoto();
         tampilkanGaleriVideo();
-
-        if (semuaBerita.length === 0) {
-          wadahBerita.innerHTML = `<p class="text-center text-neutral-500 text-xs py-6">Belum ada jurnal kegiatan di Google Sheets.</p>`;
-          return;
-        }
         tampilkanBerita(semuaBerita);
 
-        const params = new URLSearchParams(window.location.search);
-        const idxJurnal = params.get("jurnal");
-        if (idxJurnal !== null && semuaBerita[Number(idxJurnal)]) {
-          bukaJurnal(Number(idxJurnal));
-        }
+        const idxParam = new URLSearchParams(window.location.search).get("jurnal");
+        if (idxParam !== null && semuaBerita[Number(idxParam)]) bukaJurnal(Number(idxParam));
       } catch (err) {
-        semuaFotoGaleri = fotoKhususGaleri;
-        semuaVideoGaleri = videoKhususGaleri;
+        semuaFotoGaleri = fotoKhusus;
+        semuaVideoGaleri = videoKhusus;
         tampilkanGaleriFoto();
         tampilkanGaleriVideo();
-        wadahBerita.innerHTML = `<p class="text-center text-neutral-600 text-xs py-6">Pastikan Google Sheets disetel publik (Viewer) dengan tab <strong>update_jurnal</strong>.</p>`;
       }
     }
 
-    // === RENDER KATALOG BUKU GAYA EDITORIAL ===
+    // === 5. KATALOG BUKU (MENDUKUNG KOLOM E: LINK AFILIASI OPSIONAL) ===
     function tampilkanBuku(daftar) {
+      const wadah = document.getElementById("wadah-buku");
+      const tombolWadah = document.getElementById("wadah-tombol-buku");
+
       if (daftar.length === 0) {
-        wadahBuku.innerHTML = `<p class="text-center text-neutral-500 text-xs py-6">Tidak ada buku yang cocok dengan pencarian.</p>`;
-        wadahTombolBuku.classList.add("hidden");
+        wadah.innerHTML = `<p class="text-center text-slate-400 text-xs py-6">Tidak ada buku yang cocok.</p>`;
+        tombolWadah.classList.add("hidden");
         return;
       }
 
-      const sedangFilter = inputCariBuku.value.trim() !== "" || filterKategoriBuku.value !== "SEMUA";
-      const daftarTampil = (tampilkanSemuaBuku || sedangFilter)
-        ? daftar
-        : daftar.slice(0, BATAS_TAMPIL_BUKU);
+      const sedangFilter = document.getElementById("input-cari-buku").value.trim() !== "" || document.getElementById("filter-kategori-buku").value !== "SEMUA";
+      const list = (tampilkanSemuaBuku || sedangFilter) ? daftar : daftar.slice(0, 6);
 
-      if (!sedangFilter && daftar.length > BATAS_TAMPIL_BUKU) {
-        wadahTombolBuku.classList.remove("hidden");
-        btnToggleBuku.textContent = tampilkanSemuaBuku
-          ? "Ringkas Katalog"
-          : `Lihat Semua Koleksi (${daftar.length} Buku)`;
+      if (!sedangFilter && daftar.length > 6) {
+        tombolWadah.classList.remove("hidden");
+        document.getElementById("btn-toggle-buku").textContent = tampilkanSemuaBuku ? "Ringkas Katalog" : `Lihat Semua Koleksi (${daftar.length} Judul)`;
       } else {
-        wadahTombolBuku.classList.add("hidden");
+        tombolWadah.classList.add("hidden");
       }
 
-      wadahBuku.innerHTML = daftarTampil.map((buku, idx) => {
-        const statusLower = buku.status.toLowerCase();
-        const dipinjam = statusLower.includes("pinjam") || statusLower.includes("kosong") || statusLower.includes("habis");
-        const pesanPinjam = encodeURIComponent(`Halo Sabuk TBM Cipeundeuy, saya ingin meminjam buku:\n*Judul:* ${buku.judul}\n*Penulis:* ${buku.penulis}`);
-        const nomorUrut = String(idx + 1).padStart(2, "0");
+      wadah.innerHTML = list.map(b => {
+        const st = b.status.toLowerCase();
+        const dipinjam = st.includes("pinjam") || st.includes("kosong") || st.includes("habis");
+        const pesanPinjam = encodeURIComponent(`Halo Sabuk TBM Cipeundeuy, saya ingin meminjam buku:\n*Judul:* ${b.judul}\n*Penulis:* ${b.penulis}`);
+        const adaAfiliasi = b.linkAfiliasi && b.linkAfiliasi.startsWith("http");
 
         return `
-          <div class="py-3.5 flex items-center justify-between gap-3">
-            <div class="flex items-start gap-3 min-w-0">
-              <span class="w-7 h-7 bg-neutral-900 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${nomorUrut}</span>
-              <div class="min-w-0">
-                <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
-                  <span class="text-[10px] font-bold uppercase text-[#D71920]">${escapeHTML(buku.kategori)}</span>
-                  <span class="text-[10px] text-neutral-400">&bull;</span>
-                  <span class="text-[10px] font-semibold ${!dipinjam ? 'text-emerald-700' : 'text-neutral-500'}">${escapeHTML(buku.status)}</span>
-                </div>
-                <h3 class="text-sm sm:text-base font-bold text-neutral-950 leading-snug wrap-aman">${escapeHTML(buku.judul)}</h3>
-                <p class="text-xs text-neutral-500 wrap-aman">Karya: ${escapeHTML(buku.penulis)}</p>
+          <div class="p-3.5 rounded-2xl bg-[#0E223D] border border-white/10 flex items-center justify-between gap-3">
+            <div class="min-w-0 flex-1 space-y-0.5">
+              <div class="flex items-center gap-1.5">
+                <span class="text-[10px] font-extrabold uppercase text-[#FFD100]">${escapeHTML(b.kategori)}</span>
+                <span class="text-[10px] text-slate-500">&bull;</span>
+                <span class="text-[10px] font-semibold ${!dipinjam ? 'text-emerald-400' : 'text-slate-400'}">${escapeHTML(b.status)}</span>
               </div>
+              <h3 class="text-xs sm:text-sm font-bold text-white leading-snug wrap-aman">${escapeHTML(b.judul)}</h3>
+              <p class="text-[11px] text-slate-400 wrap-aman">Karya: ${escapeHTML(b.penulis)}</p>
             </div>
 
-            <div class="shrink-0">
+            <div class="flex flex-col sm:flex-row items-end sm:items-center gap-1.5 shrink-0">
               ${!dipinjam
-                ? `<a href="https://wa.me/6285223388665?text=${pesanPinjam}" target="_blank" rel="noopener noreferrer" class="inline-block px-3 py-1.5 bg-[#D71920] hover:bg-[#b5141a] text-white text-xs font-bold transition">Pinjam &rarr;</a>`
-                : `<span class="inline-block px-2.5 py-1.5 bg-neutral-100 text-[11px] font-semibold text-neutral-400">Dipinjam</span>`
+                ? `<a href="https://wa.me/6285223388665?text=${pesanPinjam}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-[#FFD100] text-[#081526] text-[11px] font-extrabold">Pinjam</a>`
+                : `<span class="px-2.5 py-1.5 rounded-lg bg-white/5 text-[10px] text-slate-400 font-semibold">Dipinjam</span>`
+              }
+              ${adaAfiliasi
+                ? `<a href="${escapeHTML(b.linkAfiliasi)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-[10px] font-bold">Beli &rarr;</a>`
+                : ""
               }
             </div>
           </div>
@@ -1574,94 +1280,58 @@
       }).join("");
     }
 
-    btnToggleBuku.addEventListener("click", () => {
-      tampilkanSemuaBuku = !tampilkanSemuaBuku;
-      filterBuku();
-    });
-
+    document.getElementById("btn-toggle-buku").addEventListener("click", () => { tampilkanSemuaBuku = !tampilkanSemuaBuku; filterBuku(); });
     function filterBuku() {
-      const kata = inputCariBuku.value.toLowerCase();
-      const kat = filterKategoriBuku.value;
-      const hasil = semuaBuku.filter(b => {
-        const cocokKata = b.judul.toLowerCase().includes(kata) || b.penulis.toLowerCase().includes(kata);
-        const cocokKat = kat === "SEMUA" || b.kategori === kat;
-        return cocokKata && cocokKat;
-      });
-      tampilkanBuku(hasil);
+      const kata = document.getElementById("input-cari-buku").value.toLowerCase();
+      const kat = document.getElementById("filter-kategori-buku").value;
+      tampilkanBuku(semuaBuku.filter(b =>
+        (b.judul.toLowerCase().includes(kata) || b.penulis.toLowerCase().includes(kata)) &&
+        (kat === "SEMUA" || b.kategori === kat)
+      ));
     }
-
-    inputCariBuku.addEventListener("input", filterBuku);
-    filterKategoriBuku.addEventListener("change", filterBuku);
+    document.getElementById("input-cari-buku").addEventListener("input", filterBuku);
+    document.getElementById("filter-kategori-buku").addEventListener("change", filterBuku);
 
     async function muatBuku() {
       try {
-        const response = await fetch(SHEET_BUKU_URL);
-        if (!response.ok) throw new Error("Gagal mengakses tab koleksi_buku");
-        const csvText = await response.text();
-        const data = parseCSV(csvText);
-
-        semuaBuku = data.slice(1).map(row => ({
-          judul: row[0] || "",
-          penulis: row[1] || "-",
-          kategori: row[2] || "Umum",
-          status: row[3] || "Tersedia"
+        const res = await fetch(SHEET_BUKU_URL);
+        if (!res.ok) throw new Error("Gagal");
+        const data = parseCSV(await res.text());
+        semuaBuku = data.slice(1).map(r => ({
+          judul: r[0] || "",
+          penulis: r[1] || "-",
+          kategori: r[2] || "Umum",
+          status: r[3] || "Tersedia",
+          linkAfiliasi: (r[4] || "").trim()
         })).filter(b => b.judul !== "");
 
-        badgeTotalBuku.textContent = `${semuaBuku.length} Judul`;
-
-        if (semuaBuku.length === 0) {
-          wadahBuku.innerHTML = `<p class="text-center text-neutral-500 text-xs py-6">Belum ada data buku di tab <strong>koleksi_buku</strong>.</p>`;
-          return;
-        }
-
-        const kategoriUnik = [...new Set(semuaBuku.map(b => b.kategori))];
-        kategoriUnik.forEach(k => {
+        document.getElementById("badge-total-buku").textContent = `${semuaBuku.length} Judul`;
+        const sel = document.getElementById("filter-kategori-buku");
+        [...new Set(semuaBuku.map(b => b.kategori))].forEach(k => {
           const opt = document.createElement("option");
-          opt.value = k;
-          opt.textContent = k;
-          filterKategoriBuku.appendChild(opt);
+          opt.value = k; opt.textContent = k; sel.appendChild(opt);
         });
-
         tampilkanBuku(semuaBuku);
-      } catch (e) {
-        wadahBuku.innerHTML = `<p class="text-center text-neutral-600 text-xs py-6">Gagal memuat data dari tab <strong>koleksi_buku</strong>.</p>`;
-      }
+      } catch (e) {}
     }
 
-    // === 5. JEJAK SAPA & KOMENTAR ===
-    const wadahKomentar = document.getElementById("wadah-komentar");
-    const jumlahKomentarEl = document.getElementById("jumlah-komentar");
-    const formKomentar = document.getElementById("form-komentar");
-    const statusKomentar = document.getElementById("status-komentar");
-    const btnKirimKomentar = document.getElementById("btn-kirim-komentar");
-
+    // === 6. JEJAK SAPA & KOMENTAR ===
     function renderDaftarKomentarUtama(list) {
-      jumlahKomentarEl.textContent = list.length;
+      document.getElementById("jumlah-komentar").textContent = list.length;
+      const wadah = document.getElementById("wadah-komentar");
       if (list.length === 0) {
-        wadahKomentar.innerHTML = `<div class="p-3 bg-white border border-neutral-200 text-xs text-neutral-500 text-center">Belum ada jejak pengunjung.</div>`;
+        wadah.innerHTML = `<div class="p-3 rounded-xl bg-[#081526] text-xs text-slate-400 text-center">Belum ada jejak pengunjung.</div>`;
         return;
       }
-
-      wadahKomentar.innerHTML = list.map(k => {
-        const inisial = (k.nama || "P").trim().charAt(0).toUpperCase();
-        return `
-          <div class="p-2.5 bg-white border border-neutral-200 flex gap-2.5 items-start min-w-0">
-            <div class="w-6 h-6 bg-[#D71920] text-white font-bold text-xs flex items-center justify-center shrink-0">
-              ${escapeHTML(inisial)}
-            </div>
-            <div class="min-w-0 flex-1">
-              <div class="flex items-center justify-between gap-2">
-                <p class="font-bold text-xs text-neutral-950 truncate">
-                  ${escapeHTML(k.nama)}
-                  <span class="font-normal text-[11px] text-neutral-500">&bull; ${escapeHTML(k.asal || "Pengunjung")}</span>
-                </p>
-                <span class="text-[10px] text-neutral-400 shrink-0">${escapeHTML(k.waktu)}</span>
-              </div>
-              <p class="text-xs text-neutral-700 leading-relaxed mt-0.5 wrap-aman">${escapeHTML(k.pesan)}</p>
-            </div>
+      wadah.innerHTML = list.map(k => `
+        <div class="p-2.5 rounded-xl bg-[#081526] border border-white/10 space-y-1">
+          <div class="flex items-center justify-between gap-2">
+            <p class="font-bold text-xs text-white truncate">${escapeHTML(k.nama)} <span class="font-normal text-[11px] text-slate-400">&bull; ${escapeHTML(k.asal || "Pengunjung")}</span></p>
+            <span class="text-[10px] text-slate-500 shrink-0">${escapeHTML(k.waktu)}</span>
           </div>
-        `;
-      }).join("");
+          <p class="text-xs text-slate-300 leading-relaxed wrap-aman">${escapeHTML(k.pesan)}</p>
+        </div>
+      `).join("");
     }
 
     async function simpanDanKirimKomentar(komentarBaru) {
@@ -1669,17 +1339,13 @@
       const lokal = JSON.parse(localStorage.getItem("jejak_komentar_tbm") || "[]");
       lokal.unshift(komentarBaru);
       localStorage.setItem("jejak_komentar_tbm", JSON.stringify(lokal));
-
       renderDaftarKomentarUtama(semuaKomentarGlobal);
-      if (jurnalAktifDiModal) {
-        renderKomentarKhususJurnal(jurnalAktifDiModal.judul);
-      }
+      if (jurnalAktifDiModal) renderKomentarKhususJurnal(jurnalAktifDiModal.judul);
 
       if (APPS_SCRIPT_URL && APPS_SCRIPT_URL.startsWith("http")) {
         try {
           await fetch(APPS_SCRIPT_URL, {
-            method: "POST",
-            mode: "no-cors",
+            method: "POST", mode: "no-cors",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(komentarBaru)
           });
@@ -1690,84 +1356,59 @@
     async function muatKomentar() {
       let dariSheets = [];
       try {
-        const response = await fetch(SHEET_KOMENTAR_URL);
-        if (response.ok) {
-          const csvText = await response.text();
-          if (!csvText.trim().startsWith("<!DOCTYPE") && !csvText.trim().startsWith("<html")) {
-            const data = parseCSV(csvText);
-            const headerPertama = (data[0] && data[0][0]) ? data[0][0].toLowerCase() : "";
-            if (headerPertama.includes("waktu")) {
-              dariSheets = data.slice(1).reverse().map(row => ({
-                waktu: row[0] || "Baru saja",
-                nama: row[1] || "Pengunjung",
-                asal: row[2] || "Pengunjung",
-                pesan: row[3] || ""
+        const res = await fetch(SHEET_KOMENTAR_URL);
+        if (res.ok) {
+          const csv = await res.text();
+          if (!csv.trim().startsWith("<!DOCTYPE") && !csv.trim().startsWith("<html")) {
+            const data = parseCSV(csv);
+            if (((data[0] && data[0][0]) || "").toLowerCase().includes("waktu")) {
+              dariSheets = data.slice(1).reverse().map(r => ({
+                waktu: r[0] || "Baru saja", nama: r[1] || "Pengunjung", asal: r[2] || "Pengunjung", pesan: r[3] || ""
               })).filter(k => k.pesan !== "");
             }
           }
         }
       } catch (e) {}
-
       const lokal = JSON.parse(localStorage.getItem("jejak_komentar_tbm") || "[]");
       semuaKomentarGlobal = dariSheets.length > 0 ? dariSheets : lokal;
       renderDaftarKomentarUtama(semuaKomentarGlobal);
     }
 
-    formKomentar.addEventListener("submit", async (e) => {
+    document.getElementById("form-komentar").addEventListener("submit", async (e) => {
       e.preventDefault();
       const nama = document.getElementById("komentar-nama").value.trim();
       const asal = document.getElementById("komentar-asal").value.trim() || "Pengunjung";
       const pesan = document.getElementById("komentar-pesan").value.trim();
       if (!nama || !pesan) return;
 
-      btnKirimKomentar.disabled = true;
-      btnKirimKomentar.textContent = "...";
-
+      const btn = document.getElementById("btn-kirim-komentar");
+      btn.disabled = true; btn.textContent = "...";
       const sekarang = new Date().toLocaleDateString("id-ID", { day: "2-digit", month: "2-digit", year: "numeric" });
       await simpanDanKirimKomentar({ waktu: sekarang, nama, asal, pesan });
-
-      formKomentar.reset();
-      btnKirimKomentar.disabled = false;
-      btnKirimKomentar.textContent = "Kirim";
-
-      statusKomentar.textContent = "Terima kasih! Jejak sapamu sudah tercatat.";
-      statusKomentar.classList.remove("hidden");
-      setTimeout(() => statusKomentar.classList.add("hidden"), 3500);
+      e.target.reset();
+      btn.disabled = false; btn.textContent = "Kirim";
+      const st = document.getElementById("status-komentar");
+      st.textContent = "Jejak sapamu sudah tercatat!"; st.classList.remove("hidden");
+      setTimeout(() => st.classList.add("hidden"), 3000);
     });
 
-    const formKomentarJurnal = document.getElementById("form-komentar-jurnal");
-    const statusKJ = document.getElementById("status-kj");
-    const btnKirimKJ = document.getElementById("btn-kirim-kj");
-
-    formKomentarJurnal.addEventListener("submit", async (e) => {
+    document.getElementById("form-komentar-jurnal").addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!jurnalAktifDiModal) return;
-
       const nama = document.getElementById("kj-nama").value.trim();
       const asalInput = document.getElementById("kj-asal").value.trim() || "Pembaca";
       const pesan = document.getElementById("kj-pesan").value.trim();
       if (!nama || !pesan) return;
 
-      btnKirimKJ.disabled = true;
-      btnKirimKJ.textContent = "...";
-
+      const btn = document.getElementById("btn-kirim-kj");
+      btn.disabled = true; btn.textContent = "...";
       const sekarang = new Date().toLocaleDateString("id-ID", { day: "2-digit", month: "2-digit", year: "numeric" });
-      const asalDenganTagJurnal = `${asalInput} | Jurnal: ${jurnalAktifDiModal.judul}`;
-
-      await simpanDanKirimKomentar({
-        waktu: sekarang,
-        nama,
-        asal: asalDenganTagJurnal,
-        pesan
-      });
-
-      formKomentarJurnal.reset();
-      btnKirimKJ.disabled = false;
-      btnKirimKJ.textContent = "Kirim";
-
-      statusKJ.textContent = "Komentar pada jurnal ini berhasil dikirim!";
-      statusKJ.classList.remove("hidden");
-      setTimeout(() => statusKJ.classList.add("hidden"), 3500);
+      await simpanDanKirimKomentar({ waktu: sekarang, nama, asal: `${asalInput} | Jurnal: ${jurnalAktifDiModal.judul}`, pesan });
+      e.target.reset();
+      btn.disabled = false; btn.textContent = "Kirim";
+      const st = document.getElementById("status-kj");
+      st.textContent = "Tanggapan terkirim!"; st.classList.remove("hidden");
+      setTimeout(() => st.classList.add("hidden"), 3000);
     });
 
     muatBeritaDanGaleri();
