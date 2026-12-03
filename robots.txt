@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://asrosadie009-creator.github.io/sabuktbmcipeundeuy/sitemap.xml
