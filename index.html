@@ -10,8 +10,8 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Sabuk TBM Cipeundeuy - Gerakan Literasi Garut Selatan">
   <meta property="og:description" content="Menjemput minat baca hingga ke pelosok desa sejak 7 November 2018. Cek katalog buku gratis, jurnal kegiatan, dan informasi donasi buku.">
-  <meta property="og:image" content="https://sabuktbmcipeundeuy.github.io/logo.jpeg">
-  <meta property="og:url" content="https://sabuktbmcipeundeuy.github.io/">
+  <meta property="og:image" content="https://sabuk-tbm-cipeundeuy.github.io/logo.jpeg">
+  <meta property="og:url" content="https://sabuk-tbm-cipeundeuy.github.io/">
 
   <!-- Schema Markup Data Terstruktur Google (Library / Organisasi Lokal) -->
   <script type="application/ld+json">
@@ -20,9 +20,9 @@
     "@type": "Library",
     "name": "Sabuk TBM Cipeundeuy",
     "alternateName": "Taman Baca Masyarakat Sabuk TBM Cipeundeuy",
-    "url": "https://sabuktbmcipeundeuy.github.io/",
-    "logo": "https://sabuktbmcipeundeuy.github.io/logo.jpeg",
-    "image": "https://sabuktbmcipeundeuy.github.io/sampul.jpg",
+    "url": "https://sabuk-tbm-cipeundeuy.github.io/",
+    "logo": "https://sabuk-tbm-cipeundeuy.github.io/logo.jpeg",
+    "image": "https://sabuk-tbm-cipeundeuy.github.io/sampul.jpg",
     "description": "Taman Baca Masyarakat di Kampung Cipeundeuy, Desa Wangunjaya, Bungbulang, Garut yang berdiri sejak 7 November 2018. Menyediakan layanan baca gratis, lapak baca keliling, dan Program Bookpacker.",
     "foundingDate": "2018-11-07",
     "founder": {
@@ -766,7 +766,7 @@
     });
 
     // === 4. KONEKSI GOOGLE SHEETS & APPS SCRIPT ===
-    const SITE_URL = "https://sabuktbmcipeundeuy.github.io/";
+    const SITE_URL = "https://sabuk-tbm-cipeundeuy.github.io/";
     const SHEET_ID = "1cVrh7cSRcEnb2qWhd9dcPxNBu0zmO_l5ZC8uhKQMLkY";
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwBByqV2X0kPbETIRgZd1XPbg_fZaYxsnwwNIbSq7XPvFSpCbFpshDCAVxY72sKqzNt/exec";
 
@@ -1453,7 +1453,7 @@
       btnKirimKomentar.textContent = "...";
 
       const sekarang = new Date().toLocaleDateString("id-ID", { day: "2-digit", month: "2-digit", year: "numeric" });
-      await simpanDanKomentar({ waktu: sekarang, nama, asal, pesan });
+      await simpanDanKirimKomentar({ waktu: sekarang, nama, asal, pesan });
 
       formKomentar.reset();
       btnKirimKomentar.disabled = false;
@@ -1483,7 +1483,7 @@
       const sekarang = new Date().toLocaleDateString("id-ID", { day: "2-digit", month: "2-digit", year: "numeric" });
       const asalDenganTagJurnal = `${asalInput} | Jurnal: ${jurnalAktifDiModal.judul}`;
 
-      await simpanDanKomentar({
+      await simpanDanKirimKomentar({
         waktu: sekarang,
         nama,
         asal: asalDenganTagJurnal,
