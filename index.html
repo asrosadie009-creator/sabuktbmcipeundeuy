@@ -166,8 +166,9 @@
           <span>Katalog Buku</span>
           <span class="px-2 py-0.5 rounded-full bg-[#D71920] text-white text-[10px] font-bold">Gratis</span>
         </a>
-        <a href="#sabuk-plus" class="text-neutral-600 hover:text-[#D71920] transition">Sabuk Plus</a>
+        <a href="#gerakan-literasi" class="text-neutral-600 hover:text-[#D71920] transition">Gerakan Literasi</a>
         <a href="#berita" class="text-neutral-600 hover:text-[#D71920] transition">Jurnal Kegiatan</a>
+        <a href="#galeri-foto" class="text-neutral-600 hover:text-[#D71920] transition">Galeri Foto</a>
         <a href="#trending" class="text-neutral-600 hover:text-[#D71920] transition">Sorotan</a>
         <a href="#buku-tamu" class="text-neutral-600 hover:text-[#D71920] transition">Jejak Sapa</a>
         <a href="#lokasi" class="text-neutral-600 hover:text-[#D71920] transition">Jadwal & Lokasi</a>
@@ -238,13 +239,13 @@
     </div>
   </section>
 
-  <!-- SECTION 3: BLOK HITAM KONTRAS "DARI SABUK PLUS" -->
-  <section id="sabuk-plus" class="w-full bg-[#0A0A0A] text-white py-8 sm:py-10">
+  <!-- SECTION 3: BLOK HITAM KONTRAS "GERAKAN LITERASI" -->
+  <section id="gerakan-literasi" class="w-full bg-[#0A0A0A] text-white py-8 sm:py-10">
     <div class="max-w-5xl mx-auto px-4">
       <div class="flex items-center justify-between gap-3 mb-5">
         <div class="flex items-center gap-2.5">
-          <span class="w-6 h-6 bg-[#D71920] text-white text-xs font-black flex items-center justify-center rounded-xs">S+</span>
-          <h2 class="text-base sm:text-lg font-extrabold uppercase tracking-wide text-white">DARI SABUK PLUS</h2>
+          <span class="w-6 h-6 bg-[#D71920] text-white text-xs font-black flex items-center justify-center rounded-xs">GL</span>
+          <h2 class="text-base sm:text-lg font-extrabold uppercase tracking-wide text-white">GERAKAN LITERASI</h2>
         </div>
         <a href="https://wa.me/6285223388665?text=Halo%20Sabuk%20TBM%20Cipeundeuy,%20saya%20ingin%20mendukung%20atau%20berkolaborasi%20program%20TBM." target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 bg-[#D71920] hover:bg-[#b5141a] text-white text-xs font-bold rounded transition">
           Kolaborasi
@@ -298,8 +299,29 @@
     </div>
   </section>
 
-  <!-- SECTION 4: BANNER INFORMASI / DONASI BUKU -->
-  <section class="max-w-5xl mx-auto px-4 pt-6">
+  <!-- SECTION 4: GALERI FOTO KEGIATAN -->
+  <section id="galeri-foto" class="max-w-5xl mx-auto px-4 pt-8 pb-6">
+    <div class="flex items-center justify-between pb-3 mb-4 border-b-2 border-neutral-950">
+      <div class="flex items-center gap-2.5">
+        <h2 class="text-base sm:text-lg font-extrabold uppercase tracking-wide text-neutral-950">GALERI FOTO KEGIATAN</h2>
+        <span id="badge-total-foto" class="px-2 py-0.5 bg-[#D71920] text-white text-[11px] font-bold rounded-xs">0 Foto</span>
+      </div>
+      <span class="text-[11px] text-neutral-500 hidden sm:inline">Klik foto untuk memperbesar</span>
+    </div>
+
+    <div id="wadah-galeri-foto" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 sm:gap-3">
+      <div class="col-span-full py-6 text-center text-xs text-neutral-500">Memuat galeri dokumentasi kegiatan...</div>
+    </div>
+
+    <div id="wadah-tombol-foto" class="hidden pt-4 text-center">
+      <button id="btn-toggle-foto" type="button" class="px-4 py-2 border border-neutral-900 text-xs font-bold text-neutral-950 hover:bg-neutral-950 hover:text-white transition">
+        Lihat Semua Foto Dokumentasi
+      </button>
+    </div>
+  </section>
+
+  <!-- SECTION 5: BANNER INFORMASI / DONASI BUKU -->
+  <section class="max-w-5xl mx-auto px-4 pt-2">
     <div class="bg-neutral-100 border border-neutral-200 p-4 text-center space-y-1.5">
       <p class="text-xs text-neutral-600">
         Punya buku bacaan anak atau remaja yang layak baca? <a href="https://wa.me/6285223388665?text=Halo%20Sabuk%20TBM%20Cipeundeuy,%20saya%20ingin%20mendonasikan%20buku." target="_blank" rel="noopener noreferrer" class="underline font-semibold text-neutral-900 hover:text-[#D71920]">Kirim donasi buku di sini</a>
@@ -311,7 +333,7 @@
     </div>
   </section>
 
-  <!-- SECTION 5: KATALOG KOLEKSI BUKU -->
+  <!-- SECTION 6: KATALOG KOLEKSI BUKU -->
   <section id="katalog" class="max-w-5xl mx-auto px-4 pt-8 pb-6">
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b-2 border-neutral-950">
       <div class="flex items-center gap-2.5">
@@ -338,7 +360,7 @@
     </div>
   </section>
 
-  <!-- SECTION 6: SOROTAN / ARTIKEL TRENDING -->
+  <!-- SECTION 7: SOROTAN / ARTIKEL TRENDING -->
   <section id="trending" class="max-w-5xl mx-auto px-4 pt-6 pb-8">
     <h2 class="text-base sm:text-lg font-extrabold uppercase tracking-wide text-neutral-950 pb-3 border-b-2 border-neutral-950">
       AGENDA &amp; SOROTAN LITERASI
@@ -346,7 +368,7 @@
     <div id="wadah-trending" class="divide-y divide-neutral-200"></div>
   </section>
 
-  <!-- SECTION 7: JEJAK SAPA PENGUNJUNG -->
+  <!-- SECTION 8: JEJAK SAPA PENGUNJUNG -->
   <section id="buku-tamu" class="max-w-5xl mx-auto px-4 pb-8">
     <div class="border border-neutral-300 bg-neutral-50 p-4 sm:p-5">
       <div class="flex items-center justify-between pb-3 mb-3 border-b border-neutral-200">
@@ -381,7 +403,7 @@
     </div>
   </section>
 
-  <!-- SECTION 8: JADWAL, LOKASI & PROFIL KOMUNITAS -->
+  <!-- SECTION 9: JADWAL, LOKASI & PROFIL KOMUNITAS -->
   <section id="lokasi" class="max-w-5xl mx-auto px-4 pb-8">
     <div class="grid grid-cols-1 md:grid-cols-12 gap-6 border-t-2 border-neutral-950 pt-6">
       <div class="md:col-span-6 space-y-3">
@@ -420,11 +442,11 @@
     </div>
   </section>
 
-  <!-- SECTION 9: PROFIL REDAKSI / TENTANG KOMUNITAS -->
+  <!-- SECTION 10: PROFIL REDAKSI / TENTANG KOMUNITAS -->
   <section id="tentang" class="max-w-5xl mx-auto px-4 pb-10">
     <div class="bg-neutral-950 text-white p-6 sm:p-8 space-y-4">
       <div class="flex items-center gap-2">
-        <span class="w-5 h-5 bg-[#D71920] text-white text-[10px] font-black flex items-center justify-center">S+</span>
+        <span class="w-5 h-5 bg-[#D71920] text-white text-[10px] font-black flex items-center justify-center">GL</span>
         <h2 class="text-sm sm:text-base font-extrabold uppercase tracking-wider">TENTANG SABUK TBM CIPEUNDEUY</h2>
       </div>
       <p class="text-xs sm:text-sm text-neutral-300 leading-relaxed">
@@ -457,14 +479,14 @@
         <span class="text-[11px]">Jurnal</span>
       </a>
 
+      <a href="#galeri-foto" class="flex flex-col items-center justify-center py-1 text-neutral-600 hover:text-[#D71920] transition">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/></svg>
+        <span class="text-[11px]">Galeri</span>
+      </a>
+
       <a href="#katalog" class="flex flex-col items-center justify-center py-1 text-neutral-600 hover:text-[#D71920] transition">
         <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg>
         <span class="text-[11px]">Katalog</span>
-      </a>
-
-      <a href="#sabuk-plus" class="flex flex-col items-center justify-center py-1 text-neutral-600 hover:text-[#D71920] transition">
-        <span class="w-5 h-5 mb-0.5 border border-current text-[10px] font-black flex items-center justify-center rounded-xs">S+</span>
-        <span class="text-[11px]">Sabuk Plus</span>
       </a>
     </div>
   </nav>
@@ -482,7 +504,6 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
           <span id="modal-tanggal" class="inline-block px-2.5 py-1 bg-neutral-100 text-[11px] font-bold uppercase tracking-wider text-neutral-700"></span>
           
-          <!-- Tombol Salin Link & Bagikan WA -->
           <div class="flex flex-wrap items-center gap-2">
             <button id="modal-copy-link" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 border border-neutral-900 bg-white text-neutral-950 text-xs font-bold hover:bg-neutral-100 transition">
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244"/></svg>
@@ -525,7 +546,28 @@
     </div>
   </div>
 
-  <!-- SCRIPT LOGIKA DATA GOOGLE SHEETS, BANNER SHARE OTOMATIS & AUDIO -->
+  <!-- MODAL LIGHTBOX ZOOM GALERI FOTO -->
+  <div id="modal-lightbox" class="fixed inset-0 z-50 hidden bg-black/95 flex flex-col items-center justify-center p-4">
+    <button id="tutup-lightbox" aria-label="Tutup Foto" class="absolute top-4 right-4 z-10 w-9 h-9 bg-[#D71920] text-white font-bold text-lg flex items-center justify-center hover:bg-neutral-800 transition">
+      &times;
+    </button>
+
+    <div class="max-w-4xl w-full flex flex-col items-center">
+      <img id="lightbox-img" src="" alt="" class="max-h-[75vh] max-w-full object-contain border border-neutral-800 bg-black">
+      <div class="w-full max-w-2xl mt-3 flex items-center justify-between gap-3 text-white">
+        <div class="min-w-0">
+          <span id="lightbox-tanggal" class="text-[11px] text-[#D71920] font-bold uppercase tracking-wider block"></span>
+          <p id="lightbox-judul" class="text-sm sm:text-base font-bold text-white truncate"></p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="lightbox-prev" type="button" class="px-3 py-1.5 border border-neutral-700 text-xs font-bold hover:border-white transition">&larr; Sebelumnya</button>
+          <button id="lightbox-next" type="button" class="px-3 py-1.5 border border-neutral-700 text-xs font-bold hover:border-white transition">Berikutnya &rarr;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRIPT LOGIKA DATA GOOGLE SHEETS, GALERI FOTO KHUSUS, BANNER SHARE & AUDIO -->
   <script>
     // === 1. PROGRES BACA & BAR PENCARIAN ATAS ===
     const progresBaca = document.getElementById("progres-baca");
@@ -729,6 +771,7 @@
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwBByqV2X0kPbETIRgZd1XPbg_fZaYxsnwwNIbSq7XPvFSpCbFpshDCAVxY72sKqzNt/exec";
 
     const SHEET_JURNAL_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=update_jurnal`;
+    const SHEET_GALERI_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=galeri_foto`;
     const SHEET_BUKU_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=koleksi_buku`;
     const SHEET_KOMENTAR_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=komentar`;
 
@@ -739,6 +782,11 @@
     const wadahTombolJurnal = document.getElementById("wadah-tombol-jurnal");
     const btnToggleJurnal = document.getElementById("btn-toggle-jurnal");
 
+    const wadahGaleriFoto = document.getElementById("wadah-galeri-foto");
+    const badgeTotalFoto = document.getElementById("badge-total-foto");
+    const wadahTombolFoto = document.getElementById("wadah-tombol-foto");
+    const btnToggleFoto = document.getElementById("btn-toggle-foto");
+
     const wadahBuku = document.getElementById("wadah-buku");
     const inputCariBuku = document.getElementById("input-cari-buku");
     const filterKategoriBuku = document.getElementById("filter-kategori-buku");
@@ -748,10 +796,14 @@
 
     const BATAS_TAMPIL_BUKU = 4;
     const BATAS_TAMPIL_JURNAL = 5;
+    const BATAS_TAMPIL_FOTO = 8;
 
     let tampilkanSemuaBuku = false;
     let tampilkanSemuaJurnal = false;
+    let tampilkanSemuaFoto = false;
     let semuaBerita = [];
+    let semuaFotoGaleri = [];
+    let indeksFotoLightbox = 0;
     let semuaBuku = [];
     let semuaKomentarGlobal = [];
     let jurnalAktifDiModal = null;
@@ -814,6 +866,77 @@
       }[m]));
     }
 
+    // === GALERI FOTO KEGIATAN & LIGHTBOX ===
+    const modalLightbox = document.getElementById("modal-lightbox");
+    const lightboxImg = document.getElementById("lightbox-img");
+    const lightboxJudul = document.getElementById("lightbox-judul");
+    const lightboxTanggal = document.getElementById("lightbox-tanggal");
+
+    function bukaLightbox(idx) {
+      if (!semuaFotoGaleri[idx]) return;
+      indeksFotoLightbox = idx;
+      const item = semuaFotoGaleri[idx];
+      lightboxImg.src = item.src;
+      lightboxJudul.textContent = item.judul;
+      lightboxTanggal.textContent = item.tanggal;
+      modalLightbox.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    }
+
+    function tutupLightbox() {
+      modalLightbox.classList.add("hidden");
+      document.body.style.overflow = "";
+    }
+
+    document.getElementById("tutup-lightbox").addEventListener("click", tutupLightbox);
+    modalLightbox.addEventListener("click", (e) => { if (e.target === modalLightbox) tutupLightbox(); });
+    document.getElementById("lightbox-prev").addEventListener("click", () => {
+      const prev = (indeksFotoLightbox - 1 + semuaFotoGaleri.length) % semuaFotoGaleri.length;
+      bukaLightbox(prev);
+    });
+    document.getElementById("lightbox-next").addEventListener("click", () => {
+      const next = (indeksFotoLightbox + 1) % semuaFotoGaleri.length;
+      bukaLightbox(next);
+    });
+
+    function tampilkanGaleriFoto() {
+      badgeTotalFoto.textContent = `${semuaFotoGaleri.length} Foto`;
+
+      if (semuaFotoGaleri.length === 0) {
+        wadahGaleriFoto.innerHTML = `<div class="col-span-full py-6 text-center text-xs text-neutral-500">Belum ada foto dokumentasi. Tambahkan di tab <strong>galeri_foto</strong> atau <strong>update_jurnal</strong>.</div>`;
+        wadahTombolFoto.classList.add("hidden");
+        return;
+      }
+
+      const daftarTampil = tampilkanSemuaFoto
+        ? semuaFotoGaleri
+        : semuaFotoGaleri.slice(0, BATAS_TAMPIL_FOTO);
+
+      if (semuaFotoGaleri.length > BATAS_TAMPIL_FOTO) {
+        wadahTombolFoto.classList.remove("hidden");
+        btnToggleFoto.textContent = tampilkanSemuaFoto
+          ? "Ringkas Galeri Foto"
+          : `Lihat Semua Foto (${semuaFotoGaleri.length} Dokumentasi)`;
+      } else {
+        wadahTombolFoto.classList.add("hidden");
+      }
+
+      wadahGaleriFoto.innerHTML = daftarTampil.map((foto, idx) => `
+        <div onclick="bukaLightbox(${idx})" class="group relative aspect-square bg-neutral-200 overflow-hidden cursor-pointer border border-neutral-200">
+          <img src="${foto.src}" alt="${escapeHTML(foto.judul)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity p-2.5 flex flex-col justify-end">
+            <span class="text-[9px] font-bold uppercase text-[#D71920] block">${escapeHTML(foto.tanggal)}</span>
+            <p class="text-[11px] font-semibold text-white line-clamp-2 leading-tight">${escapeHTML(foto.judul)}</p>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    btnToggleFoto.addEventListener("click", () => {
+      tampilkanSemuaFoto = !tampilkanSemuaFoto;
+      tampilkanGaleriFoto();
+    });
+
     // === MODAL JURNAL & TOMBOL SALIN LINK + SHARE BANNER OTOMATIS ===
     const modal = document.getElementById("modal-jurnal");
     const tutupModal = document.getElementById("tutup-modal");
@@ -831,7 +954,6 @@
           btnCopyLink.classList.remove("bg-neutral-950", "text-white");
         }, 2500);
       } catch (err) {
-        // Fallback jika clipboard API dibatasi browser
         const inputTemp = document.createElement("input");
         inputTemp.value = urlJurnalAktif;
         document.body.appendChild(inputTemp);
@@ -928,7 +1050,6 @@
         modalGaleri.innerHTML = "";
       }
 
-      // Link Share otomatis lewat Apps Script doGet agar memunculkan banner foto jurnal ini
       urlJurnalAktif = `${APPS_SCRIPT_URL}?jurnal=${index}`;
       teksCopyLink.textContent = "Salin Link";
       btnCopyLink.classList.remove("bg-neutral-950", "text-white");
@@ -950,7 +1071,12 @@
 
     tutupModal.addEventListener("click", sembunyikanModal);
     modal.addEventListener("click", (e) => { if (e.target === modal) sembunyikanModal(); });
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape") sembunyikanModal(); });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        sembunyikanModal();
+        tutupLightbox();
+      }
+    });
 
     // === RENDER BERITA GAYA EDITORIAL ===
     function tampilkanBerita(daftar) {
@@ -1031,7 +1157,34 @@
       tampilkanBerita(hasil);
     });
 
-    async function muatBerita() {
+    async function muatBeritaDanGaleri() {
+      let fotoKhususGaleri = [];
+
+      // 1. Ambil foto khusus dari tab 'galeri_foto' (jika tab sudah dibuat)
+      try {
+        const resGaleri = await fetch(SHEET_GALERI_URL);
+        if (resGaleri.ok) {
+          const csvGaleri = await resGaleri.text();
+          if (!csvGaleri.trim().startsWith("<!DOCTYPE") && !csvGaleri.trim().startsWith("<html")) {
+            const dataG = parseCSV(csvGaleri);
+            const headerCek = (dataG[0] && dataG[0][2]) ? dataG[0][2].toLowerCase() : "";
+            if (headerCek.includes("link") || headerCek.includes("foto")) {
+              dataG.slice(1).reverse().forEach(row => {
+                const tanggal = row[0] || "Dokumentasi TBM";
+                const judul = row[1] || "Kegiatan Sabuk TBM Cipeundeuy";
+                const daftarFotoRow = parseDaftarFoto(row[2]);
+                daftarFotoRow.forEach(src => {
+                  if (!src.includes("unsplash.com")) {
+                    fotoKhususGaleri.push({ src, judul, tanggal });
+                  }
+                });
+              });
+            }
+          }
+        }
+      } catch (e) {}
+
+      // 2. Ambil jurnal dari tab 'update_jurnal'
       try {
         const response = await fetch(SHEET_JURNAL_URL);
         if (!response.ok) throw new Error("Gagal mengakses sheet");
@@ -1061,19 +1214,37 @@
 
         badgeTotalJurnal.textContent = `${semuaBerita.length} Jurnal`;
 
+        // Gabungkan foto khusus tab galeri_foto + foto dari jurnal
+        const fotoDariJurnal = [];
+        semuaBerita.forEach(item => {
+          item.fotos.forEach(src => {
+            if (!src.includes("unsplash.com")) {
+              fotoDariJurnal.push({
+                src,
+                judul: item.judul,
+                tanggal: item.tanggal
+              });
+            }
+          });
+        });
+
+        semuaFotoGaleri = [...fotoKhususGaleri, ...fotoDariJurnal];
+        tampilkanGaleriFoto();
+
         if (semuaBerita.length === 0) {
           wadahBerita.innerHTML = `<p class="text-center text-neutral-500 text-xs py-6">Belum ada jurnal kegiatan di Google Sheets.</p>`;
           return;
         }
         tampilkanBerita(semuaBerita);
 
-        // Buka jurnal otomatis jika diklik dari link bagikan (?jurnal=...)
         const params = new URLSearchParams(window.location.search);
         const idxJurnal = params.get("jurnal");
         if (idxJurnal !== null && semuaBerita[Number(idxJurnal)]) {
           bukaJurnal(Number(idxJurnal));
         }
       } catch (err) {
+        semuaFotoGaleri = fotoKhususGaleri;
+        tampilkanGaleriFoto();
         wadahBerita.innerHTML = `<p class="text-center text-neutral-600 text-xs py-6">Pastikan Google Sheets disetel publik (Viewer) dengan tab <strong>update_jurnal</strong>.</p>`;
       }
     }
@@ -1328,7 +1499,7 @@
       setTimeout(() => statusKJ.classList.add("hidden"), 3500);
     });
 
-    muatBerita();
+    muatBeritaDanGaleri();
     muatBuku();
     muatKomentar();
   </script>
