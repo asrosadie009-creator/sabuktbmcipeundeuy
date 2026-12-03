@@ -10,8 +10,8 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Sabuk TBM Cipeundeuy - Gerakan Literasi Garut Selatan">
   <meta property="og:description" content="Menjemput minat baca hingga ke pelosok desa sejak 7 November 2018. Cek katalog buku gratis, jurnal kegiatan, dan informasi donasi buku.">
-  <meta property="og:image" content="https://asrosadie009-creator.github.io/sabuktbmcipeundeuy/logo.jpeg">
-  <meta property="og:url" content="https://asrosadie009-creator.github.io/sabuktbmcipeundeuy/">
+  <meta property="og:image" content="https://sabuktbmcipeundeuy.github.io/logo.jpeg">
+  <meta property="og:url" content="https://sabuktbmcipeundeuy.github.io/">
 
   <!-- Schema Markup Data Terstruktur Google (Library / Organisasi Lokal) -->
   <script type="application/ld+json">
@@ -20,9 +20,9 @@
     "@type": "Library",
     "name": "Sabuk TBM Cipeundeuy",
     "alternateName": "Taman Baca Masyarakat Sabuk TBM Cipeundeuy",
-    "url": "https://asrosadie009-creator.github.io/sabuktbmcipeundeuy/",
-    "logo": "https://asrosadie009-creator.github.io/sabuktbmcipeundeuy/logo.jpeg",
-    "image": "https://asrosadie009-creator.github.io/sabuktbmcipeundeuy/sampul.jpg",
+    "url": "https://sabuktbmcipeundeuy.github.io/",
+    "logo": "https://sabuktbmcipeundeuy.github.io/logo.jpeg",
+    "image": "https://sabuktbmcipeundeuy.github.io/sampul.jpg",
     "description": "Taman Baca Masyarakat di Kampung Cipeundeuy, Desa Wangunjaya, Bungbulang, Garut yang berdiri sejak 7 November 2018. Menyediakan layanan baca gratis, lapak baca keliling, dan Program Bookpacker.",
     "foundingDate": "2018-11-07",
     "founder": {
@@ -566,7 +566,7 @@
     </div>
   </div>
 
-  <!-- SCRIPT LOGIKA DATA GOOGLE SHEETS, GALERI FOTO KHUSUS, BANNER SHARE & AUDIO -->
+  <!-- SCRIPT LOGIKA DATA GOOGLE SHEETS, GALERI FOTO KHUSUS, SHARE LINK WEB UTAMA & AUDIO -->
   <script>
     // === 1. PROGRES BACA & BAR PENCARIAN ATAS ===
     const progresBaca = document.getElementById("progres-baca");
@@ -766,6 +766,7 @@
     });
 
     // === 4. KONEKSI GOOGLE SHEETS & APPS SCRIPT ===
+    const SITE_URL = "https://sabuktbmcipeundeuy.github.io/";
     const SHEET_ID = "1cVrh7cSRcEnb2qWhd9dcPxNBu0zmO_l5ZC8uhKQMLkY";
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwBByqV2X0kPbETIRgZd1XPbg_fZaYxsnwwNIbSq7XPvFSpCbFpshDCAVxY72sKqzNt/exec";
 
@@ -936,7 +937,7 @@
       tampilkanGaleriFoto();
     });
 
-    // === MODAL JURNAL & TOMBOL SALIN LINK + SHARE BANNER OTOMATIS ===
+    // === MODAL JURNAL & TOMBOL SALIN LINK + SHARE WA RESMI ===
     const modal = document.getElementById("modal-jurnal");
     const tutupModal = document.getElementById("tutup-modal");
     const btnCopyLink = document.getElementById("modal-copy-link");
@@ -1049,7 +1050,7 @@
         modalGaleri.innerHTML = "";
       }
 
-      urlJurnalAktif = `${APPS_SCRIPT_URL}?jurnal=${index}`;
+      urlJurnalAktif = `${SITE_URL}?jurnal=${index}`;
       teksCopyLink.textContent = "Salin Link";
       btnCopyLink.classList.remove("bg-neutral-950", "text-white");
 
@@ -1452,7 +1453,7 @@
       btnKirimKomentar.textContent = "...";
 
       const sekarang = new Date().toLocaleDateString("id-ID", { day: "2-digit", month: "2-digit", year: "numeric" });
-      await simpanDanKirimKomentar({ waktu: sekarang, nama, asal, pesan });
+      await simpanDanKomentar({ waktu: sekarang, nama, asal, pesan });
 
       formKomentar.reset();
       btnKirimKomentar.disabled = false;
@@ -1482,7 +1483,7 @@
       const sekarang = new Date().toLocaleDateString("id-ID", { day: "2-digit", month: "2-digit", year: "numeric" });
       const asalDenganTagJurnal = `${asalInput} | Jurnal: ${jurnalAktifDiModal.judul}`;
 
-      await simpanDanKirimKomentar({
+      await simpanDanKomentar({
         waktu: sekarang,
         nama,
         asal: asalDenganTagJurnal,
