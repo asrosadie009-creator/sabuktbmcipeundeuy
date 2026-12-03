@@ -469,7 +469,7 @@
     </div>
   </nav>
 
-  <!-- MODAL PEMBACA JURNAL LENGKAP + BANNER SHARE OTOMATIS + KOMENTAR -->
+  <!-- MODAL PEMBACA JURNAL LENGKAP + TOMBOL SALIN LINK & SHARE WA + KOMENTAR -->
   <div id="modal-jurnal" class="fixed inset-0 z-50 hidden bg-black/80 flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
     <div class="bg-white border border-neutral-900 max-w-2xl w-full max-h-[92vh] overflow-y-auto shadow-2xl relative">
       <button id="tutup-modal" aria-label="Tutup" class="sticky top-3 float-right mr-3 mt-3 z-10 w-8 h-8 bg-[#D71920] text-white font-bold flex items-center justify-center hover:bg-neutral-950 transition">
@@ -481,10 +481,20 @@
       <div class="p-5 sm:p-7 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <span id="modal-tanggal" class="inline-block px-2.5 py-1 bg-neutral-100 text-[11px] font-bold uppercase tracking-wider text-neutral-700"></span>
-          <a id="modal-share-wa" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#D71920] text-white text-xs font-bold hover:bg-[#b5141a] transition">
-            Bagikan ke WhatsApp &rarr;
-          </a>
+          
+          <!-- Tombol Salin Link & Bagikan WA -->
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="modal-copy-link" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 border border-neutral-900 bg-white text-neutral-950 text-xs font-bold hover:bg-neutral-100 transition">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244"/></svg>
+              <span id="teks-copy-link">Salin Link</span>
+            </button>
+
+            <a id="modal-share-wa" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#D71920] text-white text-xs font-bold hover:bg-[#b5141a] transition">
+              Bagikan ke WA &rarr;
+            </a>
+          </div>
         </div>
+
         <h3 id="modal-judul" class="text-xl sm:text-2xl font-extrabold text-neutral-950 leading-snug wrap-aman"></h3>
         <div id="modal-isi" class="text-sm sm:text-base text-neutral-700 leading-relaxed space-y-4 whitespace-pre-line pt-2 border-t border-neutral-200 wrap-aman"></div>
 
@@ -745,6 +755,7 @@
     let semuaBuku = [];
     let semuaKomentarGlobal = [];
     let jurnalAktifDiModal = null;
+    let urlJurnalAktif = "";
     let intervalSlideshowModal = null;
 
     function parseCSV(text) {
@@ -803,9 +814,34 @@
       }[m]));
     }
 
-    // === MODAL JURNAL & LINK SHARE BANNER OTOMATIS ===
+    // === MODAL JURNAL & TOMBOL SALIN LINK + SHARE BANNER OTOMATIS ===
     const modal = document.getElementById("modal-jurnal");
     const tutupModal = document.getElementById("tutup-modal");
+    const btnCopyLink = document.getElementById("modal-copy-link");
+    const teksCopyLink = document.getElementById("teks-copy-link");
+
+    btnCopyLink.addEventListener("click", async () => {
+      if (!urlJurnalAktif) return;
+      try {
+        await navigator.clipboard.writeText(urlJurnalAktif);
+        teksCopyLink.textContent = "Link Tersalin!";
+        btnCopyLink.classList.add("bg-neutral-950", "text-white");
+        setTimeout(() => {
+          teksCopyLink.textContent = "Salin Link";
+          btnCopyLink.classList.remove("bg-neutral-950", "text-white");
+        }, 2500);
+      } catch (err) {
+        // Fallback jika clipboard API dibatasi browser
+        const inputTemp = document.createElement("input");
+        inputTemp.value = urlJurnalAktif;
+        document.body.appendChild(inputTemp);
+        inputTemp.select();
+        document.execCommand("copy");
+        document.body.removeChild(inputTemp);
+        teksCopyLink.textContent = "Link Tersalin!";
+        setTimeout(() => { teksCopyLink.textContent = "Salin Link"; }, 2500);
+      }
+    });
 
     function setFotoModal(src, idxAktif) {
       const modalFoto = document.getElementById("modal-foto");
@@ -893,8 +929,11 @@
       }
 
       // Link Share otomatis lewat Apps Script doGet agar memunculkan banner foto jurnal ini
-      const urlShareOtomatis = `${APPS_SCRIPT_URL}?jurnal=${index}`;
-      const pesanWA = encodeURIComponent(`*${item.judul}*\n(${item.tanggal})\n\nBaca selengkapnya di Sabuk TBM Cipeundeuy:\n${urlShareOtomatis}`);
+      urlJurnalAktif = `${APPS_SCRIPT_URL}?jurnal=${index}`;
+      teksCopyLink.textContent = "Salin Link";
+      btnCopyLink.classList.remove("bg-neutral-950", "text-white");
+
+      const pesanWA = encodeURIComponent(`*${item.judul}*\n(${item.tanggal})\n\nBaca selengkapnya di Sabuk TBM Cipeundeuy:\n${urlJurnalAktif}`);
       document.getElementById("modal-share-wa").href = `https://wa.me/?text=${pesanWA}`;
 
       renderKomentarKhususJurnal(item.judul);
