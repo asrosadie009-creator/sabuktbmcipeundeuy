@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sabuk TBM Cipeundeuy - Taman Baca Masyarakat Bungbulang Garut</title>
-  <meta name="description" content="Taman Baca Masyarakat Sabuk TBM Cipeundeuy (Est. 7 November 2018) — Layanan baca gratis, lapak baca keliling, dan Program Bookpacker di Desa Wangunjaya, Bungbulang, Garut.">
+  <meta name="description" content="Taman Baca Masyarakat Sabuk TBM Cipeundeuy (Est. 7 November 2018) — Layanan baca gratis, lapak baca keliling, dan sewa baca digital di Desa Wangunjaya, Bungbulang, Garut.">
 
   <!-- Meta Tag Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="Sabuk TBM Cipeundeuy - Gerakan Literasi Garut Selatan">
-  <meta property="og:description" content="Menjemput minat baca hingga ke pelosok desa sejak 7 November 2018. Cek katalog buku gratis, jurnal kegiatan, dan informasi donasi buku.">
+  <meta property="og:description" content="Menjemput minat baca hingga ke pelosok desa sejak 7 November 2018. Cek katalog buku gratis, jurnal kegiatan, dan sewa baca digital.">
   <meta property="og:image" content="https://sabuk-tbm-cipeundeuy.github.io/logo.jpeg">
   <meta property="og:url" content="https://sabuk-tbm-cipeundeuy.github.io/">
 
@@ -151,7 +151,6 @@
                class="w-full h-full object-cover object-center group-hover:scale-[1.02] transition-transform duration-500">
           <div class="absolute inset-0 bg-gradient-to-t from-[#081526] via-transparent to-black/20"></div>
 
-          <!-- Badge Kategori Kuning di Kiri Bawah Gambar -->
           <div class="absolute bottom-3 left-3 flex items-center gap-2">
             <span id="hero-badge" class="px-2.5 py-0.5 bg-[#FFD100] text-[#081526] text-[11px] font-black uppercase tracking-wider rounded-xs shadow">
               JURNAL
@@ -159,7 +158,6 @@
           </div>
         </div>
 
-        <!-- Judul Utama, Tanggal & Indikator Slider Kuning -->
         <div class="space-y-2 pt-0.5">
           <h1 id="hero-judul" onclick="bukaHeroAktif()" class="text-xl sm:text-2xl font-extrabold text-white leading-snug tracking-tight cursor-pointer hover:text-[#FFD100] transition wrap-aman">
             Menjemput Minat Baca Hingga ke Pelosok Garut Selatan
@@ -168,7 +166,6 @@
             Sabuk TBM Cipeundeuy &bull; Est. 7 November 2018
           </p>
 
-          <!-- Indikator Slider Garis Kuning -->
           <div id="hero-indikator" class="flex items-center gap-2 pt-1.5">
             <span class="h-1.5 w-14 rounded-full bg-[#FFD100]"></span>
             <span class="h-1.5 w-8 rounded-full bg-white/20"></span>
@@ -195,7 +192,7 @@
         </div>
       </section>
 
-      <!-- GALERI FOTO KEGIATAN (TERPISAH DARI VIDEO) -->
+      <!-- GALERI FOTO KEGIATAN -->
       <section class="space-y-3 pt-2 border-t border-white/10">
         <div class="flex items-center justify-between">
           <h2 class="text-xs font-extrabold uppercase tracking-wider text-[#FFD100]">GALERI FOTO KEGIATAN</h2>
@@ -216,7 +213,6 @@
 
     <!-- KONTEN SUB-TAB: EKSKLUSIF (VIDEO KEGIATAN & PROGRAM UNGGULAN) -->
     <div id="konten-eksklusif" class="hidden space-y-6">
-      <!-- GALERI VIDEO KEGIATAN -->
       <section class="space-y-3">
         <div class="flex items-center justify-between">
           <div>
@@ -237,7 +233,6 @@
         </div>
       </section>
 
-      <!-- PROGRAM UNGGULAN EKSKLUSIF TBM -->
       <section class="space-y-3 pt-2 border-t border-white/10">
         <h2 class="text-xs font-extrabold uppercase tracking-wider text-[#FFD100]">PROGRAM GERAKAN LITERASI</h2>
         <div class="space-y-3">
@@ -313,13 +308,13 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- HALAMAN 3: KATALOG (DAFTAR BUKU GRATIS + LINK AFILIASI OPSIONAL)      -->
+  <!-- HALAMAN 3: KATALOG (PINJAM FISIK / SEWA BACA DIGITAL ONLINE)          -->
   <!-- ===================================================================== -->
   <section id="view-katalog" class="hidden max-w-lg mx-auto px-4 pt-5 space-y-4">
     <div class="flex items-center justify-between">
       <div>
         <span class="px-2.5 py-0.5 bg-[#FFD100] text-[#081526] text-[10px] font-black uppercase rounded-xs">KOLEKSI BACAAN</span>
-        <h2 class="text-xl font-extrabold text-white mt-1.5">Katalog Buku TBM</h2>
+        <h2 class="text-xl font-extrabold text-white mt-1.5">Katalog &amp; Baca Online</h2>
       </div>
       <span id="badge-total-buku" class="px-2.5 py-1 rounded-lg bg-white/10 text-[#FFD100] text-xs font-extrabold">0 Judul</span>
     </div>
@@ -343,14 +338,14 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- HALAMAN 4: DUKUNGAN (DONASI BUKU, KOLABORASI & DUKUNG TBM)            -->
+  <!-- HALAMAN 4: DUKUNGAN (DONASI BUKU, SEWA DIGITAL & KOLABORASI)          -->
   <!-- ===================================================================== -->
   <section id="view-dukungan" class="hidden max-w-lg mx-auto px-4 pt-5 space-y-4">
     <div>
       <span class="px-2.5 py-0.5 bg-[#FFD100] text-[#081526] text-[10px] font-black uppercase rounded-xs">DUKUNGAN LITERASI</span>
       <h2 class="text-xl font-extrabold text-white mt-1.5">Dukung Gerakan Sabuk TBM</h2>
       <p class="text-xs text-slate-300 mt-1 leading-relaxed">
-        100% layanan baca kami gratis dan dikelola sukarela sejak 7 November 2018. Kamu bisa ikut menjaga nyala literasi di Bungbulang melalui cara berikut:
+        Layanan baca fisik di lokasi tetap 100% gratis. Biaya sewa baca digital melalui DANA digunakan sepenuhnya untuk perawatan rak buku, pengadaan koleksi baru, dan operasional lapak baca keliling.
       </p>
     </div>
 
@@ -366,23 +361,23 @@
       </div>
 
       <div class="p-4 rounded-2xl bg-[#0E223D] border border-white/10 space-y-2.5">
-        <h3 class="text-sm font-extrabold text-white">2. Kolaborasi Lapak Baca &amp; Relawan</h3>
+        <h3 class="text-sm font-extrabold text-white">2. Sewa Baca E-Book / Modul Digital via DANA</h3>
+        <p class="text-xs text-slate-300 leading-relaxed">
+          Pilih judul berlabel <strong>Baca Online</strong> pada tab Katalog, lakukan pembayaran sewa ke DANA <strong>085223388665 (a.n. Apit Sulaeman)</strong>, lalu masukkan PIN akses dari admin untuk membaca langsung di aplikasi.
+        </p>
+        <button type="button" onclick="pilihMenuBawah('katalog')" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-[#FFD100] text-xs font-bold">
+          Buka Katalog Sewa Baca &rarr;
+        </button>
+      </div>
+
+      <div class="p-4 rounded-2xl bg-[#0E223D] border border-white/10 space-y-2.5">
+        <h3 class="text-sm font-extrabold text-white">3. Kolaborasi Lapak Baca &amp; Relawan</h3>
         <p class="text-xs text-slate-300 leading-relaxed">
           Terbuka untuk kerja sama kegiatan literasi sekolah, komunitas, maupun dukungan logistik Program Bookpacker di Garut Selatan.
         </p>
         <a href="https://wa.me/6285223388665?text=Halo%20Sabuk%20TBM%20Cipeundeuy,%20saya%20ingin%20berkolaborasi%20kegiatan%20literasi." target="_blank" rel="noopener noreferrer" class="inline-block px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold">
           Hubungi Pengurus TBM &rarr;
         </a>
-      </div>
-
-      <div class="p-4 rounded-2xl bg-[#0E223D] border border-white/10 space-y-2">
-        <h3 class="text-sm font-extrabold text-white">3. Beli Buku Sekaligus Dukung TBM</h3>
-        <p class="text-xs text-slate-300 leading-relaxed">
-          Pada tab <strong>Katalog</strong>, buku yang memiliki tautan pembelian resmi (afiliasi) dapat dipesan langsung untuk koleksi pribadimu sekaligus membantu operasional TBM.
-        </p>
-        <button type="button" onclick="pilihMenuBawah('katalog')" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-[#FFD100] text-xs font-bold">
-          Buka Katalog Buku &rarr;
-        </button>
       </div>
     </div>
   </section>
@@ -490,6 +485,93 @@
   </nav>
 
   <!-- ===================================================================== -->
+  <!-- MODAL PEMBAYARAN SEWA VIA DANA & INPUT PIN AKSES BACA ONLINE          -->
+  <!-- ===================================================================== -->
+  <div id="modal-sewa-buku" class="fixed inset-0 z-50 hidden bg-black/85 flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-[#0E223D] border border-white/15 rounded-2xl max-w-md w-full p-5 shadow-2xl relative text-white space-y-4">
+      <button type="button" onclick="tutupModalSewa()" aria-label="Tutup" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold flex items-center justify-center">
+        &times;
+      </button>
+
+      <div class="space-y-1 pr-8">
+        <span class="px-2 py-0.5 bg-[#FFD100] text-[#081526] text-[10px] font-black uppercase rounded-xs">SEWA BACA DIGITAL</span>
+        <h3 id="sewa-judul-buku" class="text-base font-extrabold text-white leading-snug wrap-aman">Judul Buku</h3>
+        <p id="sewa-penulis-buku" class="text-xs text-slate-400">Penulis</p>
+      </div>
+
+      <!-- Langkah 1: Pembayaran Khusus Dompet Digital DANA -->
+      <div class="p-3.5 rounded-xl bg-[#081526] border border-white/10 space-y-3 text-xs">
+        <div class="flex items-center justify-between border-b border-white/10 pb-2">
+          <span class="text-slate-400">Tarif Sewa Baca:</span>
+          <span id="sewa-tarif-buku" class="text-sm font-black text-[#FFD100]">Rp 3.000</span>
+        </div>
+
+        <p class="text-[11px] text-slate-300 leading-relaxed">
+          <strong>Langkah 1:</strong> Lakukan pembayaran melalui aplikasi dompet digital <strong>DANA</strong> ke nomor resmi pengelola berikut:
+        </p>
+
+        <!-- Kartu Nomor DANA -->
+        <div class="p-3 rounded-xl bg-gradient-to-r from-[#118EEA]/25 to-[#0E223D] border border-[#118EEA]/50 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded bg-[#118EEA] text-white text-[10px] font-black tracking-wide">DANA</span>
+                <span class="text-[11px] font-semibold text-slate-200">a.n. Apit Sulaeman</span>
+              </div>
+              <p class="font-mono font-extrabold text-white text-base tracking-wider mt-1">085223388665</p>
+            </div>
+            <button type="button" onclick="salinNomorDana(this)" class="px-3 py-1.5 rounded-lg bg-[#FFD100] hover:brightness-105 text-[#081526] text-xs font-extrabold transition shrink-0">
+              Salin Nomor
+            </button>
+          </div>
+
+          <a href="https://link.dana.id/" target="_blank" rel="noopener noreferrer" class="w-full py-2 rounded-lg bg-[#118EEA] hover:bg-[#0e79c8] text-white font-bold text-[11px] flex items-center justify-center gap-1.5 transition">
+            Buka Aplikasi DANA &rarr;
+          </a>
+        </div>
+
+        <a id="sewa-btn-wa" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-xs flex items-center justify-center gap-1.5 transition">
+          Kirim Bukti Bayar DANA &amp; Minta PIN via WA &rarr;
+        </a>
+      </div>
+
+      <!-- Langkah 2: Masukkan PIN Akses -->
+      <div class="p-3.5 rounded-xl bg-[#081526] border border-[#FFD100]/30 space-y-2.5 text-xs">
+        <p class="text-[11px] text-slate-300 leading-relaxed">
+          <strong>Langkah 2:</strong> Sudah menerima <strong>PIN Akses</strong> dari Admin? Masukkan di bawah untuk mulai membaca online:
+        </p>
+        <form id="form-verifikasi-pin" class="flex gap-2">
+          <input type="text" id="input-pin-buku" required placeholder="Masukkan PIN Akses..." class="flex-1 min-w-0 px-3 py-2 text-xs uppercase font-bold tracking-wider bg-[#0E223D] text-white placeholder-slate-400 border border-white/20 rounded-xl focus:outline-none focus:border-[#FFD100]">
+          <button type="submit" class="shrink-0 px-4 py-2 rounded-xl bg-[#FFD100] text-[#081526] font-extrabold text-xs hover:brightness-105 transition">
+            Buka Buku
+          </button>
+        </form>
+        <p id="pesan-error-pin" class="hidden text-[11px] text-rose-400 font-semibold"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL PEMBACA E-BOOK ONLINE (TERKUNCI TANPA TOMBOL DOWNLOAD)          -->
+  <!-- ===================================================================== -->
+  <div id="modal-reader-online" class="fixed inset-0 z-50 hidden bg-[#050E1A] flex flex-col">
+    <div class="px-4 py-2.5 bg-[#0B1726] border-b border-white/10 flex items-center justify-between gap-3">
+      <div class="min-w-0">
+        <span class="text-[10px] font-black uppercase text-[#FFD100] block">MODE BACA ONLINE &bull; SABUK TBM</span>
+        <h3 id="reader-judul-buku" class="text-xs sm:text-sm font-bold text-white truncate">Judul Buku</h3>
+      </div>
+      <button type="button" onclick="tutupReaderOnline()" class="shrink-0 px-3 py-1.5 rounded-lg bg-[#FFD100] text-[#081526] text-xs font-extrabold">
+        Tutup Bacaan &times;
+      </button>
+    </div>
+
+    <div class="relative flex-1 w-full bg-neutral-900 overflow-hidden">
+      <div class="absolute top-0 right-0 w-16 h-16 z-10 bg-transparent" title="Mode Baca Online Terproteksi"></div>
+      <iframe id="iframe-reader-buku" src="" class="w-full h-full border-0" allow="autoplay"></iframe>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
   <!-- MODAL PEMBACA JURNAL LENGKAP + VIDEO PLAYER + SHARE LINK & WA         -->
   <!-- ===================================================================== -->
   <div id="modal-jurnal" class="fixed inset-0 z-50 hidden bg-black/85 flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
@@ -582,7 +664,7 @@
     </div>
   </div>
 
-  <!-- SCRIPT LOGIKA DATA GOOGLE SHEETS, NAVIGASI TAB APLIKASI, FOTO/VIDEO & AUDIO -->
+  <!-- SCRIPT LOGIKA DATA GOOGLE SHEETS, SEWA BUKU DANA + PIN, FOTO/VIDEO & AUDIO -->
   <script>
     // === 1. NAVIGASI TAB BAWAH & SUB-TAB ATAS ===
     const daftarView = ["media", "agenda", "katalog", "dukungan", "profil"];
@@ -603,11 +685,9 @@
       });
 
       const subtabMedia = document.getElementById("subtab-media");
-      if (namaTab === "media") {
-        subtabMedia.classList.remove("hidden");
-      } else {
-        subtabMedia.classList.add("hidden");
-      }
+      if (namaTab === "media") subtabMedia.classList.remove("hidden");
+      else subtabMedia.classList.add("hidden");
+
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
@@ -763,6 +843,7 @@
     let semuaVideoGaleri = [];
     let indeksFotoLightbox = 0;
     let semuaBuku = [];
+    let bukuSewaAktif = null;
     let semuaKomentarGlobal = [];
     let jurnalAktifDiModal = null;
     let urlJurnalAktif = "";
@@ -868,9 +949,7 @@
     }
 
     function bukaHeroAktif() {
-      if (daftarHero[indeksHeroAktif]) {
-        bukaJurnal(daftarHero[indeksHeroAktif].id);
-      }
+      if (daftarHero[indeksHeroAktif]) bukaJurnal(daftarHero[indeksHeroAktif].id);
     }
 
     // === GALERI FOTO & LIGHTBOX ===
@@ -1221,7 +1300,93 @@
       }
     }
 
-    // === 5. KATALOG BUKU ===
+    // === 5. KATALOG BUKU, MODAL SEWA DANA & VERIFIKASI PIN ===
+    function ubahLinkDriveKePreview(rawUrl) {
+      const url = (rawUrl || "").trim();
+      const driveMatch = url.match(/\/d\/([a-zA-Z0-9_-]+)/);
+      if (driveMatch && driveMatch[1]) {
+        return `https://drive.google.com/file/d/${driveMatch[1]}/preview`;
+      }
+      return url;
+    }
+
+    function salinNomorDana(btnEl) {
+      navigator.clipboard.writeText("085223388665").then(() => {
+        const teksAsli = btnEl.textContent;
+        btnEl.textContent = "Tersalin!";
+        setTimeout(() => { btnEl.textContent = teksAsli; }, 2200);
+      }).catch(() => {});
+    }
+
+    function bukaModalSewa(idxBuku) {
+      const buku = semuaBuku[idxBuku];
+      if (!buku) return;
+      bukuSewaAktif = buku;
+
+      document.getElementById("sewa-judul-buku").textContent = buku.judul;
+      document.getElementById("sewa-penulis-buku").textContent = `Karya: ${buku.penulis}`;
+      document.getElementById("sewa-tarif-buku").textContent = buku.tarifSewa || "Rp 3.000 / 7 Hari";
+      document.getElementById("input-pin-buku").value = "";
+      document.getElementById("pesan-error-pin").classList.add("hidden");
+
+      const pesanWA = encodeURIComponent(
+        `Halo Sabuk TBM Cipeundeuy, saya sudah melakukan pembayaran sewa baca online via DANA (085223388665 a.n. Apit Sulaeman):\n\n` +
+        `*Judul Buku:* ${buku.judul}\n` +
+        `*Tarif Sewa:* ${buku.tarifSewa || "Rp 3.000"}\n\n` +
+        `Berikut saya lampirkan bukti transfer DANA untuk mendapatkan PIN Akses baca online.`
+      );
+      document.getElementById("sewa-btn-wa").href = `https://wa.me/6285223388665?text=${pesanWA}`;
+
+      const pinTersimpan = sessionStorage.getItem(`pin_buku_${buku.id}`);
+      if (pinTersimpan && pinTersimpan.toUpperCase() === (buku.pinAkses || "").toUpperCase()) {
+        document.getElementById("input-pin-buku").value = pinTersimpan;
+      }
+
+      document.getElementById("modal-sewa-buku").classList.remove("hidden");
+    }
+
+    function tutupModalSewa() {
+      document.getElementById("modal-sewa-buku").classList.add("hidden");
+    }
+
+    document.getElementById("form-verifikasi-pin").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!bukuSewaAktif) return;
+
+      const inputPin = document.getElementById("input-pin-buku").value.trim().toUpperCase();
+      const pinBenar = (bukuSewaAktif.pinAkses || "").trim().toUpperCase();
+      const errorEl = document.getElementById("pesan-error-pin");
+
+      if (!pinBenar) {
+        errorEl.textContent = "PIN akses untuk buku ini belum diatur admin. Silakan hubungi WA admin.";
+        errorEl.classList.remove("hidden");
+        return;
+      }
+
+      if (inputPin !== pinBenar) {
+        errorEl.textContent = "PIN Akses tidak sesuai. Pastikan huruf dan angka sudah benar.";
+        errorEl.classList.remove("hidden");
+        return;
+      }
+
+      sessionStorage.setItem(`pin_buku_${bukuSewaAktif.id}`, inputPin);
+      tutupModalSewa();
+      bukaReaderOnline(bukuSewaAktif);
+    });
+
+    function bukaReaderOnline(buku) {
+      document.getElementById("reader-judul-buku").textContent = buku.judul;
+      document.getElementById("iframe-reader-buku").src = ubahLinkDriveKePreview(buku.linkFile);
+      document.getElementById("modal-reader-online").classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    }
+
+    function tutupReaderOnline() {
+      document.getElementById("iframe-reader-buku").src = "";
+      document.getElementById("modal-reader-online").classList.add("hidden");
+      document.body.style.overflow = "";
+    }
+
     function tampilkanBuku(daftar) {
       const wadah = document.getElementById("wadah-buku");
       const tombolWadah = document.getElementById("wadah-tombol-buku");
@@ -1245,29 +1410,31 @@
       wadah.innerHTML = list.map(b => {
         const st = b.status.toLowerCase();
         const dipinjam = st.includes("pinjam") || st.includes("kosong") || st.includes("habis");
-        const pesanPinjam = encodeURIComponent(`Halo Sabuk TBM Cipeundeuy, saya ingin meminjam buku:\n*Judul:* ${b.judul}\n*Penulis:* ${b.penulis}`);
-        const adaAfiliasi = b.linkAfiliasi && b.linkAfiliasi.startsWith("http");
+        const adaVersiDigital = b.linkFile && b.linkFile.startsWith("http");
+        const pesanPinjamFisik = encodeURIComponent(`Halo Sabuk TBM Cipeundeuy, saya ingin meminjam buku fisik:\n*Judul:* ${b.judul}\n*Penulis:* ${b.penulis}`);
 
         return `
           <div class="p-3.5 rounded-2xl bg-[#0E223D] border border-white/10 flex items-center justify-between gap-3">
             <div class="min-w-0 flex-1 space-y-0.5">
-              <div class="flex items-center gap-1.5">
+              <div class="flex flex-wrap items-center gap-1.5">
                 <span class="text-[10px] font-extrabold uppercase text-[#FFD100]">${escapeHTML(b.kategori)}</span>
                 <span class="text-[10px] text-slate-500">&bull;</span>
-                <span class="text-[10px] font-semibold ${!dipinjam ? 'text-emerald-400' : 'text-slate-400'}">${escapeHTML(b.status)}</span>
+                ${adaVersiDigital
+                  ? `<span class="text-[10px] font-bold text-sky-400">Baca Online (${escapeHTML(b.tarifSewa || "Sewa Digital")})</span>`
+                  : `<span class="text-[10px] font-semibold ${!dipinjam ? 'text-emerald-400' : 'text-slate-400'}">${escapeHTML(b.status)}</span>`
+                }
               </div>
               <h3 class="text-xs sm:text-sm font-bold text-white leading-snug wrap-aman">${escapeHTML(b.judul)}</h3>
               <p class="text-[11px] text-slate-400 wrap-aman">Karya: ${escapeHTML(b.penulis)}</p>
             </div>
 
-            <div class="flex flex-col sm:flex-row items-end sm:items-center gap-1.5 shrink-0">
-              ${!dipinjam
-                ? `<a href="https://wa.me/6285223388665?text=${pesanPinjam}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-[#FFD100] text-[#081526] text-[11px] font-extrabold">Pinjam</a>`
-                : `<span class="px-2.5 py-1.5 rounded-lg bg-white/5 text-[10px] text-slate-400 font-semibold">Dipinjam</span>`
-              }
-              ${adaAfiliasi
-                ? `<a href="${escapeHTML(b.linkAfiliasi)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-[10px] font-bold">Beli &rarr;</a>`
-                : ""
+            <div class="shrink-0">
+              ${adaVersiDigital
+                ? `<button type="button" onclick="bukaModalSewa(${b.id})" class="px-3 py-1.5 rounded-lg bg-[#FFD100] hover:brightness-105 text-[#081526] text-[11px] font-extrabold transition">Sewa / Baca</button>`
+                : (!dipinjam
+                    ? `<a href="https://wa.me/6285223388665?text=${pesanPinjamFisik}" target="_blank" rel="noopener noreferrer" class="inline-block px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-[11px] font-bold">Pinjam</a>`
+                    : `<span class="inline-block px-2.5 py-1.5 rounded-lg bg-white/5 text-[10px] text-slate-400 font-semibold">Dipinjam</span>`
+                  )
               }
             </div>
           </div>
@@ -1292,12 +1459,15 @@
         const res = await fetch(SHEET_BUKU_URL);
         if (!res.ok) throw new Error("Gagal");
         const data = parseCSV(await res.text());
-        semuaBuku = data.slice(1).map(r => ({
+        semuaBuku = data.slice(1).map((r, idx) => ({
+          id: idx,
           judul: r[0] || "",
           penulis: r[1] || "-",
           kategori: r[2] || "Umum",
           status: r[3] || "Tersedia",
-          linkAfiliasi: (r[4] || "").trim()
+          tarifSewa: (r[4] || "").trim(),
+          pinAkses: (r[5] || "").trim(),
+          linkFile: (r[6] || "").trim()
         })).filter(b => b.judul !== "");
 
         document.getElementById("badge-total-buku").textContent = `${semuaBuku.length} Judul`;
