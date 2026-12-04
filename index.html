@@ -316,7 +316,12 @@
         <span class="px-2.5 py-0.5 bg-[#FFD100] text-[#081526] text-[10px] font-black uppercase rounded-xs">KOLEKSI BACAAN</span>
         <h2 class="text-xl font-extrabold text-white mt-1.5">Katalog &amp; Baca Online</h2>
       </div>
-      <span id="badge-total-buku" class="px-2.5 py-1 rounded-lg bg-white/10 text-[#FFD100] text-xs font-extrabold">0 Judul</span>
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="muatBuku(true)" title="Segarkan data dari Spreadsheet" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 text-xs font-bold transition">
+          &#8635; Segarkan
+        </button>
+        <span id="badge-total-buku" class="px-2.5 py-1 rounded-lg bg-white/10 text-[#FFD100] text-xs font-extrabold">0 Judul</span>
+      </div>
     </div>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -363,7 +368,7 @@
       <div class="p-4 rounded-2xl bg-[#0E223D] border border-white/10 space-y-2.5">
         <h3 class="text-sm font-extrabold text-white">2. Sewa Baca E-Book / Modul Digital via DANA</h3>
         <p class="text-xs text-slate-300 leading-relaxed">
-          Pilih judul berlabel <strong>Baca Online</strong> pada tab Katalog, lakukan pembayaran sewa ke DANA <strong>085223388665 (a.n. Apit Sulaeman)</strong>, lalu masukkan PIN akses dari admin untuk membaca langsung di aplikasi.
+          Pilih judul berlabel <strong>Sewa / Baca</strong> pada tab Katalog, lakukan pembayaran sewa ke DANA <strong>085223388665 (a.n. Apit Sulaeman)</strong>, lalu masukkan PIN akses dari admin untuk membaca langsung di aplikasi.
         </p>
         <button type="button" onclick="pilihMenuBawah('katalog')" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-[#FFD100] text-xs font-bold">
           Buka Katalog Sewa Baca &rarr;
@@ -664,7 +669,7 @@
     </div>
   </div>
 
-  <!-- SCRIPT LOGIKA DATA GOOGLE SHEETS, SEWA BUKU DANA + PIN, FOTO/VIDEO & AUDIO -->
+  <!-- SCRIPT LOGIKA DINAMIS GOOGLE SHEETS (AUTO-DETECT KOLOM & ANTI-CACHE) -->
   <script>
     // === 1. NAVIGASI TAB BAWAH & SUB-TAB ATAS ===
     const daftarView = ["media", "agenda", "katalog", "dukungan", "profil"];
@@ -823,16 +828,25 @@
       if (!sedangDiputar) mulaiAudio(); else hentikanAudio();
     });
 
-    // === 4. KONEKSI GOOGLE SHEETS & PARSER DATA ===
+    // === 4. KONEKSI GOOGLE SHEETS DINAMIS (ANTI-CACHE & AUTO-DETECT KOLOM) ===
     const SITE_URL = "https://sabuk-tbm-cipeundeuy.github.io/";
     const SHEET_ID = "1cVrh7cSRcEnb2qWhd9dcPxNBu0zmO_l5ZC8uhKQMLkY";
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzUVkSjmr3T4J3uCklDkN5LL1_CjvP0h2u1Nww7UuQ4Uk9ibaIh3I6gDotKzfJwrg-7/exec";
 
-    const SHEET_JURNAL_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=update_jurnal`;
-    const SHEET_GALERI_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=galeri_foto`;
-    const SHEET_VIDEO_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=galeri_video`;
-    const SHEET_BUKU_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=koleksi_buku`;
-    const SHEET_KOMENTAR_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=komentar`;
+    // Fungsi pembuat URL anti-cache agar perubahan di Spreadsheet langsung terbaca
+    function getSheetUrl(namaSheet) {
+      return `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(namaSheet)}&_t=${Date.now()}`;
+    }
+
+    // Fungsi pencari indeks kolom berdasarkan kata kunci di baris Header Spreadsheet
+    function cariIndeksKolom(headerRow, kataKunciList, fallbackIndex) {
+      if (!headerRow || !headerRow.length) return fallbackIndex;
+      const idx = headerRow.findIndex(col => {
+        const namaCol = (col || "").toLowerCase().trim();
+        return kataKunciList.some(k => namaCol.includes(k));
+      });
+      return idx !== -1 ? idx : fallbackIndex;
+    }
 
     let semuaBerita = [];
     let daftarHero = [];
@@ -1213,14 +1227,18 @@
       let fotoKhusus = [], videoKhusus = [];
 
       try {
-        const resG = await fetch(SHEET_GALERI_URL);
+        const resG = await fetch(getSheetUrl("galeri_foto"), { cache: "no-store" });
         if (resG.ok) {
           const csvG = await resG.text();
           if (!csvG.trim().startsWith("<!DOCTYPE") && !csvG.trim().startsWith("<html")) {
             const dataG = parseCSV(csvG);
-            if (((dataG[0] && dataG[0][2]) || "").toLowerCase().includes("link")) {
+            if (dataG.length > 1) {
+              const hG = dataG[0];
+              const idxTgl = cariIndeksKolom(hG, ["tanggal", "waktu"], 0);
+              const idxJdl = cariIndeksKolom(hG, ["judul", "keterangan", "nama"], 1);
+              const idxLnk = cariIndeksKolom(hG, ["link", "url", "foto"], 2);
               dataG.slice(1).reverse().forEach(r => {
-                parseMediaCampuran(r[2]).fotos.forEach(src => fotoKhusus.push({ src, judul: r[1] || "Dokumentasi TBM", tanggal: r[0] || "Dokumentasi" }));
+                parseMediaCampuran(r[idxLnk]).fotos.forEach(src => fotoKhusus.push({ src, judul: r[idxJdl] || "Dokumentasi TBM", tanggal: r[idxTgl] || "Dokumentasi" }));
               });
             }
           }
@@ -1228,14 +1246,18 @@
       } catch (e) {}
 
       try {
-        const resV = await fetch(SHEET_VIDEO_URL);
+        const resV = await fetch(getSheetUrl("galeri_video"), { cache: "no-store" });
         if (resV.ok) {
           const csvV = await resV.text();
           if (!csvV.trim().startsWith("<!DOCTYPE") && !csvV.trim().startsWith("<html")) {
             const dataV = parseCSV(csvV);
-            if (((dataV[0] && dataV[0][2]) || "").toLowerCase().includes("link")) {
+            if (dataV.length > 1) {
+              const hV = dataV[0];
+              const idxTgl = cariIndeksKolom(hV, ["tanggal", "waktu"], 0);
+              const idxJdl = cariIndeksKolom(hV, ["judul", "keterangan", "nama"], 1);
+              const idxLnk = cariIndeksKolom(hV, ["link", "url", "video"], 2);
               dataV.slice(1).reverse().forEach(r => {
-                parseMediaCampuran(r[2]).videos.forEach(v => videoKhusus.push({ ...v, judul: r[1] || "Video TBM", tanggal: r[0] || "Video" }));
+                parseMediaCampuran(r[idxLnk]).videos.forEach(v => videoKhusus.push({ ...v, judul: r[idxJdl] || "Video TBM", tanggal: r[idxTgl] || "Video" }));
               });
             }
           }
@@ -1243,28 +1265,36 @@
       } catch (e) {}
 
       try {
-        const res = await fetch(SHEET_JURNAL_URL);
+        const res = await fetch(getSheetUrl("update_jurnal"), { cache: "no-store" });
         if (!res.ok) throw new Error("Gagal");
         const data = parseCSV(await res.text());
         const contoh = ["lapak baca keliling di lapangan desa", "program bookpacker menyapa anak pelosok", "donasi buku cerita anak & pengetahuan"];
 
-        semuaBerita = data.slice(1)
-          .filter(r => (r[1] || "").trim() && !contoh.includes((r[1] || "").trim().toLowerCase()))
-          .reverse()
-          .map((r, idx) => {
-            const m = parseMediaCampuran(r[3]);
-            return {
-              id: idx,
-              tanggal: r[0] || "Kegiatan TBM",
-              judul: r[1] || "",
-              ringkasan: r[2] || "",
-              semuaMedia: m.semuaMedia,
-              fotos: m.fotos,
-              videos: m.videos,
-              sampulUtama: m.sampulUtama,
-              punyaVideo: m.punyaVideo
-            };
-          });
+        if (data.length > 1) {
+          const hJ = data[0];
+          const idxTgl = cariIndeksKolom(hJ, ["tanggal", "waktu"], 0);
+          const idxJdl = cariIndeksKolom(hJ, ["judul", "kegiatan"], 1);
+          const idxIsi = cariIndeksKolom(hJ, ["ringkasan", "isi", "deskripsi", "narasi"], 2);
+          const idxMed = cariIndeksKolom(hJ, ["link", "foto", "media", "gambar"], 3);
+
+          semuaBerita = data.slice(1)
+            .filter(r => (r[idxJdl] || "").trim() && !contoh.includes((r[idxJdl] || "").trim().toLowerCase()))
+            .reverse()
+            .map((r, idx) => {
+              const m = parseMediaCampuran(r[idxMed]);
+              return {
+                id: idx,
+                tanggal: r[idxTgl] || "Kegiatan TBM",
+                judul: r[idxJdl] || "",
+                ringkasan: r[idxIsi] || "",
+                semuaMedia: m.semuaMedia,
+                fotos: m.fotos,
+                videos: m.videos,
+                sampulUtama: m.sampulUtama,
+                punyaVideo: m.punyaVideo
+              };
+            });
+        }
 
         document.getElementById("badge-total-jurnal").textContent = `${semuaBerita.length} Jurnal`;
 
@@ -1300,7 +1330,7 @@
       }
     }
 
-    // === 5. KATALOG BUKU, MODAL SEWA DANA & VERIFIKASI PIN ===
+    // === 5. KATALOG BUKU DINAMIS (AUTO-DETECT HEADER, SEWA DANA + PIN) ===
     function ubahLinkDriveKePreview(rawUrl) {
       const url = (rawUrl || "").trim();
       const driveMatch = url.match(/\/d\/([a-zA-Z0-9_-]+)/);
@@ -1358,13 +1388,19 @@
       const errorEl = document.getElementById("pesan-error-pin");
 
       if (!pinBenar) {
-        errorEl.textContent = "PIN akses untuk buku ini belum diatur admin. Silakan hubungi WA admin.";
+        errorEl.textContent = "PIN akses untuk buku ini belum diatur admin di Spreadsheet. Silakan hubungi WA admin.";
         errorEl.classList.remove("hidden");
         return;
       }
 
       if (inputPin !== pinBenar) {
         errorEl.textContent = "PIN Akses tidak sesuai. Pastikan huruf dan angka sudah benar.";
+        errorEl.classList.remove("hidden");
+        return;
+      }
+
+      if (!bukuSewaAktif.linkFile || !bukuSewaAktif.linkFile.startsWith("http")) {
+        errorEl.textContent = "PIN benar, tetapi link file PDF belum diisi admin di Spreadsheet.";
         errorEl.classList.remove("hidden");
         return;
       }
@@ -1409,8 +1445,8 @@
 
       wadah.innerHTML = list.map(b => {
         const st = b.status.toLowerCase();
-        const dipinjam = st.includes("pinjam") || st.includes("kosong") || st.includes("habis");
-        const adaVersiDigital = b.linkFile && b.linkFile.startsWith("http");
+        const adaVersiDigital = (b.linkFile && b.linkFile.startsWith("http")) || b.tarifSewa !== "" || b.pinAkses !== "" || st.includes("sewa") || st.includes("digital") || st.includes("online");
+        const sedangDipinjam = !adaVersiDigital && (st === "dipinjam" || st === "kosong" || st === "habis" || st === "tidak tersedia");
         const pesanPinjamFisik = encodeURIComponent(`Halo Sabuk TBM Cipeundeuy, saya ingin meminjam buku fisik:\n*Judul:* ${b.judul}\n*Penulis:* ${b.penulis}`);
 
         return `
@@ -1421,7 +1457,7 @@
                 <span class="text-[10px] text-slate-500">&bull;</span>
                 ${adaVersiDigital
                   ? `<span class="text-[10px] font-bold text-sky-400">Baca Online (${escapeHTML(b.tarifSewa || "Sewa Digital")})</span>`
-                  : `<span class="text-[10px] font-semibold ${!dipinjam ? 'text-emerald-400' : 'text-slate-400'}">${escapeHTML(b.status)}</span>`
+                  : `<span class="text-[10px] font-semibold ${!sedangDipinjam ? 'text-emerald-400' : 'text-slate-400'}">${escapeHTML(b.status)}</span>`
                 }
               </div>
               <h3 class="text-xs sm:text-sm font-bold text-white leading-snug wrap-aman">${escapeHTML(b.judul)}</h3>
@@ -1431,7 +1467,7 @@
             <div class="shrink-0">
               ${adaVersiDigital
                 ? `<button type="button" onclick="bukaModalSewa(${b.id})" class="px-3 py-1.5 rounded-lg bg-[#FFD100] hover:brightness-105 text-[#081526] text-[11px] font-extrabold transition">Sewa / Baca</button>`
-                : (!dipinjam
+                : (!sedangDipinjam
                     ? `<a href="https://wa.me/6285223388665?text=${pesanPinjamFisik}" target="_blank" rel="noopener noreferrer" class="inline-block px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-[11px] font-bold">Pinjam</a>`
                     : `<span class="inline-block px-2.5 py-1.5 rounded-lg bg-white/5 text-[10px] text-slate-400 font-semibold">Dipinjam</span>`
                   )
@@ -1454,29 +1490,49 @@
     document.getElementById("input-cari-buku").addEventListener("input", filterBuku);
     document.getElementById("filter-kategori-buku").addEventListener("change", filterBuku);
 
-    async function muatBuku() {
+    async function muatBuku(manualRefresh = false) {
+      const wadah = document.getElementById("wadah-buku");
+      if (manualRefresh) {
+        wadah.innerHTML = `<div class="py-6 text-center text-xs text-[#FFD100]">Menyegarkan data dari Spreadsheet...</div>`;
+      }
+
       try {
-        const res = await fetch(SHEET_BUKU_URL);
+        const res = await fetch(getSheetUrl("koleksi_buku"), { cache: "no-store" });
         if (!res.ok) throw new Error("Gagal");
         const data = parseCSV(await res.text());
+        if (data.length <= 1) return;
+
+        // Deteksi otomatis posisi kolom berdasarkan teks Header baris 1 di Spreadsheet
+        const header = data[0];
+        const idxJudul    = cariIndeksKolom(header, ["judul", "buku", "nama"], 0);
+        const idxPenulis  = cariIndeksKolom(header, ["penulis", "pengarang", "karya"], 1);
+        const idxKategori = cariIndeksKolom(header, ["kategori", "jenis", "genre"], 2);
+        const idxStatus   = cariIndeksKolom(header, ["status", "keterangan", "kondisi"], 3);
+        const idxTarif    = cariIndeksKolom(header, ["tarif", "harga", "biaya", "sewa"], 4);
+        const idxPin      = cariIndeksKolom(header, ["pin", "kode", "sandi", "password"], 5);
+        const idxLink     = cariIndeksKolom(header, ["link", "file", "pdf", "url", "drive"], 6);
+
         semuaBuku = data.slice(1).map((r, idx) => ({
           id: idx,
-          judul: r[0] || "",
-          penulis: r[1] || "-",
-          kategori: r[2] || "Umum",
-          status: r[3] || "Tersedia",
-          tarifSewa: (r[4] || "").trim(),
-          pinAkses: (r[5] || "").trim(),
-          linkFile: (r[6] || "").trim()
+          judul: (r[idxJudul] || "").trim(),
+          penulis: (r[idxPenulis] || "-").trim(),
+          kategori: (r[idxKategori] || "Umum").trim(),
+          status: (r[idxStatus] || "Tersedia").trim(),
+          tarifSewa: (r[idxTarif] || "").trim(),
+          pinAkses: (r[idxPin] || "").trim(),
+          linkFile: (r[idxLink] || "").trim()
         })).filter(b => b.judul !== "");
 
         document.getElementById("badge-total-buku").textContent = `${semuaBuku.length} Judul`;
+
         const sel = document.getElementById("filter-kategori-buku");
+        sel.innerHTML = `<option value="SEMUA">Semua Kategori</option>`;
         [...new Set(semuaBuku.map(b => b.kategori))].forEach(k => {
           const opt = document.createElement("option");
           opt.value = k; opt.textContent = k; sel.appendChild(opt);
         });
-        tampilkanBuku(semuaBuku);
+
+        filterBuku();
       } catch (e) {}
     }
 
@@ -1521,14 +1577,23 @@
     async function muatKomentar() {
       let dariSheets = [];
       try {
-        const res = await fetch(SHEET_KOMENTAR_URL);
+        const res = await fetch(getSheetUrl("komentar"), { cache: "no-store" });
         if (res.ok) {
           const csv = await res.text();
           if (!csv.trim().startsWith("<!DOCTYPE") && !csv.trim().startsWith("<html")) {
             const data = parseCSV(csv);
-            if (((data[0] && data[0][0]) || "").toLowerCase().includes("waktu")) {
+            if (data.length > 1) {
+              const hK = data[0];
+              const idxWkt = cariIndeksKolom(hK, ["waktu", "tanggal"], 0);
+              const idxNam = cariIndeksKolom(hK, ["nama"], 1);
+              const idxAsl = cariIndeksKolom(hK, ["asal", "komunitas", "alamat"], 2);
+              const idxPsn = cariIndeksKolom(hK, ["pesan", "komentar", "isi"], 3);
+
               dariSheets = data.slice(1).reverse().map(r => ({
-                waktu: r[0] || "Baru saja", nama: r[1] || "Pengunjung", asal: r[2] || "Pengunjung", pesan: r[3] || ""
+                waktu: r[idxWkt] || "Baru saja",
+                nama: r[idxNam] || "Pengunjung",
+                asal: r[idxAsl] || "Pengunjung",
+                pesan: r[idxPsn] || ""
               })).filter(k => k.pesan !== "");
             }
           }
@@ -1576,9 +1641,14 @@
       setTimeout(() => st.classList.add("hidden"), 3000);
     });
 
+    // Jalankan pemuatan awal & otomatis segarkan data tiap 60 detik
     muatBeritaDanGaleri();
     muatBuku();
     muatKomentar();
+    setInterval(() => {
+      muatBuku();
+      muatBeritaDanGaleri();
+    }, 60000);
   </script>
 </body>
 </html>
