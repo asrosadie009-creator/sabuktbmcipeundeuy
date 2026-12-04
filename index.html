@@ -51,7 +51,6 @@
       color: #F8FAFC;
     }
 
-    /* Pola latar belakang halus ala aplikasi modern gelap */
     .bg-app-navy {
       background: radial-gradient(circle at 50% 0%, #0F2744 0%, #081526 65%, #050E1A 100%);
     }
@@ -142,7 +141,7 @@
 
     <!-- KONTEN SUB-TAB: TERBARU -->
     <div id="konten-terbaru" class="space-y-6">
-      <!-- HERO CARD POSTER UTAMA ALA PERSIB APP -->
+      <!-- HERO CARD POSTER UTAMA -->
       <section class="space-y-3">
         <div id="hero-card" onclick="bukaHeroAktif()" class="relative w-full aspect-[4/4.3] rounded-2xl overflow-hidden bg-[#0E223D] border border-white/10 shadow-2xl cursor-pointer group">
           <img id="hero-img"
@@ -389,7 +388,7 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- HALAMAN 5: SABUK TBM (PROFIL KOMUNITAS & JEJAK SAPA PENGUNJUNG)        -->
+  <!-- HALAMAN 5: SABUK (PROFIL KOMUNITAS & JEJAK SAPA PENGUNJUNG)            -->
   <!-- ===================================================================== -->
   <section id="view-profil" class="hidden max-w-lg mx-auto px-4 pt-5 space-y-5">
     <div class="p-5 rounded-2xl bg-[#0E223D] border border-white/10 space-y-3">
@@ -452,7 +451,7 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- BILAH NAVIGASI BAWAH 5 MENU ALA APLIKASI PERSIB                       -->
+  <!-- BILAH NAVIGASI BAWAH 5 MENU (POJOK KANAN BAWAH: LOGO KOMUNITAS & SABUK) -->
   <!-- ===================================================================== -->
   <nav aria-label="Navigasi Utama Aplikasi" class="fixed bottom-0 left-0 right-0 z-40 bg-[#0B1726] border-t border-white/10">
     <div class="max-w-lg mx-auto grid grid-cols-5 text-center py-2">
@@ -482,12 +481,10 @@
         <span class="text-[11px]">Dukungan</span>
       </button>
 
-      <!-- 5. Sabuk TBM -->
+      <!-- 5. SABUK (Logo Komunitas Sabuk TBM Cipeundeuy) -->
       <button type="button" id="nav-profil" onclick="pilihMenuBawah('profil')" class="flex flex-col items-center justify-center gap-1 text-slate-400 hover:text-white transition">
-        <span class="w-5 h-5 rounded-sm border border-current flex items-center justify-center text-[9px] font-black tracking-tighter">
-          TBM
-        </span>
-        <span class="text-[11px]">Sabuk TBM</span>
+        <img src="logo.jpeg" alt="Logo Sabuk TBM" onerror="this.onerror=null; this.src='https://sabuk-tbm-cipeundeuy.github.io/logo.jpeg';" class="w-5 h-5 rounded-full object-cover border border-current">
+        <span class="text-[11px] font-bold tracking-wide">SABUK</span>
       </button>
     </div>
   </nav>
@@ -605,7 +602,6 @@
         }
       });
 
-      // Sub-tab TERBARU / EKSKLUSIF hanya muncul di menu Media
       const subtabMedia = document.getElementById("subtab-media");
       if (namaTab === "media") {
         subtabMedia.classList.remove("hidden");
@@ -1193,7 +1189,6 @@
 
         document.getElementById("badge-total-jurnal").textContent = `${semuaBerita.length} Jurnal`;
 
-        // Isi Hero Slider dari 4 jurnal terbaru
         if (semuaBerita.length > 0) {
           daftarHero = semuaBerita.slice(0, 4);
           perbaruiTampilanHero(0);
@@ -1226,7 +1221,7 @@
       }
     }
 
-    // === 5. KATALOG BUKU (MENDUKUNG KOLOM E: LINK AFILIASI OPSIONAL) ===
+    // === 5. KATALOG BUKU ===
     function tampilkanBuku(daftar) {
       const wadah = document.getElementById("wadah-buku");
       const tombolWadah = document.getElementById("wadah-tombol-buku");
